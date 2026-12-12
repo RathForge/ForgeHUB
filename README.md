@@ -7,14 +7,17 @@ Forge HUB is Rath Forge's chat app for its community and staff. It is a fork of 
 Early groundwork:
 
 - Renamed from Fluxer to Forge HUB in the web app, API defaults and admin panel.
-- An empty Forge tab under Explore in the server list (`/channels/@forge`).
-- Not yet: Forge HUB logo and colours, the desktop app's name, icons and update channel, and the forge-bridge service that connects the Forge tabs to the panel and the Hub.
+- A Forge tab under Explore in the server list (`/channels/@forge`). It asks forge-bridge who the user is and shows the matching screen: link Discord, no staff role, panel not connected, or ready.
+- [forge-bridge](./forge_bridge/README.md), the service behind the Forge tabs, answering `GET /forge/me`. It can't reach the staff panel yet.
+- Prompts for Fluxer's phone and desktop apps are hidden: Forge HUB is desktop and browser only.
+- Not yet: Forge HUB logo and colours, the desktop app's name, icons and update channel, and the panel and Hub clients in forge-bridge.
 
 ## How it differs from Fluxer
 
 | Area | Where |
 | --- | --- |
 | Forge tab | `fluxer_app/src/features/forge/`, wired in `fluxer_app/src/app/Routes.ts`, `fluxer_app/src/app/router/routes/AppRoutes.tsx` and `fluxer_app/src/features/app/components/layout/GuildsLayout.tsx` |
+| forge-bridge | `forge_bridge/`, plus `user_connections` for extensions in `fluxer_api/src/api/extension/` |
 | Default product name | `fluxer_app/src/features/app/config/ProductConstants.ts`, `fluxer_api/src/api/instance/ProductName.ts`, `fluxer_admin/src/templates/layout.rs` and the few other defaults changed alongside them |
 
 Internal names such as the `fluxer_*` folders, packages and environment variables are kept as they are, so updates from Fluxer can still be merged.

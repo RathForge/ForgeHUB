@@ -18726,9 +18726,28 @@ msgstr "ज़बरदस्ती बंद किया गया"
 msgid "Forge"
 msgstr ""
 
-#. Title of the empty Forge page, shown before any Forge tools are added. Forge is a product name; keep it untranslated.
+#: src/features/forge/components/ForgePage.tsx
+msgid "Forge couldn’t load"
+msgstr ""
+
+#: src/features/forge/components/ForgePage.tsx
+msgid "Forge couldn’t reach the staff panel. Try again in a moment."
+msgstr ""
+
 #: src/features/forge/components/ForgePage.tsx
 msgid "Forge is ready"
+msgstr ""
+
+#: src/features/forge/components/ForgePage.tsx
+msgid "Forge isn’t connected to the staff panel yet"
+msgstr ""
+
+#: src/features/forge/components/ForgePage.tsx
+msgid "Forge isn’t set up here"
+msgstr ""
+
+#: src/features/forge/components/ForgePage.tsx
+msgid "Forge uses your Discord account to find your staff role. Link it in Settings under Connections."
 msgstr ""
 
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
@@ -23173,6 +23192,10 @@ msgstr "लिंक क्लिपबोर्ड पर कॉपी कि�
 msgid "Link copied."
 msgstr "लिंक कॉपी किया गया।"
 
+#: src/features/forge/components/ForgePage.tsx
+msgid "Link Discord to use Forge"
+msgstr ""
+
 #. Line in the gift list when the gift link has stopped working. The gift itself can still be sent again.
 #: src/features/gift/utils/GiftMessageDescriptors.ts
 msgid "Link expired"
@@ -23438,6 +23461,10 @@ msgstr "कम्युनिटी लोड हो रही हैं"
 #: src/features/auth/components/pages/oauth_authorize_page/OAuthCommunityStep.tsx
 msgid "Loading destinations…"
 msgstr "गंतव्य लोड हो रहे हैं…"
+
+#: src/features/forge/components/ForgePage.tsx
+msgid "Loading Forge…"
+msgstr ""
 
 #. Status shown while a chosen branding image is being loaded in the setup wizard.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
@@ -26831,6 +26858,10 @@ msgstr "कोई सेटिंग्स नहीं मिलीं"
 msgid "No specific scopes requested."
 msgstr "कोई खास स्कोप नहीं मांगा गया है।"
 
+#: src/features/forge/components/ForgePage.tsx
+msgid "No staff role found"
+msgstr ""
+
 #. Empty-state text in the guild stickers tab.
 #: src/features/guild/components/modals/guild_tabs/GuildStickersTab.tsx
 msgid "No sticker slots available"
@@ -28062,6 +28093,11 @@ msgstr "कम्युनिटी खोलें"
 #: src/features/app/components/layout/GuildHeader.tsx
 msgid "Open community menu for {guildName}"
 msgstr "{guildName} के लिए कम्युनिटी मेन्यू खोलें"
+
+#. Button that opens Settings at Connections.
+#: src/features/forge/components/ForgePage.tsx
+msgid "Open Connections"
+msgstr ""
 
 #. Accessible label for the button that opens the date picker.
 #: src/features/ui/components/form/DateTimePickerField.tsx
@@ -36735,6 +36771,10 @@ msgstr "सिग्नल स्ट्रेंथ लोड हो रही �
 msgid "Signed in"
 msgstr "साइन इन किया गया"
 
+#: src/features/forge/components/ForgePage.tsx
+msgid "Signed in as {role}. Staff tools such as the inbox, players, servers, board and docs will appear here."
+msgstr ""
+
 #. Line on the app authorization page that names the account the app will get access to. The tag wraps the account display name.
 #: src/features/auth/components/pages/oauth_authorize_page/OAuthAuthorizingAccount.tsx
 msgid "Signed in as <0>{displayName}</0>"
@@ -37651,11 +37691,6 @@ msgstr "स्टैक ट्रेस"
 #: src/features/ui/action_menu/items/StaffDeveloperUserControlsMenuItem.tsx
 msgid "Staff controls"
 msgstr "स्टाफ़ कंट्रोल"
-
-#. Body text of the empty Forge page, listing the tools that will be added later.
-#: src/features/forge/components/ForgePage.tsx
-msgid "Staff tools such as the inbox, players, servers, board and docs will appear here."
-msgstr ""
 
 #. Channel type chip label for a stage channel. A stage channel is a voice channel where a few speakers talk and everyone else listens.
 #. Channel type option in the create channel modal. A stage channel is a voice channel where a few speakers talk and everyone else listens.
@@ -39568,6 +39603,10 @@ msgstr "iOS और Android के लिए Fluxer ऐप को नोटिफ
 msgid "The following people can't be added to this group DM:"
 msgstr "इन लोगों को इस ग्रुप DM में नहीं जोड़ा जा सकता:"
 
+#: src/features/forge/components/ForgePage.tsx
+msgid "The Forge service didn’t answer. Try again in a moment."
+msgstr ""
+
 #. Sentence in the dialog that withdraws from a paid Plutonium gift. Withdrawing refunds the buyer, so the gift code no longer works and whoever redeemed it loses the Plutonium time it gave.
 #: src/features/premium/components/operator_pass/OperatorPassWithdrawModal.tsx
 msgid "The gift code stops working, and if someone redeemed it, they lose the time it gave them."
@@ -39835,6 +39874,14 @@ msgstr "अवतार का साइज़ (पिक्सल में)।
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "The small image in the browser tab. Use a square PNG, at least 64 by 64 pixels and up to {size}."
 msgstr "ब्राउज़र टैब में दिखने वाली छोटी इमेज। चौकोर PNG इस्तेमाल करें, कम से कम 64 × 64 पिक्सल और ज़्यादा से ज़्यादा {size}।"
+
+#: src/features/forge/components/ForgePage.tsx
+msgid "The staff panel has no role for your linked Discord account. Ask an admin if this is wrong."
+msgstr ""
+
+#: src/features/forge/components/ForgePage.tsx
+msgid "The staff panel isn’t responding"
+msgstr ""
 
 #. Plain text of the system message posted when a stage ends on its own. {topic} is the stage topic.
 #: src/features/messaging/utils/SystemMessageUtils.tsx
@@ -41210,6 +41257,10 @@ msgstr "यह रोल रोल पेज पर है, लेकिन ज�
 msgid "This role is on the Roles page, but members can't pick it while it has moderation permissions."
 msgstr "यह रोल रोल पेज पर है, लेकिन जब तक इसमें मॉडरेशन अनुमतियां हैं, सदस्य इसे नहीं चुन सकते।"
 
+#: src/features/forge/components/ForgePage.tsx
+msgid "This server isn’t running the Forge service yet. Ask an admin to set it up."
+msgstr ""
+
 #. Body of the first setup wizard screen. An instance is one installation of Fluxer run by the person reading this.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "This sets up your instance, the copy of Fluxer you installed, and creates your account on it. It takes about five minutes. You can change most choices later in the admin panel, and a screen tells you when you can't."
@@ -42176,10 +42227,12 @@ msgstr "कोई और खोज आज़माएँ।"
 
 #. Button in the Operator Pass checkout dialog to reload the price after a failed load.
 #. Button on the connection banner that retries a foreground gateway connection after bounded recovery fails.
+#. Button that retries loading the Forge page.
 #. Generic action label for retrying a failed or interrupted operation.
 #: src/features/app/components/layout/app_layout/nagbars/ConnectionNagbar.tsx
 #: src/features/auth/flow/AuthRouteLoadError.tsx
 #: src/features/auth/flow/AuthRuntimeTargetBoundary.tsx
+#: src/features/forge/components/ForgePage.tsx
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 #: src/features/premium/components/modals/OperatorPassCheckoutModal.tsx
 msgid "Try again"
@@ -48023,6 +48076,10 @@ msgstr "आपका डिवाइस आपसे {name} के लिए ए
 #. Toast shown when raising a hand in a stage fails because the time sent from the device is far in the future.
 #: src/features/voice/commands/StageCommands.ts
 msgid "Your device's clock is set too far ahead. Check its date and time, then raise your hand again."
+msgstr ""
+
+#: src/features/forge/components/ForgePage.tsx
+msgid "Your Discord account is linked. Staff tools will appear once the panel is connected."
 msgstr ""
 
 #. Error when copies of favorites cannot be written because the disk is full.

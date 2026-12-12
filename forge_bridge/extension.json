@@ -1,0 +1,16 @@
+[
+	{
+		"name": "forge",
+		"subject": "forge.bridge",
+		"timeout_ms": 10000,
+		"user_connections": ["discord"],
+		"routes": [
+			{
+				"method": "GET",
+				"path": "/forge/me",
+				"auth": "user",
+				"rate_limit": {"bucket": "ext:forge:me", "limit": 30, "window_s": 60}
+			}
+		]
+	}
+]

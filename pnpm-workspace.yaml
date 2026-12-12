@@ -11,6 +11,7 @@ packages:
   - fluxer_desktop
   - fluxer_admin
   - fluxer_docs
+  - forge_bridge
 
 allowBuilds:
   '@bufbuild/buf': true
