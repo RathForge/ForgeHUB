@@ -5,6 +5,7 @@ import {requireSudoMode} from '@app/api/auth/services/SudoVerificationService';
 import {Config} from '@app/api/Config';
 import {applyExtensionEffects, parseExtensionEffects} from '@app/api/extension/ExtensionEffects';
 import {type Extension, type ExtensionRoute, getExtensions, requestExtension} from '@app/api/extension/Extensions';
+import {loadExtensionUserConnections} from '@app/api/extension/ExtensionUserConnections';
 import {Logger} from '@app/api/Logger';
 import {requireAdminACL} from '@app/api/middleware/AdminMiddleware';
 import {DefaultUserOnly, LoginRequired} from '@app/api/middleware/AuthMiddleware';
@@ -100,9 +101,10 @@ function forwardedTokenType(tokenType: AuthTokenType | undefined): {token_type?:
 	return tokenType === 'session' || tokenType === 'bearer' || tokenType === 'bot' ? {token_type: tokenType} : {};
 }
 
-function forwardedUser(ctx: Context<HonoEnv>, user: User | undefined) {
+async function forwardedUser(ctx: Context<HonoEnv>, extension: Extension, user: User | undefined) {
 	if (!user) return null;
 	const eligibility = resolvePurchaseEligibility(user);
+	const connections = await loadExtensionUserConnections(extension, user.id);
 	return {
 		id: user.id.toString(),
 		flags: user.flags.toString(),
@@ -110,6 +112,7 @@ function forwardedUser(ctx: Context<HonoEnv>, user: User | undefined) {
 		...forwardedTokenType(ctx.get('authTokenType')),
 		purchase_blocked: eligibility.allowed ? null : eligibility.blocked,
 		capabilities: [...tierContextFrom(ctx).capabilities],
+		...(connections ? {connections} : {}),
 	};
 }
 
@@ -166,7 +169,7 @@ function forwardHandler(extension: Extension, route: ExtensionRoute): Middleware
 			body,
 			raw_body: rawBody,
 			headers: readForwardedHeaders(ctx, route),
-			user: route.auth === 'none' ? null : forwardedUser(ctx, user),
+			user: route.auth === 'none' ? null : await forwardedUser(ctx, extension, user),
 			admin: forwardedAdmin(ctx, route),
 			ctx: await buildRequestContext(ctx),
 		});

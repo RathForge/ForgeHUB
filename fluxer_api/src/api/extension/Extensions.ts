@@ -117,6 +117,7 @@ const ExtensionSchema = z.object({
 	effects: z.array(z.enum(EXTENSION_EFFECT_TYPES)).default([]),
 	lifecycle: z.array(z.enum(EXTENSION_LIFECYCLE_OPS)).default([]),
 	user_fields: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/)).default([]),
+	user_connections: z.array(z.string().regex(/^[a-z0-9][a-z0-9_-]{0,31}$/)).default([]),
 	billing_metadata_flags: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/)).default([]),
 	dispatch_events: z.array(z.string().regex(/^[A-Z][A-Z0-9_]*$/)).default([]),
 	admin_read_actions: z.array(z.string().regex(/^[a-z][a-z0-9_]*$/)).default([]),
@@ -143,6 +144,8 @@ export interface Extension {
 	effects: ReadonlySet<ExtensionEffectType>;
 	lifecycle: ReadonlySet<ExtensionLifecycleOp>;
 	userFields: ReadonlyArray<string>;
+	/** Connection provider ids whose verified links are forwarded with the user on route calls. */
+	userConnections: ReadonlyArray<string>;
 	billingMetadataFlags: ReadonlyArray<string>;
 	dispatchEvents: ReadonlySet<string>;
 	adminReadActions: ReadonlyArray<string>;
@@ -170,6 +173,7 @@ function parseExtensions(raw: string | undefined): Array<Extension> {
 			effects: new Set(extension.effects),
 			lifecycle: new Set(extension.lifecycle),
 			userFields: extension.user_fields,
+			userConnections: extension.user_connections,
 			billingMetadataFlags: extension.billing_metadata_flags,
 			dispatchEvents: new Set(extension.dispatch_events),
 			adminReadActions: extension.admin_read_actions,
