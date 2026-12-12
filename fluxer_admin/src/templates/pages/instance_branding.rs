@@ -108,7 +108,7 @@ pub(super) fn branding_section(
                             "app_product_name",
                             "Product Name",
                             &app_public.branding.product_name,
-                            "Fluxer",
+                            "Forge HUB",
                         ))
                         p class="text-xs leading-5 text-neutral-500" {
                             "Shows in the browser tab, the instance list and across the app. Without a wordmark, it also shows on the sign-in page and in the desktop app title bar."

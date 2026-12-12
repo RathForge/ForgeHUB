@@ -33,10 +33,10 @@ function resolveStaticCdnEndpoint(staticCdnEndpoint) {
 function generateManifest(staticCdnEndpoint) {
 	const cdn = resolveStaticCdnEndpoint(staticCdnEndpoint);
 	const manifest = {
-		name: 'Fluxer',
-		short_name: 'Fluxer',
+		name: 'Forge HUB',
+		short_name: 'Forge HUB',
 		description:
-			'Fluxer is a free and open source instant messaging and VoIP platform built for friends, groups, and communities.',
+			'Forge HUB is the Rath Forge community and staff app, built on Fluxer, a free and open source chat and VoIP platform.',
 		id: '/',
 		start_url: '/app',
 		display: 'standalone',

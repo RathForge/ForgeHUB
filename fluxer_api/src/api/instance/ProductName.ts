@@ -2,12 +2,14 @@
 
 import {Config} from '@app/api/Config';
 
+// Fluxer is the upstream project; an instance still named that counts as unbranded.
 const UPSTREAM_PRODUCT_NAME = 'Fluxer';
+const DEFAULT_PRODUCT_NAME = 'Forge HUB';
 
 let cachedProductName: string | null = null;
 
 export function getDefaultProductName(): string {
-	return Config.instance.branding.productName || UPSTREAM_PRODUCT_NAME;
+	return Config.instance.branding.productName || DEFAULT_PRODUCT_NAME;
 }
 
 export function getInstanceProductName(): string {
