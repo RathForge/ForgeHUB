@@ -70,6 +70,7 @@ import {
 	SkeletonGuildRailItemKind,
 	SkeletonNagbarTone,
 } from '@app/features/app/components/skeleton/SkeletonLayoutMemory';
+import {HAS_DESKTOP_BUILDS} from '@app/features/app/config/ProductConstants';
 import {ConnectionNoticeTone, resolveConnectionNoticeShape} from '@app/features/app/hooks/useConnectionNotice';
 import {useMergeRefs} from '@app/features/app/hooks/useMergeRefs';
 import {
@@ -224,7 +225,8 @@ function useGuildNavigationVisibility(): GuildNavigationVisibility {
 	const favoritesVisible = Accessibility.showFavorites;
 	// Forge: shown to everyone for now. Later gated on GET /forge/me (panel role) from forge-bridge.
 	const forgeVisible = true;
-	const downloadVisible = !Platform.isElectron && !Platform.isPWA && !HiddenGuildListButtons.downloadButtonHidden;
+	const downloadVisible =
+		HAS_DESKTOP_BUILDS && !Platform.isElectron && !Platform.isPWA && !HiddenGuildListButtons.downloadButtonHidden;
 	const helpVisible = !HiddenGuildListButtons.helpButtonHidden && Routes.help() != null;
 	return useMemo(
 		() =>

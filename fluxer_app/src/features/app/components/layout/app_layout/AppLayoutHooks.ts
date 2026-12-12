@@ -12,6 +12,7 @@ import {
 } from '@app/features/app/components/layout/app_layout/nagbars/InstanceNoticeState';
 import {isScheduledMaintenanceNagbarDismissed} from '@app/features/app/components/layout/app_layout/ScheduledMaintenanceDismissal';
 import Config from '@app/features/app/config/Config';
+import {HAS_DESKTOP_BUILDS, HAS_PHONE_APPS} from '@app/features/app/config/ProductConstants';
 import DomainMovedNotice from '@app/features/app/domain_migration/DomainMovedNotice';
 import {isClientReconnecting} from '@app/features/app/state/ClientReadiness';
 import Initialization from '@app/features/app/state/Initialization';
@@ -201,11 +202,13 @@ export const useNagbarConditions = (): NagbarConditions => {
 	const canShowDesktopDownload = (() => {
 		if (nagbarState.forceHideDesktopDownload) return false;
 		if (nagbarState.forceDesktopDownload) return true;
+		if (!HAS_DESKTOP_BUILDS) return false;
 		return isDesktopBrowser && syncedDismissalsLoaded && !nagbarState.desktopDownloadDismissed;
 	})();
 	const canShowMobileApp = (() => {
 		if (nagbarState.forceHideMobileApp) return false;
 		if (nagbarState.forceMobileApp) return true;
+		if (!HAS_PHONE_APPS) return false;
 		if (hasBrokenElectronNativeContext) return false;
 		return syncedDismissalsLoaded && !nagbarState.mobileAppDismissed;
 	})();
