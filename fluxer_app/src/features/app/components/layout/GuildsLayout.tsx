@@ -85,6 +85,7 @@ import {afterBootReveal} from '@app/features/boot_state/BootReveal';
 import {currentUserAreaOverlayHeight, recordUserAreaOverlayHeight} from '@app/features/boot_state/BootViewport';
 import type {Channel} from '@app/features/channel/models/Channel';
 import Channels from '@app/features/channel/state/Channels';
+import {ForgeButton} from '@app/features/forge/components/ForgeButton';
 import type {Guild} from '@app/features/guild/models/Guild';
 import GuildAvailability from '@app/features/guild/state/GuildAvailability';
 import GuildFolderExpanded from '@app/features/guild/state/GuildFolderExpanded';
@@ -203,6 +204,7 @@ type GuildNavigationRow =
 	| (NavigationRow & {readonly kind: 'visiting-divider'})
 	| (NavigationRow & {readonly kind: 'visiting-guild'; readonly guild: Guild})
 	| (NavigationRow & {readonly kind: 'discovery'})
+	| (NavigationRow & {readonly kind: 'forge'})
 	| (NavigationRow & {readonly kind: 'add-guild'})
 	| (NavigationRow & {readonly kind: 'download'})
 	| (NavigationRow & {readonly kind: 'help'});
@@ -210,6 +212,7 @@ type GuildNavigationRow =
 interface GuildNavigationVisibility {
 	readonly favoritesVisible: boolean;
 	readonly discoveryVisible: boolean;
+	readonly forgeVisible: boolean;
 	readonly addGuildVisible: boolean;
 	readonly downloadVisible: boolean;
 	readonly helpVisible: boolean;
@@ -219,6 +222,8 @@ function useGuildNavigationVisibility(): GuildNavigationVisibility {
 	const communityActionsVisible = !RuntimeConfig.singleCommunityEnabled;
 	const discoveryVisible = RuntimeConfig.discoveryAvailable;
 	const favoritesVisible = Accessibility.showFavorites;
+	// Forge: shown to everyone for now. Later gated on GET /forge/me (panel role) from forge-bridge.
+	const forgeVisible = true;
 	const downloadVisible = !Platform.isElectron && !Platform.isPWA && !HiddenGuildListButtons.downloadButtonHidden;
 	const helpVisible = !HiddenGuildListButtons.helpButtonHidden && Routes.help() != null;
 	return useMemo(
@@ -226,11 +231,12 @@ function useGuildNavigationVisibility(): GuildNavigationVisibility {
 			Object.freeze({
 				favoritesVisible,
 				discoveryVisible,
+				forgeVisible,
 				addGuildVisible: communityActionsVisible,
 				downloadVisible,
 				helpVisible,
 			}),
-		[communityActionsVisible, discoveryVisible, downloadVisible, favoritesVisible, helpVisible],
+		[communityActionsVisible, discoveryVisible, downloadVisible, favoritesVisible, forgeVisible, helpVisible],
 	);
 }
 
@@ -345,6 +351,14 @@ function createGuildNavigationRows({
 			focusTargetIdentity: 'discovery',
 		});
 	}
+	if (visibility.forgeVisible) {
+		rows.push({
+			kind: 'forge',
+			key: 'forge',
+			focusable: true,
+			focusTargetIdentity: 'forge',
+		});
+	}
 	if (visibility.addGuildVisible) {
 		rows.push({
 			kind: 'add-guild',
@@ -376,6 +390,7 @@ function hasGapAfterGuildNavigationRow(row: GuildNavigationRow, nextRow: GuildNa
 	switch (row.kind) {
 		case 'fluxer':
 		case 'discovery':
+		case 'forge':
 		case 'add-guild':
 		case 'download':
 			return true;
@@ -422,6 +437,7 @@ function resolveSelectedGuildNavigationKey({
 	}
 	if (visibility.favoritesVisible && pathname === Routes.FAVORITES) return 'favorites';
 	if (visibility.discoveryVisible && Routes.isDiscoverRoute(pathname)) return 'discovery';
+	if (visibility.forgeVisible && Routes.isForgeRoute(pathname)) return 'forge';
 	if (pathname === Routes.ME) return 'fluxer';
 	return null;
 }
@@ -2106,6 +2122,8 @@ const GuildList = observer(({inert}: {inert: boolean}) => {
 				);
 			case 'discovery':
 				return <DiscoveryButton data-flx="app.guilds-layout.render-guild-navigation-row.discovery-button" />;
+			case 'forge':
+				return <ForgeButton data-flx="app.guilds-layout.render-guild-navigation-row.forge-button" />;
 			case 'add-guild':
 				return <AddGuildButton data-flx="app.guilds-layout.render-guild-navigation-row.add-guild-button" />;
 			case 'download':
@@ -2219,13 +2237,17 @@ export const GuildsLayout = observer(({children}: {children: React.ReactNode}) =
 	const showGuildListOnMobile =
 		!isVoiceCallFullscreenActive &&
 		mobileLayout.enabled &&
-		(location.pathname === Routes.ME || Routes.isDiscoverRoute(location.pathname) || mobilePaneRoute !== null);
+		(location.pathname === Routes.ME ||
+			Routes.isDiscoverRoute(location.pathname) ||
+			Routes.isForgeRoute(location.pathname) ||
+			mobilePaneRoute !== null);
 	const showBottomNav =
 		!isVoiceCallFullscreenActive &&
 		mobileLayout.enabled &&
 		(location.pathname === Routes.ME ||
 			location.pathname === Routes.FAVORITES ||
 			Routes.isDiscoverRoute(location.pathname) ||
+			Routes.isForgeRoute(location.pathname) ||
 			location.pathname === Routes.NOTIFICATIONS ||
 			location.pathname === Routes.YOU ||
 			(Routes.isGuildChannelRoute(location.pathname) && location.pathname.split('/').length === 3));

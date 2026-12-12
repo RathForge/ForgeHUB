@@ -8,7 +8,7 @@ function hostedMarketingUrl(path: string): string | null {
 	return RuntimeConfig.isSelfHosted() ? null : marketingUrl(path);
 }
 
-const CHANNEL_SCOPE_ROOTS: ReadonlySet<string> = new Set(['@me', '@favorites', '@explore', '@discover']);
+const CHANNEL_SCOPE_ROOTS: ReadonlySet<string> = new Set(['@me', '@favorites', '@explore', '@discover', '@forge']);
 
 function channelsRoot(pathname: string): string | null {
 	return pathname.startsWith('/channels/') ? (pathname.split('/')[2] ?? '') : null;
@@ -38,6 +38,7 @@ export const Routes = {
 	FAVORITES: '/channels/@favorites',
 	DISCOVER: '/channels/@explore',
 	LEGACY_DISCOVER: '/channels/@discover',
+	FORGE: '/channels/@forge',
 	BOOKMARKS: '/bookmarks',
 	MENTIONS: '/mentions',
 	NOTIFICATIONS: '/notifications',
@@ -96,6 +97,8 @@ export const Routes = {
 	isFavoritesRoute: (pathname: string) => pathname.startsWith('/channels/@favorites'),
 	isDiscoverRoute: (pathname: string) =>
 		pathname.startsWith(Routes.DISCOVER) || pathname.startsWith(Routes.LEGACY_DISCOVER),
+	isForgeRoute: (pathname: string) => pathname === Routes.FORGE || pathname.startsWith(`${Routes.FORGE}/`),
+	forgeSection: (section: string) => `${Routes.FORGE}/${section}`,
 	isChannelRoute: (pathname: string) => {
 		const root = channelsRoot(pathname);
 		return root !== null && (!root.startsWith('@') || CHANNEL_SCOPE_ROOTS.has(root));

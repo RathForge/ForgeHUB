@@ -22,6 +22,7 @@ import {ChannelLayout} from '@app/features/channel/components/ChannelLayout';
 import {DMLayout} from '@app/features/channel/components/direct_message/DirectMessageLayout';
 import Channels from '@app/features/channel/state/Channels';
 import FavoritesRollout from '@app/features/favorites/state/FavoritesRollout';
+import {ForgeLayout} from '@app/features/forge/components/ForgeLayout';
 import GatewaySessions from '@app/features/gateway/transport/GatewaySessionPool';
 import * as InboxCommands from '@app/features/inbox/commands/InboxCommands';
 import type {InboxTab} from '@app/features/inbox/state/Inbox';
@@ -295,6 +296,13 @@ const legacyDiscoverRoute = createRoute({
 	path: Routes.LEGACY_DISCOVER,
 	onEnter: () => new Redirect(Routes.DISCOVER),
 });
+const forgeRoute = createRoute({
+	getParentRoute: () => guildsLayoutRoute,
+	id: 'forge',
+	path: `${Routes.FORGE}/:section?`,
+	onEnter: whenAuthenticated(() => undefined),
+	component: () => <ForgeLayout data-flx="app.router.app-routes.forge-layout" />,
+});
 const plutoniumRoute = createRoute({
 	getParentRoute: () => guildsLayoutRoute,
 	id: 'plutonium',
@@ -470,6 +478,7 @@ export const appRouteTree = appLayoutRoute.addChildren([
 		meRoute,
 		discoverRoute,
 		legacyDiscoverRoute,
+		forgeRoute,
 		plutoniumRoute,
 		legacyPlutoniumRoute,
 		operatorPassRoute,

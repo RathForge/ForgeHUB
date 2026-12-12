@@ -87,6 +87,11 @@ class Navigation {
 		this.applyNavigation(Routes.DISCOVER, mode);
 	}
 
+	navigateToForge(mode: NavigationMode = 'push'): void {
+		logger.debug(`navigateToForge: ${Routes.FORGE} (${mode})`);
+		this.applyNavigation(Routes.FORGE, mode);
+	}
+
 	navigateToFavorites(channelId?: string, messageId?: string, mode: NavigationMode = 'push'): void {
 		const path = this.buildFavoritesPath(channelId, messageId);
 		logger.debug(`navigateToFavorites: ${path} (${mode})`);

@@ -18719,6 +18719,18 @@ msgstr "Forzar tipo de mensaje desconocido"
 msgid "Forced off"
 msgstr "Desactivado forzosamente"
 
+#. Short label in the sidebar button that opens Forge, the Rath Forge staff tools. Forge is a product name; keep it untranslated.
+#. Title of the Forge area header. Forge is a product name; keep it untranslated.
+#: src/features/forge/components/ForgeButton.tsx
+#: src/features/forge/components/ForgeHeader.tsx
+msgid "Forge"
+msgstr "Forge"
+
+#. Title of the empty Forge page, shown before any Forge tools are added. Forge is a product name; keep it untranslated.
+#: src/features/forge/components/ForgePage.tsx
+msgid "Forge is ready"
+msgstr "Forge está listo"
+
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/channel/components/channel_header_components/developer_tools/ToolsMenu.tsx
 msgid "Forget authorized IPs"
@@ -37639,6 +37651,11 @@ msgstr "Trazas de pila"
 #: src/features/ui/action_menu/items/StaffDeveloperUserControlsMenuItem.tsx
 msgid "Staff controls"
 msgstr "Controles del personal"
+
+#. Body text of the empty Forge page, listing the tools that will be added later.
+#: src/features/forge/components/ForgePage.tsx
+msgid "Staff tools such as the inbox, players, servers, board and docs will appear here."
+msgstr "Las herramientas del equipo, como la bandeja de entrada, los jugadores, los servidores, el tablero y los documentos, aparecerán aquí."
 
 #. Channel type chip label for a stage channel. A stage channel is a voice channel where a few speakers talk and everyone else listens.
 #. Channel type option in the create channel modal. A stage channel is a voice channel where a few speakers talk and everyone else listens.
