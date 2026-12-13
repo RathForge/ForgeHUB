@@ -1,0 +1,18 @@
+# Forge HUB on sage-vps (deploy/forgehub in RathForge/ForgeHUB). Install as /etc/caddy/sites/forgehub.caddy: the
+# Caddyfile from forge-platform (apps/forge-panel/install/linux/Caddyfile.br) imports /etc/caddy/sites/*.caddy, and
+# uses its access_log and security_headers snippets. Caddy asks Let's Encrypt for the certificate as soon as it loads
+# this, so add the DNS record first. Voice skips Caddy: TCP 7881 and UDP 7882 go straight to the container.
+forgehub.rathforge.com {
+	import access_log forgehub
+	import security_headers
+	# Uploads up to Fluxer's own limit, the same as its nginx and Apache configs.
+	request_body {
+		max_size 512MiB
+	}
+	# Caddy forwards WebSockets and sets X-Forwarded-For; Fluxer trusts that from Docker's private address.
+	reverse_proxy 127.0.0.1:27130 {
+		transport http {
+			dial_timeout 5s
+		}
+	}
+}

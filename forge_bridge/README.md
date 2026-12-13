@@ -18,12 +18,12 @@ forge-bridge is the service behind Forge HUB's Forge tabs. Fluxer's API checks t
 | `unavailable` | The panel didn't answer |
 | `ok` | `panel.access` holds the role and grants |
 
-The panel client is not written yet: the panel's API is in forge-platform, which isn't readable from where this was built. Until then every linked user gets `not_configured`. The interface to implement is `PanelClient` in `src/Panel.ts`.
+The panel client is not written yet, so every linked user gets `not_configured`. The interface to implement is `PanelClient` in `src/Panel.ts`.
 
 ## Set up on an instance
 
 1. In the admin panel, add a connection provider for Discord with the id `discord` (OAuth2, authorization `https://discord.com/oauth2/authorize`, token `https://discord.com/api/oauth2/token`, user info `https://discord.com/api/users/@me`, scope `identify`, id path `id`, name path `username`).
-2. Set `FLUXER_API_EXTENSIONS` on the API to the contents of `extension.json`. Its `user_connections: ["discord"]` makes Fluxer forward each user's verified Discord link with the request.
+2. Set `FLUXER_API_EXTENSIONS` on the API to the contents of [`deploy/forgehub/extensions.json`](../deploy/forgehub/extensions.json), or `FLUXER_API_EXTENSIONS_FILE` to its path. Its `user_connections: ["discord"]` makes Fluxer forward each user's verified Discord link with the request.
 3. Run forge-bridge where it can reach the instance's NATS server:
 
    ```sh
@@ -34,8 +34,13 @@ The panel client is not written yet: the panel's API is in forge-platform, which
 | --- | --- | --- |
 | `FORGE_BRIDGE_NATS_URL` | `nats://127.0.0.1:4222` | The NATS server Fluxer's API uses |
 | `FORGE_BRIDGE_NATS_TOKEN` | none | The NATS token, if the server needs one |
-| `FORGE_BRIDGE_SUBJECT` | `forge.bridge` | Must match `subject` in `extension.json` |
+| `FORGE_BRIDGE_NATS_TOKEN_FILE` | none | A file with the NATS token, in place of `FORGE_BRIDGE_NATS_TOKEN` |
+| `FORGE_BRIDGE_SUBJECT` | `forge.bridge` | Must match `subject` in `extensions.json` |
 | `FORGE_DISCORD_PROVIDER` | `discord` | The id of the Discord connection provider |
+
+## Image
+
+`pnpm --filter forge_bridge build` bundles the bridge into `dist/main.mjs`, and `Dockerfile` puts that on Node. The `forgehub images` workflow builds and pushes it, and [`deploy/forgehub`](../deploy/forgehub) runs it next to Forge HUB.
 
 ## Tests
 

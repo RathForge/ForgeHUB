@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Forge HUB on sage-vps, at https://forgehub.rathforge.com behind the host's Caddy. See README.md.
+name: forgehub
+
+services:
+  forgehub:
+    image: ghcr.io/rathforge/forgehub:${FORGEHUB_VERSION:?set FORGEHUB_VERSION in .env}
+    restart: unless-stopped
+    stop_grace_period: 130s
+    env_file: forgehub.env
+    environment:
+      FLUXER_INSTALL_METHOD: compose
+      # One token for Fluxer's NATS and forge-bridge, from a file only root and user 65532 can read.
+      FLUXER_NATS_AUTH_TOKEN_FILE: /run/forgehub/nats-token
+      FLUXER_API_EXTENSIONS_FILE: /etc/forgehub/extensions.json
+    ports:
+      # Plain HTTP for Caddy only, on a free 271xx loopback port beside the panel (27100) and the portal (27120).
+      # Voice goes straight to the container.
+      - "127.0.0.1:27130:8080"
+      - "7881:7881"
+      - "7882:7882/udp"
+    volumes:
+      - forgehub-data:/var/lib/fluxer
+      - ./secrets/nats-token:/run/forgehub/nats-token:ro
+      - ./extensions.json:/etc/forgehub/extensions.json:ro
+
+  forge-bridge:
+    image: ghcr.io/rathforge/forge-bridge:${FORGEHUB_VERSION:?set FORGEHUB_VERSION in .env}
+    restart: unless-stopped
+    # Fluxer's NATS listens on the container's loopback only, so the bridge shares its network.
+    network_mode: "service:forgehub"
+    depends_on:
+      forgehub:
+        condition: service_healthy
+        restart: true
+    user: "65532:65532"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      FORGE_BRIDGE_NATS_URL: nats://127.0.0.1:14222
+      FORGE_BRIDGE_NATS_TOKEN_FILE: /run/forgehub/nats-token
+      FORGE_BRIDGE_SUBJECT: forge.bridge
+      FORGE_DISCORD_PROVIDER: discord
+    volumes:
+      - ./secrets/nats-token:/run/forgehub/nats-token:ro
+
+volumes:
+  forgehub-data:
+    name: forgehub-data

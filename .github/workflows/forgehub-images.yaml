@@ -1,0 +1,128 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Builds the two images sage-vps runs: ghcr.io/<owner>/forgehub (Fluxer with Forge HUB's changes) and
+# ghcr.io/<owner>/forge-bridge. Started by hand only, amd64 only (sage-vps), from main or a forge/* branch.
+name: forgehub images
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+concurrency:
+  group: forgehub-images
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  OWNER: ${{ github.repository_owner }}
+
+jobs:
+  version:
+    name: pick the version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      version: ${{ steps.calver.outputs.version }}
+    steps:
+      - name: check the branch
+        env:
+          REF: ${{ github.ref }}
+        run: |
+          case "${REF}" in
+            refs/heads/main | refs/heads/forge/*) ;;
+            *) echo "build from main or a forge/* branch, not ${REF}" >&2; exit 1 ;;
+          esac
+      # Fluxer's CalVer: YYYY.MDD.MICRO, MICRO being the UTC time HHMMSS without leading zeroes.
+      - id: calver
+        run: |
+          set -euo pipefail
+          now="$(date -u +%Y.%-m%d.%H%M%S)"
+          micro="${now##*.}"
+          echo "version=${now%.*}.$((10#${micro}))" >> "${GITHUB_OUTPUT}"
+
+  forgehub:
+    name: build the forgehub image
+    needs: version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: resolve source date
+        id: source
+        run: echo "date=$(TZ=UTC git log -1 --no-show-signature --pretty=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ)" >> "${GITHUB_OUTPUT}"
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: build and push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        with:
+          context: .
+          file: packaging/monolith/Dockerfile
+          target: runtime
+          platforms: linux/amd64
+          provenance: false
+          push: true
+          tags: |
+            ghcr.io/${{ env.OWNER }}/forgehub:${{ env.VERSION }}
+          build-args: |
+            BUILD_VERSION=${{ env.VERSION }}
+            SOURCE_SHA=${{ github.sha }}
+            SOURCE_DATE=${{ steps.source.outputs.date }}
+          cache-from: type=registry,ref=ghcr.io/${{ env.OWNER }}/forgehub:buildcache
+          cache-to: type=registry,ref=ghcr.io/${{ env.OWNER }}/forgehub:buildcache,mode=max,image-manifest=true,oci-mediatypes=true,ignore-error=true
+        env:
+          DOCKER_BUILD_SUMMARY: false
+          DOCKER_BUILD_RECORD_UPLOAD: false
+      - name: smoke test
+        run: tools/dist/image-smoke.sh "ghcr.io/${OWNER}/forgehub:${VERSION}"
+
+  forge-bridge:
+    name: build the forge-bridge image
+    needs: version
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      VERSION: ${{ needs.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: 26
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile --filter forge_bridge...
+      - run: pnpm --filter forge_bridge typecheck
+      - run: pnpm --filter forge_bridge test
+      - run: pnpm --filter forge_bridge build
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - name: build and push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc
+        with:
+          context: forge_bridge
+          platforms: linux/amd64
+          provenance: false
+          push: true
+          tags: |
+            ghcr.io/${{ env.OWNER }}/forge-bridge:${{ env.VERSION }}
+        env:
+          DOCKER_BUILD_SUMMARY: false
+          DOCKER_BUILD_RECORD_UPLOAD: false
