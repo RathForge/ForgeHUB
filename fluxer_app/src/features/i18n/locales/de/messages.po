@@ -2496,7 +2496,7 @@ msgstr "{productName} {version} ist verfügbar. Aktualisiere es über dein Softw
 msgid "{productName} {version} is available. Update it with your package manager, or download the new version."
 msgstr "{productName} {version} ist verfügbar. Aktualisiere es mit deinem Paketmanager oder lade die neue Version herunter."
 
-#. Accessible label for the Fluxer application icon.
+#. Accessible label for the application icon.
 #: src/features/ui/components/icons/FluxerIconMark.tsx
 msgid "{productName} application icon"
 msgstr "{productName}-Anwendungssymbol"

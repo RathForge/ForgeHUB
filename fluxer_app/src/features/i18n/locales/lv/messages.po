@@ -2490,7 +2490,7 @@ msgstr "Pieejama lietotnes {productName} versija {version}. Atjaunini to program
 msgid "{productName} {version} is available. Update it with your package manager, or download the new version."
 msgstr "Pieejama lietotnes {productName} versija {version}. Atjaunini to ar pakotņu pārvaldnieku vai lejupielādē jauno versiju."
 
-#. Accessible label for the Fluxer application icon.
+#. Accessible label for the application icon.
 #: src/features/ui/components/icons/FluxerIconMark.tsx
 msgid "{productName} application icon"
 msgstr "Lietotnes {productName} ikona"

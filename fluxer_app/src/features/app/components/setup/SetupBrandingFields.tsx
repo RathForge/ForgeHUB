@@ -37,13 +37,14 @@ import {observer} from 'mobx-react-lite';
 import type React from 'react';
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 
-export const DEFAULT_THEME_COLOR = 0x4641d9;
+/** Rath Forge's ember. */
+export const DEFAULT_THEME_COLOR = 0xfc5d19;
 
 const THEME_COLOR_PRESETS: ReadonlyArray<{value: number; name: MessageDescriptor}> = [
 	{
 		value: DEFAULT_THEME_COLOR,
 		name: msg({
-			message: 'Indigo',
+			message: 'Orange',
 			comment:
 				'Color name. Names a suggested theme color in the setup wizard branding step and is read out by screen readers.',
 		}),
@@ -73,9 +74,9 @@ const THEME_COLOR_PRESETS: ReadonlyArray<{value: number; name: MessageDescriptor
 		}),
 	},
 	{
-		value: 0xea580c,
+		value: 0x4641d9,
 		name: msg({
-			message: 'Orange',
+			message: 'Indigo',
 			comment:
 				'Color name. Names a suggested theme color in the setup wizard branding step and is read out by screen readers.',
 		}),

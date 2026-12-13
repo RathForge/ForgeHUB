@@ -2490,7 +2490,7 @@ msgstr "{productName} {version} është i disponueshëm. Përditësoje nga qendr
 msgid "{productName} {version} is available. Update it with your package manager, or download the new version."
 msgstr "{productName} {version} është i disponueshëm. Përditësoje me menaxherin e paketave ose shkarko versionin e ri."
 
-#. Accessible label for the Fluxer application icon.
+#. Accessible label for the application icon.
 #: src/features/ui/components/icons/FluxerIconMark.tsx
 msgid "{productName} application icon"
 msgstr "Ikona e aplikacionit {productName}"

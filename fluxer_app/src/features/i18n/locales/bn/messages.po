@@ -2490,7 +2490,7 @@ msgstr "{productName} {version} পাওয়া যাচ্ছে। আপ�
 msgid "{productName} {version} is available. Update it with your package manager, or download the new version."
 msgstr "{productName} {version} পাওয়া যাচ্ছে। আপনার প্যাকেজ ম্যানেজার দিয়ে আপডেট করুন, অথবা নতুন ভার্সন ডাউনলোড করুন।"
 
-#. Accessible label for the Fluxer application icon.
+#. Accessible label for the application icon.
 #: src/features/ui/components/icons/FluxerIconMark.tsx
 msgid "{productName} application icon"
 msgstr "{productName} অ্যাপ্লিকেশন আইকন"

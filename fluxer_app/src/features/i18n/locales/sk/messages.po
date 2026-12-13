@@ -2490,7 +2490,7 @@ msgstr "Je dostupná aplikácia {productName} {version}. Aktualizuj ju v centre 
 msgid "{productName} {version} is available. Update it with your package manager, or download the new version."
 msgstr "Je dostupná aplikácia {productName} {version}. Aktualizuj ju správcom balíkov alebo si stiahni novú verziu."
 
-#. Accessible label for the Fluxer application icon.
+#. Accessible label for the application icon.
 #: src/features/ui/components/icons/FluxerIconMark.tsx
 msgid "{productName} application icon"
 msgstr "Ikona aplikácie {productName}"

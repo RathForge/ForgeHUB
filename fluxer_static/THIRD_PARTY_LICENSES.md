@@ -13,6 +13,7 @@ Third-party assets keep their upstream licenses and attribution requirements.
 
 | Path | Component | License |
 | --- | --- | --- |
+| `fluxer_app/src/media/images/fluxer-wordmark.svg`, `fluxer_app/src/media/images/fluxer-logo-wordmark-monochrome.svg` | Forge HUB's name drawn as outlines of the Anton typeface (https://github.com/googlefonts/AntonFont). Copyright 2020 The Anton Project Authors | SIL Open Font License 1.1 (https://openfontlicense.org). The Rath Forge mark in these files and in `web/` belongs to Rath Forge. |
 | `fluxer_app/src/media/images/i-like-food.svg` | "I Like Food" pattern from Hero Patterns (https://heropatterns.com) by Steve Schoger | CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/). |
 | `fluxer_app/src/media/images/neko.png`, `fluxer_app/src/features/accessibility/components/NekoSprite.tsx` | Sprite sheet and sprite tables from `adryd325/oneko.js`. Copyright 2022 adryd | MIT (https://github.com/adryd325/oneko.js/blob/main/LICENSE). |
 | `fluxer_app/src/features/ui/components/icons/InboxIcon.tsx` | Inbox icon path from Google Material Icons (`google/material-design-icons`). Copyright Google LLC | Apache-2.0 (https://www.apache.org/licenses/LICENSE-2.0). |

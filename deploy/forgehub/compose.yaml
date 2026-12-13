@@ -10,6 +10,8 @@ services:
     env_file: forgehub.env
     environment:
       FLUXER_INSTALL_METHOD: compose
+      # Rath Forge's ember: the brand colour every theme is built from (the admin panel can still change it).
+      FLUXER_APP_THEME_COLOR: "#FC5D19"
       # One token for Fluxer's NATS and forge-bridge, from a file only root and user 65532 can read.
       FLUXER_NATS_AUTH_TOKEN_FILE: /run/forgehub/nats-token
       FLUXER_API_EXTENSIONS_FILE: /etc/forgehub/extensions.json

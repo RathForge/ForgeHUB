@@ -2496,7 +2496,7 @@ msgstr "{productName} {version} 已推出。請從您的軟體中心進行更新
 msgid "{productName} {version} is available. Update it with your package manager, or download the new version."
 msgstr "{productName} {version} 已推出。請使用您的套件管理程式進行更新，或下載新版本。"
 
-#. Accessible label for the Fluxer application icon.
+#. Accessible label for the application icon.
 #: src/features/ui/components/icons/FluxerIconMark.tsx
 msgid "{productName} application icon"
 msgstr "{productName} 應用程式圖示"
