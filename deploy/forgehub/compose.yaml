@@ -16,9 +16,9 @@ services:
       FLUXER_NATS_AUTH_TOKEN_FILE: /run/forgehub/nats-token
       FLUXER_API_EXTENSIONS_FILE: /etc/forgehub/extensions.json
     ports:
-      # Plain HTTP for Caddy only, on a free 271xx loopback port beside the panel (27100) and the portal (27120).
+      # Plain HTTP for Caddy only, on a 271xx loopback port beside the panel (27100) and the portal (27120); 27130 is taken on sage.
       # Voice goes straight to the container.
-      - "127.0.0.1:27130:8080"
+      - "127.0.0.1:27140:8080"
       - "7881:7881"
       - "7882:7882/udp"
     volumes:

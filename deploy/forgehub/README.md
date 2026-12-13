@@ -2,7 +2,7 @@
 
 Forge HUB runs on sage-vps next to the panel, at `https://forgehub.rathforge.com`:
 
-- `forgehub`: Fluxer with Forge HUB's changes (`ghcr.io/rathforge/forgehub`), in proxy mode. It serves plain HTTP on `127.0.0.1:27130` for the host's Caddy. Voice uses TCP 7881 and UDP 7882 directly.
+- `forgehub`: Fluxer with Forge HUB's changes (`ghcr.io/rathforge/forgehub`), in proxy mode. It serves plain HTTP on `127.0.0.1:27140` for the host's Caddy. Voice uses TCP 7881 and UDP 7882 directly.
 - `forge-bridge` (`ghcr.io/rathforge/forge-bridge`) answers the Forge page's API calls. Fluxer's NATS listens only on the container's loopback, so the bridge shares the `forgehub` container's network. Both read one NATS token from `secrets/nats-token`.
 - The panel: the bridge asks it what each staff member may do (`GET /api/hub/me`, with the panel's `hub` service token). The panel answers service callers only on the host's loopback, at `127.0.0.1:27100`, and its firewall lets only named users open that port. So the host runs `systemd/forgehub-panel-proxy.socket`:
   - It is a Unix socket mounted into the bridge's container alone, and only user 65532 can connect to it.
@@ -54,7 +54,7 @@ The panel side is in forge-platform: the `hub` service, the route, the firewall 
    chown 65532:65532 /opt/forgehub/secrets/panel-token && chmod 0400 /opt/forgehub/secrets/panel-token
    ```
 
-7. **Start.**
+7. **Start.** Check first that nothing listens on port 27140 (`ss -ltnp | grep 27140` prints nothing). If something does, pick another free port in `compose.yaml` and `forgehub.caddy`.
 
    ```sh
    docker compose up -d
@@ -86,7 +86,7 @@ Run "forgehub images" again, set `FORGEHUB_VERSION` in `.env` to the new version
 ## Notes
 
 - Fluxer backs up daily at 04:00 into the `forgehub-data` volume, under `/var/lib/fluxer/backups`, and keeps 7. Those go if the volume goes, so copy them off the host along with the panel's.
-- `FLUXER_EDGE_TRUSTED_PROXIES=private_ranges` trusts `X-Forwarded-For` from Docker's bridge, the only route to port 27130, which is published on loopback only.
+- `FLUXER_EDGE_TRUSTED_PROXIES=private_ranges` trusts `X-Forwarded-For` from Docker's bridge, the only route to port 27140, which is published on loopback only.
 - The bridge has no ports of its own. Anything that reaches it comes through Fluxer's API, after Fluxer has checked the session.
 - The bridge only reads from the panel, with no step-up. Before any write goes through Forge HUB, it gets its own second-factor check.
 - To cut Forge HUB off from the panel, run `forge-panel-cli service-token revoke --service hub`, or `systemctl stop forgehub-panel-proxy.socket`.

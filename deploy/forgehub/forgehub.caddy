@@ -10,7 +10,7 @@ forgehub.rathforge.com {
 		max_size 512MiB
 	}
 	# Caddy forwards WebSockets and sets X-Forwarded-For; Fluxer trusts that from Docker's private address.
-	reverse_proxy 127.0.0.1:27130 {
+	reverse_proxy 127.0.0.1:27140 {
 		transport http {
 			dial_timeout 5s
 		}
