@@ -36771,14 +36771,14 @@ msgstr "Caricamento potenza segnale"
 msgid "Signed in"
 msgstr "Accesso effettuato"
 
-#: src/features/forge/components/ForgePage.tsx
-msgid "Signed in as {role}. Staff tools such as the inbox, players, servers, board and docs will appear here."
-msgstr "Accesso effettuato come {role}. Gli strumenti dello staff, come posta in arrivo, giocatori, server, bacheca e documenti, compariranno qui."
-
 #. Line on the app authorization page that names the account the app will get access to. The tag wraps the account display name.
 #: src/features/auth/components/pages/oauth_authorize_page/OAuthAuthorizingAccount.tsx
 msgid "Signed in as <0>{displayName}</0>"
 msgstr "Accesso effettuato come <0>{displayName}</0>"
+
+#: src/features/forge/components/ForgePage.tsx
+msgid "Signed in to the staff panel as {name}. Staff tools such as the inbox, players, servers, board and docs will appear here."
+msgstr "Accesso effettuato al pannello dello staff come {name}. Gli strumenti dello staff, come posta in arrivo, giocatori, server, bacheca e documenti, compariranno qui."
 
 #. Settings section label for account sessions and devices.
 #: src/features/user/components/settings_utils/section_registry/GeneralSettingsSections.ts

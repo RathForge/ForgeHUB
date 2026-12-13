@@ -42,8 +42,13 @@ services:
       FORGE_BRIDGE_NATS_TOKEN_FILE: /run/forgehub/nats-token
       FORGE_BRIDGE_SUBJECT: forge.bridge
       FORGE_DISCORD_PROVIDER: discord
+      # The panel through forgehub-panel-proxy.socket on the host (systemd/), with the panel's hub service token.
+      FORGE_PANEL_SOCKET: /run/forgehub-panel/panel.sock
+      FORGE_PANEL_TOKEN_FILE: /run/forgehub/panel-token
     volumes:
       - ./secrets/nats-token:/run/forgehub/nats-token:ro
+      - ./secrets/panel-token:/run/forgehub/panel-token:ro
+      - /run/forgehub-panel:/run/forgehub-panel:ro
 
 volumes:
   forgehub-data:

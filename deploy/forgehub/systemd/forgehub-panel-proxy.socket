@@ -1,0 +1,16 @@
+# Forge HUB's way to the staff panel (deploy/forgehub/README.md). forge-bridge runs inside Forge HUB's container, and
+# the panel answers service callers on the host's loopback only (127.0.0.1:27100, which forge-panel-firewall.nft opens
+# to named users). This socket is mounted into forge-bridge's container alone, and only its user (65532) may connect.
+[Unit]
+Description=Forge HUB panel proxy socket
+
+[Socket]
+ListenStream=/run/forgehub-panel/panel.sock
+SocketUser=65532
+SocketGroup=65532
+SocketMode=0600
+DirectoryMode=0755
+RemoveOnStop=yes
+
+[Install]
+WantedBy=sockets.target

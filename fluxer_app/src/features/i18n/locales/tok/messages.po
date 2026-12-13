@@ -36769,13 +36769,13 @@ msgstr ""
 msgid "Signed in"
 msgstr ""
 
-#: src/features/forge/components/ForgePage.tsx
-msgid "Signed in as {role}. Staff tools such as the inbox, players, servers, board and docs will appear here."
-msgstr ""
-
 #. Line on the app authorization page that names the account the app will get access to. The tag wraps the account display name.
 #: src/features/auth/components/pages/oauth_authorize_page/OAuthAuthorizingAccount.tsx
 msgid "Signed in as <0>{displayName}</0>"
+msgstr ""
+
+#: src/features/forge/components/ForgePage.tsx
+msgid "Signed in to the staff panel as {name}. Staff tools such as the inbox, players, servers, board and docs will appear here."
 msgstr ""
 
 #. Settings section label for account sessions and devices.

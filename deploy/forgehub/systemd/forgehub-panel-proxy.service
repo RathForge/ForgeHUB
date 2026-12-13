@@ -1,0 +1,27 @@
+# Forwards forge-bridge's requests from forgehub-panel-proxy.socket to the panel on 127.0.0.1:27100, as the forgehub
+# user, the one user forge-panel-firewall.nft lets open 27100 for Forge HUB. Started by the socket when used.
+[Unit]
+Description=Forge HUB panel proxy
+Requires=forgehub-panel-proxy.socket
+After=forgehub-panel-proxy.socket
+
+[Service]
+ExecStart=/usr/lib/systemd/systemd-socket-proxyd --exit-idle-time=10min 127.0.0.1:27100
+User=forgehub
+Group=forgehub
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_INET AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+RestrictNamespaces=yes
+LockPersonality=yes
+MemoryDenyWriteExecute=yes
+SystemCallArchitectures=native

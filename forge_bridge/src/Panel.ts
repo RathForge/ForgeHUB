@@ -1,35 +1,32 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// The staff panel (forge-platform) stays the source of truth for staff roles and permissions. forge-bridge asks it,
-// as the acting staff member's Discord id, what that person may do.
+// The staff panel (forge-platform) stays the source of truth for staff and their permissions. forge-bridge asks it,
+// as the acting staff member's Discord id, what that person may do: GET /api/hub/me with the panel's `hub` service
+// token (forge-platform, apps/forge-panel/server/http/routes/hub.ts).
 
-export interface StaffRole {
-	key: string;
-	title: string;
-	rank: number;
-}
-
-export interface StaffGrant {
+export interface StaffPermission {
 	permission: string;
-	/** The game server the grant is limited to, or null for every server. */
-	server: string | null;
+	/** The game servers the permission covers, or '*' for every one. */
+	servers: Array<string> | '*';
 }
 
 export interface StaffAccess {
-	role: StaffRole;
-	grants: Array<StaffGrant>;
+	/** The staff member's panel user id. */
+	user_id: string;
+	display: string;
+	locale: string;
+	rank: number;
+	servers: Array<string> | '*';
+	permissions: Array<StaffPermission>;
 }
 
 export interface PanelClient {
 	readonly configured: boolean;
-	/** The staff member's role and grants, or null when this Discord account has no panel role. */
+	/** The staff member's access, or null when no active panel user has this Discord id. */
 	getStaffAccess(discordId: string): Promise<StaffAccess | null>;
 }
 
-/**
- * Used until the panel client is written. The panel's API lives in forge-platform, which forge-bridge's authors
- * can't read yet, so no endpoint is guessed here: /forge/me reports the panel as not configured.
- */
+/** Used when no panel is set up (no token or no address): /forge/me reports the panel as not configured. */
 export const UNCONFIGURED_PANEL: PanelClient = {
 	configured: false,
 	async getStaffAccess() {

@@ -18,7 +18,7 @@ forge-bridge is the service behind Forge HUB's Forge tabs. Fluxer's API checks t
 | `unavailable` | The panel didn't answer |
 | `ok` | `panel.access` holds the role and grants |
 
-The panel client is not written yet, so every linked user gets `not_configured`. The interface to implement is `PanelClient` in `src/Panel.ts`.
+It asks the staff panel (forge-platform) what each linked staff member may do: `GET /api/hub/me` with the panel's `hub` service token and the member's Discord id (`src/PanelHttp.ts`). Without a panel address and token, every linked user gets `not_configured`.
 
 ## Set up on an instance
 
@@ -37,6 +37,10 @@ The panel client is not written yet, so every linked user gets `not_configured`.
 | `FORGE_BRIDGE_NATS_TOKEN_FILE` | none | A file with the NATS token, in place of `FORGE_BRIDGE_NATS_TOKEN` |
 | `FORGE_BRIDGE_SUBJECT` | `forge.bridge` | Must match `subject` in `extensions.json` |
 | `FORGE_DISCORD_PROVIDER` | `discord` | The id of the Discord connection provider |
+| `FORGE_PANEL_SOCKET` | none | A Unix socket that forwards to the panel (how the bridge reaches it from a container) |
+| `FORGE_PANEL_URL` | none | The panel's loopback URL, such as `http://127.0.0.1:27100`, in place of `FORGE_PANEL_SOCKET` |
+| `FORGE_PANEL_TOKEN` | none | The panel's `hub` service token (`forge-panel-cli service-token issue --service hub`) |
+| `FORGE_PANEL_TOKEN_FILE` | none | A file with that token, in place of `FORGE_PANEL_TOKEN` |
 
 ## Image
 

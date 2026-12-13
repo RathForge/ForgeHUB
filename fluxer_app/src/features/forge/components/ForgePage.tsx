@@ -66,8 +66,9 @@ const TEXT = {
 	}),
 	readyTitle: msg({message: 'Forge is ready', comment: `Title of the Forge page for staff with a role. ${NOTE}`}),
 	readyBody: msg({
-		message: 'Signed in as {role}. Staff tools such as the inbox, players, servers, board and docs will appear here.',
-		comment: `Body of the Forge page for staff. {role} is the staff role title from the panel, such as Moderator. ${NOTE}`,
+		message:
+			'Signed in to the staff panel as {name}. Staff tools such as the inbox, players, servers, board and docs will appear here.',
+		comment: `Body of the Forge page for staff. {name} is the person's display name in the staff panel. ${NOTE}`,
 	}),
 };
 
@@ -94,7 +95,7 @@ function screenForMe(me: ForgeMe, retry: () => void): Screen {
 		case 'unavailable':
 			return {title: TEXT.panelDownTitle, body: TEXT.panelDownBody, action: {label: TEXT.retry, onClick: retry}};
 		case 'ok':
-			return {title: TEXT.readyTitle, body: TEXT.readyBody, values: {role: me.panel.access?.role.title ?? ''}};
+			return {title: TEXT.readyTitle, body: TEXT.readyBody, values: {name: me.panel.access?.display ?? ''}};
 	}
 }
 

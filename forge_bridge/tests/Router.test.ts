@@ -59,10 +59,14 @@ describe('GET /forge/me', () => {
 		});
 	});
 
-	it('returns the panel role and grants for the Discord id', async () => {
+	it('returns the panel access for the Discord id', async () => {
 		const access = {
-			role: {key: 'moderator', title: 'Moderator', rank: 20},
-			grants: [{permission: 'player.kick', server: 'chronix'}],
+			user_id: '7',
+			display: 'Minerva',
+			locale: 'it',
+			rank: 20,
+			servers: ['ita'],
+			permissions: [{permission: 'reports.manage', servers: ['ita']}],
 		};
 		const asked: Array<string> = [];
 		const reply = await handleRequest(request('GET /forge/me', {connections: [DISCORD]}), {

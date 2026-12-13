@@ -10,9 +10,15 @@ const FORGE_ME_ENDPOINT = '/forge/me';
 
 type ForgePanelStatus = 'needs_discord' | 'not_configured' | 'no_role' | 'unavailable' | 'ok';
 
-interface ForgeStaffAccess {
-	role: {key: string; title: string; rank: number};
-	grants: Array<{permission: string; server: string | null}>;
+/** What the staff panel says the signed-in staff member may do (forge-platform's GET /api/hub/me). */
+export interface ForgeStaffAccess {
+	user_id: string;
+	display: string;
+	locale: string;
+	rank: number;
+	/** The game servers they work on, or '*' for every one. */
+	servers: Array<string> | '*';
+	permissions: Array<{permission: string; servers: Array<string> | '*'}>;
 }
 
 export interface ForgeMe {
