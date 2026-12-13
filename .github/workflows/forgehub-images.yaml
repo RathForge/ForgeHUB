@@ -87,8 +87,11 @@ jobs:
         env:
           DOCKER_BUILD_SUMMARY: false
           DOCKER_BUILD_RECORD_UPLOAD: false
+      # build-push-action pushes the image without loading it into the runner's Docker, so pull it to test it.
       - name: smoke test
-        run: tools/dist/image-smoke.sh "ghcr.io/${OWNER}/forgehub:${VERSION}"
+        run: |
+          docker pull "ghcr.io/${OWNER}/forgehub:${VERSION}"
+          tools/dist/image-smoke.sh "ghcr.io/${OWNER}/forgehub:${VERSION}"
 
   forge-bridge:
     name: build the forge-bridge image
