@@ -4,13 +4,13 @@ Forge HUB is Rath Forge's chat app for its community and staff. It is a fork of 
 
 ## Status
 
-Early groundwork:
+Live at https://forgehub.rathforge.com (runbook: [deploy/forgehub](./deploy/forgehub/README.md)). What the Forge area has and what comes next: [FORGE_ROADMAP.md](./FORGE_ROADMAP.md).
 
-- Renamed from Fluxer to Forge HUB in the web app, API defaults and admin panel.
-- A Forge tab under Explore in the server list (`/channels/@forge`). It asks forge-bridge who the user is and shows the matching screen: link Discord, no staff role, panel not connected, or ready.
-- [forge-bridge](./forge_bridge/README.md), the service behind the Forge tabs, answering `GET /forge/me`. It can't reach the staff panel yet.
+- Renamed from Fluxer to Forge HUB in the web app, API defaults and admin panel; its logo, colours and images are set in the admin panel.
+- A Forge tab under Explore in the server list (`/channels/@forge`). It asks forge-bridge who the user is and shows the matching screen: link Discord, no staff role, panel not connected, or ready, then the staff tools.
+- [forge-bridge](./forge_bridge/README.md), the service behind the Forge tabs: the staff panel's views (inbox, servers, players) as the person's own panel role, and the staff board.
 - Prompts for Fluxer's phone and desktop apps are hidden: Forge HUB is desktop and browser only.
-- Not yet: Forge HUB logo and colours, the desktop app's name, icons and update channel, and the panel and Hub clients in forge-bridge.
+- Not yet: the desktop app's name, icons and update channel.
 
 ## How it differs from Fluxer
 

@@ -1355,6 +1355,10 @@ msgstr "{count, plural, one {# channel} other {# na channel}}"
 msgid "{count, plural, one {# character selected} other {# characters selected}}"
 msgstr "{count, plural, one {# character ang napili} other {# character ang napili}}"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "{count, plural, one {# character} other {# characters}}"
+msgstr ""
+
 #. Screen-reader status text in Explore. {count} is the total number of matching communities.
 #: src/features/discovery/discovery/DiscoveryPage.tsx
 msgid "{count, plural, one {# community found} other {# communities found}}"
@@ -1841,6 +1845,10 @@ msgstr "{days, plural, one {# araw} other {# araw}}"
 msgid "{days, plural, one {Your invite link expires in # day.} other {Your invite link expires in # days.}}"
 msgstr "{days, plural, one {Mag-e-expire ang invite link mo sa loob ng # araw.} other {Mag-e-expire ang invite link mo sa loob ng # araw.}}"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "{days}d {hours}h {minutes}m"
+msgstr ""
+
 #. Audio device label for a default route with the concrete microphone or speaker endpoint in parentheses. defaultDeviceLabel is already localized, for example "Windows Default".
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
 msgid "{defaultDeviceLabel} ({endpointLabel})"
@@ -2077,6 +2085,10 @@ msgstr "{fps} FPS"
 msgid "{frameRate} FPS"
 msgstr "{frameRate} FPS"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "{group} · grade {grade}"
+msgstr ""
+
 #. Short label in the app layout channel list content. Preserve {guildName}; it is inserted by code.
 #: src/features/app/components/layout/ChannelListContent.tsx
 msgid "{guildName} channels"
@@ -2116,6 +2128,10 @@ msgstr "{hours, plural, one {# oras} other {# oras}} at {minutes, plural, one {#
 #: src/features/invite/components/modals/InviteModal.tsx
 msgid "{hours, plural, one {Your invite link expires in # hour.} other {Your invite link expires in # hours.}}"
 msgstr "{hours, plural, one {Mag-e-expire ang invite link mo sa loob ng # oras.} other {Mag-e-expire ang invite link mo sa loob ng # oras.}}"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "{hours}h {minutes}m"
+msgstr ""
 
 #. Attachment summary in the forward modal message preview when the message has both images and videos. imageCount and videoCount are the number of each.
 #: src/features/messaging/components/modals/ForwardMessagePreview.tsx
@@ -2397,6 +2413,10 @@ msgstr "{optionName}, kailangang {optionType} na opsyon"
 #: src/features/app/components/dialogs/components/PurchaseDisclaimer.tsx
 msgid "{PAYMENT_PROVIDER_NAME} handles payment securely."
 msgstr "Ligtas na pinoproseso ng {PAYMENT_PROVIDER_NAME} ang bayad."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "{people, plural, one {# person} other {# people}} · {accounts, plural, one {# account} other {# accounts}}"
+msgstr ""
 
 #. Shown next to "Tied answers" in the message posted when a poll ends with a tie. {percent} is the share of the votes each tied answer got.
 #: src/features/channel/components/PollResultMessage.tsx
@@ -2862,6 +2882,14 @@ msgstr "Pinadalhan ka ni {sender} ng regalo"
 msgid "{senderName} is passing you an {operatorPassName}. Select to accept or decline."
 msgstr "Ipinapasa sa iyo ni {senderName} ang isang {operatorPassName}. Piliin para tanggapin o tanggihan."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "{server} couldn’t be searched ({error})."
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "{size} KB"
+msgstr ""
+
 #. Option of the "Font size" setting in the quick CSS editor. {size} is a number of pixels.
 #: src/features/theme_settings/components/QuickCssEditorSettings.tsx
 msgid "{size} px"
@@ -2916,6 +2944,14 @@ msgstr "{threeDays} araw"
 #: src/features/app/config/TimeWindowPresets.ts
 msgid "{threeHours} hours"
 msgstr "{threeHours} oras"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "{time}: healthy"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "{time}: unhealthy"
+msgstr ""
 
 #. Result count header in the channel search results panel. Plural cases describe the result count.
 #: src/features/channel/components/channel_search_results/ChannelSearchResultsShared.tsx
@@ -3138,6 +3174,10 @@ msgstr "@mention"
 #: src/features/user/components/settings_utils/section_registry/NotificationsSections.ts
 msgid "/tts"
 msgstr "/tts"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "#{id}"
+msgstr ""
 
 #. Settings search synonym for the Operator Pass settings tab. #operators is a channel name, keep it as is.
 #: src/features/user/components/settings_utils/search_index/OperatorPassIndex.ts
@@ -3532,6 +3572,10 @@ msgstr "7 araw"
 msgid "a channel"
 msgstr "isang channel"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "a clean shutdown"
+msgstr ""
+
 #. Shown under the "This emoji is from" or "This sticker is from" label in the expression info card when the source community is private to the viewer or cannot be reached.
 #: src/features/expressions/components/ExpressionInfoCard.tsx
 msgid "A community that is either invite-only or unavailable."
@@ -3847,6 +3891,19 @@ msgstr "Accessible na live region"
 msgid "Account"
 msgstr "Account"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-player"
+msgid "Account"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Account {id}"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Account {id} on {server}"
+msgstr ""
+
 #. Tray and dock menu account item while streamer mode hides personal information. {number} is the account position in the list, such as 2.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Account {number}"
@@ -3895,6 +3952,10 @@ msgstr "Data ng account"
 #: src/features/auth/AccountDisplayUtils.ts
 msgid "Account details unavailable"
 msgstr "Hindi available ang mga detalye ng account"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Account id"
+msgstr ""
 
 #. One line of the support email written for the user. accountId is the numeric account ID.
 #: src/features/user/utils/MessagingPausedHelpEmail.ts
@@ -3991,6 +4052,11 @@ msgstr "Aksyon na may parehong icon."
 #: src/features/user/components/settings_utils/search_index/DevicesIndex.ts
 msgid "Active"
 msgstr "Aktibo"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-status"
+msgid "Active"
+msgstr ""
 
 #. Short status label for the account currently signed in.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
@@ -5027,6 +5093,14 @@ msgstr "Kapag na-delete na ang account mo, hindi mo na mai-delete ang mga mensah
 msgid "Age restriction"
 msgstr "Limitasyon sa edad"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Agent"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Agent offline"
+msgstr ""
+
 #. Short label in the language and locale names. Keep it concise.
 #: src/features/user/utils/LocaleUtils.ts
 msgid "Albanian"
@@ -5079,6 +5153,11 @@ msgstr "Lahat"
 msgctxt "code-editor"
 msgid "All"
 msgstr "Lahat"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-status"
+msgid "All"
+msgstr ""
 
 #: src/features/app/components/dialogs/components/plutonium/SubscriptionDescription.tsx
 msgid "All <0/> for <1>{effectiveMonthlyPrice}/month</1>."
@@ -5176,6 +5255,11 @@ msgstr "Lahat ng mensahe"
 
 #: src/features/forge/board/BoardText.ts
 msgid "All priorities"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-staff"
+msgid "All servers"
 msgstr ""
 
 #: src/features/user/components/modals/tabs/component_gallery_tab/IndicatorsTab.tsx
@@ -5941,6 +6025,10 @@ msgstr "Sagutin ang papasok na call"
 #: src/features/messaging/components/modals/poll/PollForm.tsx
 msgid "Answers"
 msgstr "Mga sagot"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Any category"
+msgstr ""
 
 #: src/features/user/components/modals/tabs/keybinds_tab/shared.ts
 msgid "Any key"
@@ -7083,6 +7171,14 @@ msgstr "Bumalik sa pag-sign in"
 msgid "Back to sticker"
 msgstr "Bumalik sa sticker"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Back to the queue"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Back to the results"
+msgstr ""
+
 #. Tooltip / aria label on the back button that returns from the call view to the voice channel view.
 #: src/features/voice/components/VoiceCallView.tsx
 msgid "Back to voice channel"
@@ -7212,6 +7308,10 @@ msgstr "I-ban si {tag}"
 msgid "Ban a member from this community."
 msgstr "Mag-ban ng miyembro sa komunidad na ito."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Ban appeal"
+msgstr ""
+
 #. Button or menu action label in the ban details modal. Keep it concise. Keep the tone plain and specific.
 #: src/features/moderation/components/modals/BanDetailsModal.tsx
 msgid "Ban details"
@@ -7263,6 +7363,10 @@ msgstr "Na-ban si {targetUserTag} sa komunidad"
 msgid "Banned by"
 msgstr "Na-ban ni"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Banned id: {provider} {subject}"
+msgstr ""
+
 #: src/features/moderation/components/modals/BanDetailsModal.tsx
 msgid "Banned on"
 msgstr "Na-ban noong"
@@ -7293,6 +7397,10 @@ msgstr "Pagpili ng mode ng banner"
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/fields/GuildBannerUploadField.tsx
 msgid "Banner preview"
 msgstr "Preview ng banner"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Bans"
+msgstr ""
 
 #. Community settings tab for banned users.
 #: src/features/user/components/settings_utils/GuildSettingsConstants.ts
@@ -7853,6 +7961,11 @@ msgstr "Pinapayagan lang ito ng mga browser sa mga site na gumagamit ng HTTPS, a
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "Browsers set to a dark theme show this instead of the favicon. Add one when your favicon is too dark to see on a dark tab. Use a square PNG, at least 64 by 64 pixels and up to {size}."
 msgstr "Ito ang ipinapakita ng mga browser na nakatakda sa madilim na tema sa halip na ang favicon. Magdagdag nito kapag masyadong madilim ang favicon mo para makita sa madilim na tab. Gumamit ng parisukat na PNG, hindi bababa sa 64 by 64 pixel at hanggang {size}."
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-category"
+msgid "Bug"
+msgstr ""
 
 #. Description shown on the settings page above the Export my data button.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/data_request_modal/DataRequestModal.tsx
@@ -8448,6 +8561,11 @@ msgstr "kategorya"
 #: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
 msgid "Category"
 msgstr "Kategorya"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Category"
+msgstr ""
 
 #. Title in a modal shown before opening a category with a custom content warning.
 #: src/features/channel/components/MatureContentChannelGate.tsx
@@ -9204,10 +9322,18 @@ msgstr "Mga channel na sumusunod sa kategoryang ito: {channelNames}"
 msgid "Channels that follow this category: {channelNames} and {count, plural, one {# more} other {# more}}"
 msgstr "Mga channel na sumusunod sa kategoryang ito: {channelNames} at {count} pa"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Character {id}"
+msgstr ""
+
 #. Character counter status indicating the input exceeds the limit by a number of characters.
 #: src/features/ui/character_counter/CharacterCountMessages.ts
 msgid "Character limit exceeded by {remaining}"
 msgstr "Lumampas nang {remaining} sa limit ng character"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Characters"
+msgstr ""
 
 #. Plutonium page list item for the message length limit.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
@@ -9835,9 +9961,26 @@ msgstr "I-claim ang regalo mo para ma-activate ang {premiumProductName} subscrip
 msgid "Claimed"
 msgstr ""
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-status"
+msgid "Claimed"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Claimed by"
+msgstr ""
+
 #. Line on a claimed gift in the gift inventory. userTag is the display name of the person who claimed it.
 #: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
 msgid "Claimed by {userTag} on {date}"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Claimed by anyone"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Claimed by me"
 msgstr ""
 
 #. Settings section label for gifts claimed in the last 7 days.
@@ -10111,6 +10254,10 @@ msgstr "Na-regenerate ang client secret. I-update ang anumang code na gumagamit 
 msgid "Clock"
 msgstr "Orasan"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Clock off by {seconds} s"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/AdvancedSettingsIndex.ts
 msgid "Clone emoji"
@@ -10178,6 +10325,10 @@ msgstr "Isara ang media viewer"
 msgid "Close modal"
 msgstr "Isara ang modal"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Close reason (visible to the player)"
+msgstr ""
+
 #. Body of the close confirmation alert for a group DM. Reassures that the DM can be reopened.
 #: src/features/channel/components/direct_message/useDMListItemHandlers.tsx
 msgid "Close this group DM? You can reopen it anytime."
@@ -10220,6 +10371,16 @@ msgstr "Isara ang DM mo kay {username}? Puwede mo itong buksan ulit anumang oras
 msgid "Closed"
 msgstr "Sarado"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket"
+msgid "Closed"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-status"
+msgid "Closed"
+msgstr ""
+
 #. Summary chip on the confirm step indicating only previously-closed 1:1 DMs are included.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/data_request_modal/DataRequestModal.tsx
 msgid "Closed direct messages"
@@ -10229,6 +10390,10 @@ msgstr "Mga saradong direktang mensahe"
 #: src/features/user/components/modals/tabs/privacy_safety_tab/data_request_modal/DataRequestModal.tsx
 msgid "Closed DMs"
 msgstr "Mga saradong DM"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Closed on its own: the player didn’t answer."
+msgstr ""
 
 #. Tab in the thread browser that lists closed private threads. Keep it short, it shares a row with Active and Closed.
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
@@ -10604,6 +10769,10 @@ msgstr "ID ng komunidad"
 #: src/features/moderation/components/report/ReportStepDetails.tsx
 msgid "Community ID is required."
 msgstr "Kailangan ang ID ng komunidad."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Community manager"
+msgstr ""
 
 #. Title of the developer-mode community member debug modal.
 #: src/features/ui/action_menu/items/DebugMenuItems.tsx
@@ -11528,6 +11697,10 @@ msgstr "Kontrolin ang unread indicator ng mga naka-mute na channel sa mga listah
 #: src/features/user/components/settings_utils/section_registry/AccessibilitySections.ts
 msgid "Control which chat updates are announced by assistive technology."
 msgstr "Kontrolin kung aling mga update sa chat ang inaanunsyo ng assistive technology."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Conversation"
+msgstr ""
 
 #: src/features/channel/components/channel_view/DMChannelView.tsx
 msgid "Conversation not found"
@@ -12866,6 +13039,10 @@ msgstr "Bansang kinaroroonan mo"
 msgid "Country: {country}"
 msgstr "Bansa: {country}"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Counts"
+msgstr ""
+
 #. Hint under the When the poll ends option of Show results when creating a poll.
 #: src/features/messaging/components/modals/poll/PollForm.tsx
 msgid "Counts stay hidden until the poll ends."
@@ -13152,6 +13329,11 @@ msgstr "Gumawa, mag-edit o mag-delete ng mga webhook."
 #: src/features/invite/components/InviteListItem.tsx
 msgid "Created"
 msgstr "Ginawa"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-player"
+msgid "Created"
+msgstr ""
 
 #: src/features/user/components/modals/tabs/applications_tab/ApplicationsList.tsx
 msgid "Created {createdAt}"
@@ -14466,6 +14648,10 @@ msgstr "Siksik na layout"
 msgid "Deny"
 msgstr "Tanggihan"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Deployed"
+msgstr ""
+
 #. Placeholder of the alt text field of a favorite.
 #: src/features/favorites/components/FavoritesMessages.ts
 msgid "Describe it for people using screen readers"
@@ -15024,6 +15210,11 @@ msgstr "I-disable ang video sa device na ito"
 msgid "Disabled"
 msgstr "Naka-disable"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server"
+msgid "Disabled"
+msgstr ""
+
 #. Button or menu action label in the selections tab. Keep it concise.
 #: src/features/user/components/modals/tabs/component_gallery_tab/SelectionsTab.tsx
 msgid "Disabled (checked)"
@@ -15156,6 +15347,20 @@ msgstr "Hindi nakakonekta"
 msgctxt "voice-connection-status"
 msgid "Disconnected"
 msgstr "Hindi nakakonekta"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-player-id"
+msgid "Discord"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Discord id"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-player"
+msgid "Discord id"
+msgstr ""
 
 #. Short label in the bot profile section. Keep it concise.
 #: src/features/user/components/modals/tabs/applications_tab/application_detail/BotProfileSection.tsx
@@ -15475,6 +15680,10 @@ msgstr "Huwag nang imungkahi ulit ang {deviceName}"
 msgid "Donate"
 msgstr "Mag-donate"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Donations"
+msgstr ""
+
 #. Button that closes the recovery kit modal once the kit is stored.
 #. Button that turns off selecting several favorites.
 #. Generic action or status label indicating that the current flow is complete.
@@ -15513,6 +15722,16 @@ msgstr "I-double-click ang isang tao para panoorin ang stream niya."
 #: src/features/user/components/settings_utils/search_index/ChatSettingsIndex.ts
 msgid "Double-click your own message to edit it, or someone else's message to reply to it"
 msgstr "I-double-click ang sarili mong mensahe para i-edit ito, o ang mensahe ng iba para sagutin ito"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-game-db"
+msgid "Down"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server"
+msgid "Down"
+msgstr ""
 
 #. Button that downloads account backup codes as a text file.
 #. Generic action label that downloads an attachment / file.
@@ -16816,6 +17035,10 @@ msgstr "Endpoint"
 msgid "Endpoint:"
 msgstr "Endpoint:"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Ends {time}"
+msgstr ""
+
 #. Short label in the language and locale names. Keep it concise.
 #: src/features/user/utils/LocaleUtils.ts
 msgid "English"
@@ -17214,6 +17437,10 @@ msgstr "Volume ng entrance sound"
 msgid "Entrance sounds unavailable"
 msgstr "Hindi available ang mga entrance sound"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Epic id"
+msgstr ""
+
 #. Heading shown above the error message in the channel search results error state.
 #: src/features/channel/components/bottomsheets/ChannelSearchBottomSheet.tsx
 #: src/features/channel/components/channel_search_results/ChannelSearchResultsShared.tsx
@@ -17494,6 +17721,16 @@ msgstr "Mag-e-expire pagkalipas ng"
 msgid "Expired"
 msgstr "Expired na"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ban"
+msgid "Expired"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-warning"
+msgid "Expired"
+msgstr ""
+
 #. Developer premium-state scenario label.
 #: src/features/devtools/components/PremiumScenarioOptions.ts
 msgid "Expired (over 30 days ago)"
@@ -17527,6 +17764,10 @@ msgstr "Nag-expire noong <0>{expiredDate}</0>. Hindi na aktibo ang <1/>. Puwede 
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Expires"
 msgstr "Mag-e-expire"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Expires {time}"
+msgstr ""
 
 #. Label in the channel and chat attachment mosaic. Preserve {earliest}, {latest}; they are inserted by code.
 #: src/features/channel/components/embeds/attachments/AttachmentMosaic.tsx
@@ -18221,6 +18462,10 @@ msgstr "Filename"
 msgid "Files"
 msgstr "Mga file"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Files open on the staff panel."
+msgstr ""
+
 #. Helper text in the upload drop modal when shift-drop is active.
 #: src/features/messaging/components/modals/UploadDropModal.tsx
 msgid "Files will be sent immediately without preview."
@@ -18265,6 +18510,10 @@ msgstr "I-filter ayon sa petsa ng paggawa ng account"
 msgid "Filter by action"
 msgstr "I-filter ayon sa aksyon"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Filter by category"
+msgstr ""
+
 #. Title of the mobile in: (channel) filter sheet in message search. Title Case.
 #: src/features/search/components/search/ChannelFilterSheet.tsx
 msgid "Filter by channel"
@@ -18301,12 +18550,20 @@ msgstr ""
 msgid "Filter by roles"
 msgstr "I-filter ayon sa mga role"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Filter by status"
+msgstr ""
+
 #. Label of the user filter dropdown in the activity log tab.
 #. Short label in the search user filter sheet. Keep it concise.
 #: src/features/guild/components/modals/guild_tabs/GuildAuditLogTab.tsx
 #: src/features/search/components/search/UserFilterSheet.tsx
 msgid "Filter by user"
 msgstr "I-filter ayon sa user"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Filter by who claimed it"
+msgstr ""
 
 #. Activity log value for the explicit content filter setting that filters messages from every member.
 #. Explicit content filter option in the community moderation settings tab. Checks images and videos from every member regardless of role.
@@ -18884,6 +19141,10 @@ msgstr "Sapilitang aktibong slowmode"
 msgid "Force unknown message type"
 msgstr "Sapilitang hindi kilalang uri ng mensahe"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "forced"
+msgstr ""
+
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/channel/components/channel_header_components/developer_tools/DeveloperToolsShared.ts
 msgid "Forced off"
@@ -18921,6 +19182,10 @@ msgstr ""
 msgid "Forge sections"
 msgstr ""
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Forge shows tickets read only for now. Reply, claim or close this ticket on the staff panel."
+msgstr ""
+
 #: src/features/forge/components/ForgePage.tsx
 msgid "Forge uses your Discord account to find your staff role. Link it in Settings under Connections."
 msgstr ""
@@ -18949,6 +19214,10 @@ msgstr "Nakalimutan ang password"
 #: src/features/auth/AuthMessageDescriptors.ts
 msgid "Forgot your password?"
 msgstr "Nakalimutan ang password mo?"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Form answers"
+msgstr ""
 
 #. Button in the quick CSS editor that tidies the indentation and spacing of the CSS.
 #: src/features/theme_settings/components/QuickCssEditor.tsx
@@ -19325,6 +19594,18 @@ msgstr "Gallery"
 msgid "Game controller"
 msgstr "Game controller"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Game database"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Game language"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Game server"
+msgstr ""
+
 #: src/features/input/utils/KeybindUtils.ts
 msgctxt "gamepad-button-name"
 msgid "Gamepad A / Cross"
@@ -19443,6 +19724,10 @@ msgstr "GDPR"
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "General"
 msgstr "Pangkalahatan"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "General help"
+msgstr ""
 
 #. Short label in the add friends to group modal. Keep it concise.
 #: src/features/relationship/components/modals/AddFriendsToGroupModal.tsx
@@ -19803,6 +20088,10 @@ msgstr "Lagyan ng pangalan ang thread bago ipadala."
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 msgid "Give your post a title"
 msgstr "Lagyan ng pamagat ang post mo"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Given {time}"
+msgstr ""
 
 #. Randomly selected welcome message that appears as a system message when a user joins a community. Plural placeholder is the new member username. Tone is friendly and warm; keep variety across these strings.
 #: src/features/messaging/utils/SystemMessageUtils.tsx
@@ -20216,6 +20505,10 @@ msgstr "Handle"
 msgid "Hang out with voice, video and screen share"
 msgstr "Mag-hang out gamit ang boses, video at screen share"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Hard stop"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/DesktopSettingsIndex.ts
 msgid "Hardware"
@@ -20234,6 +20527,10 @@ msgstr "Puwedeng magdulot ng glitch sa rendering ng mga transparent na window an
 #: src/features/user/components/settings_utils/search_index/VoiceVideoIndex.ts
 msgid "Hardware encoder"
 msgstr "Hardware encoder"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Hardware ids and IP addresses stay on the staff panel."
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/AccountSecurityIndex.ts
@@ -20957,6 +21254,10 @@ msgstr "Masyadong malaki ang file ng icon"
 msgid "Icon file is too large. Choose a file smaller than {imageMaxSizeLabel}."
 msgstr "Masyadong malaki ang file ng icon. Pumili ng file na mas maliit sa {imageMaxSizeLabel}."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "id {id} · uuid {uuid}"
+msgstr ""
+
 #: src/features/forge/board/BoardText.ts
 msgid "Ideas"
 msgstr ""
@@ -21482,6 +21783,14 @@ msgstr "Sa channel"
 msgid "In channels I moderate"
 msgstr "Sa mga channel na mino-moderate ko"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "In force"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "In game"
+msgstr ""
+
 #: src/features/forge/board/BoardText.ts
 msgid "In progress"
 msgstr ""
@@ -21543,6 +21852,11 @@ msgstr "Timeout kapag hindi aktibo"
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Inbox"
 msgstr "Inbox"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-section"
+msgid "Inbox"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/KeybindsIndex.ts
@@ -21926,6 +22240,14 @@ msgstr "Wika ng interface"
 #: src/features/user/components/settings_utils/section_registry/AppearanceSections.ts
 msgid "Interface size"
 msgstr "Laki ng interface"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Internal note"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Internal note. The player never sees it."
+msgstr ""
 
 #. Error message in the use entrance sound.
 #: src/features/user/utils/UserMessageDescriptors.ts
@@ -22879,6 +23201,11 @@ msgstr "Klipy API key"
 msgid "Korean"
 msgstr "Korean"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server-channel"
+msgid "Lab"
+msgstr ""
+
 #. Label for the language selector in the auth preferences step.
 #. Label for the language selector on the first setup wizard screen.
 #. Settings search entry label. Also used as a search synonym in the settings search bar.
@@ -22923,6 +23250,14 @@ msgstr "Huling binago: hindi pa kailanman"
 #: src/features/favorites/components/FavoritesSettings.tsx
 msgid "Last copied"
 msgstr "Huling kinopya"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Last seen"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Last start"
+msgstr ""
 
 #: src/features/user/components/modals/tabs/DevicesTab.tsx
 msgid "Last used"
@@ -23295,6 +23630,14 @@ msgstr "Lifetime"
 msgid "Lifetime {premiumProductName}"
 msgstr "Lifetime na {premiumProductName}"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Lifted"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Lifted {time}"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/expressions/components/modals/sticker_form/StickerPreview.tsx
 #: src/features/user/components/settings_utils/section_registry/ThemesSections.ts
@@ -23524,6 +23867,10 @@ msgstr "Na-link ang {length, plural, one {# theme file} other {# theme file}}. A
 msgid "Linked accounts"
 msgstr "Mga naka-link na account"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Linked by the same Discord/Steam id, not verified"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Linked devices"
@@ -23624,6 +23971,11 @@ msgstr ""
 msgid "Live"
 msgstr "Live"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server-channel"
+msgid "Live"
+msgstr ""
+
 #. Status next to the name and avatar the Operators' wall shows for this account.
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassWallSettings.tsx
 msgctxt "operators-wall-status"
@@ -23703,12 +24055,28 @@ msgstr "Nilo-load ang mga reaksyon"
 msgid "Loading states"
 msgstr "Mga loading state"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Loading the account…"
+msgstr ""
+
 #: src/features/forge/board/BoardText.ts
 msgid "Loading the board…"
 msgstr ""
 
 #: src/features/forge/board/BoardText.ts
 msgid "Loading the card…"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Loading the inbox…"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Loading the servers…"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Loading the ticket…"
 msgstr ""
 
 #: src/features/theme/components/modals/ThemeAcceptModal.tsx
@@ -25422,6 +25790,10 @@ msgstr "Iba pa"
 msgid "More about this image"
 msgstr "Higit pa tungkol sa larawang ito"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "More accounts match on {servers} than are shown. Narrow the search to see them all."
+msgstr ""
+
 #. Accessible label of the button that opens more actions for a gift in the gift inventory.
 #. Short label in the user profile modal. Keep it concise.
 #: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
@@ -26160,6 +26532,14 @@ msgstr "Form sa pagpapangalan ng passkey"
 msgid "Name your instance"
 msgstr "Pangalanan ang instance mo"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Name, Discord id or Steam id"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Names match from their start; ids must be typed whole."
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/NotificationsSections.ts
 msgid "Narrate"
@@ -26276,6 +26656,10 @@ msgstr "Huwag kailanman i-animate"
 #: src/features/user/components/modals/tabs/notifications_tab/TextToSpeech.tsx
 msgid "Never automatically"
 msgstr "Hindi awtomatiko"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Never ends"
+msgstr ""
 
 #. Badge on a forum post card for a post created since the user last opened the forum.
 #: src/features/channel/components/ChannelDivider.tsx
@@ -26462,6 +26846,11 @@ msgstr "Pinakabago"
 msgid "Newest first"
 msgstr "Pinakabago muna"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Newest first"
+msgstr ""
+
 #. Generic primary or pagination action label that advances to the next step, page, or item.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Next"
@@ -26472,6 +26861,11 @@ msgstr "Susunod"
 msgctxt "code-editor"
 msgid "Next"
 msgstr "Susunod"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Next"
+msgstr ""
 
 #. Accessible label for the next-attachment navigation button in the media viewer.
 #: src/features/messaging/components/modals/media_modal/shared.ts
@@ -26528,6 +26922,10 @@ msgstr "Walang access"
 msgid "No accessible channels"
 msgstr "Walang channel na ma-access"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "No account matches “{q}”."
+msgstr ""
+
 #. Error under the email field when the address is new and the instance does not allow sign-ups.
 #: src/features/auth/flow/identifier_first/AuthIdentifierEmailStep.tsx
 msgid "No account uses this email, and this instance isn't taking new accounts right now."
@@ -26562,6 +26960,10 @@ msgstr "Walang nakitang advanced na setting"
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/sections/IdleSettingsSection.tsx
 msgid "No AFK channel"
 msgstr "Walang AFK channel"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "No answer for 48 h"
+msgstr ""
 
 #: src/features/voice/components/modals/ScreenSharePickerModal.tsx
 msgid "No application windows found"
@@ -26606,6 +27008,10 @@ msgstr "Walang background"
 #: src/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings.tsx
 msgid "No badges match."
 msgstr "Walang tumutugmang badge."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "No ban was ever placed on this account."
+msgstr ""
 
 #: src/features/guild/components/modals/guild_tabs/GuildBansTab.tsx
 msgid "No banned users"
@@ -26726,6 +27132,10 @@ msgstr "Walang paglalarawan."
 msgid "No desktop update is available."
 msgstr "Walang available na update sa desktop."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "No Discord or Steam id"
+msgstr ""
+
 #: src/features/voice/components/modals/ScreenSharePickerModal.tsx
 msgid "No displays found"
 msgstr "Walang nakitang display"
@@ -26807,6 +27217,10 @@ msgstr "Wala pang regalo"
 msgid "No group DMs or communities where you can grant the requested permissions are available."
 msgstr "Walang available na group DM o komunidad kung saan puwede mong ibigay ang mga hinihinging pahintulot."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "No groups"
+msgstr ""
+
 #. Description for the encoder path select, shown when this device has no hardware video encoder. Prefer hardware and Automatic are the option labels of the same select.
 #: src/features/user/components/modals/tabs/advanced_settings_tab/AdvancedVideoControlsState.ts
 msgid "No hardware encoder was found on this device, so Prefer hardware works like Automatic."
@@ -26884,6 +27298,10 @@ msgstr "Walang tumutugmang post"
 #: src/features/messaging/components/popouts/RecentMentionsContent.tsx
 msgid "No mentions yet"
 msgstr "Wala pang mention"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "No messages yet."
+msgstr ""
 
 #. Toast shown in a voice call when the microphone cannot start because no input device is connected. The mute state still changes.
 #: src/features/user/components/modals/tabs/UserVoiceTab.tsx
@@ -27126,6 +27544,10 @@ msgstr "Walang sticker na tumutugma sa paghahanap na iyan"
 msgid "No stickers yet"
 msgstr "Wala pang sticker"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "no stop recorded"
+msgstr ""
+
 #. Empty-state text in the system welcome section.
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/sections/SystemWelcomeSection.tsx
 msgid "No system channel"
@@ -27150,6 +27572,14 @@ msgstr "Wala pang naka-save na tema."
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
 msgid "No threads match"
 msgstr "Walang tumutugmang thread"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "No ticket matches these filters."
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "No ticket needs an answer."
+msgstr ""
 
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/channel/components/channel_header_components/developer_tools/FormatHelpers.ts
@@ -27207,6 +27637,10 @@ msgstr "Walang available na paraan ng pag-verify"
 msgid "No votes yet"
 msgstr "Wala pang boto"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "No warnings."
+msgstr ""
+
 #: src/features/channel/components/modals/channel_tabs/ChannelWebhooksTab.tsx
 #: src/features/guild/components/modals/guild_tabs/GuildWebhooksTab.tsx
 msgid "No webhooks"
@@ -27231,6 +27665,10 @@ msgstr ""
 #: src/features/app/components/setup/SetupAttachmentsStep.tsx
 msgid "No, keep everything"
 msgstr "Hindi, itago lahat"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Nobody"
+msgstr ""
 
 #. One-line description of the gift inventory section with bought gifts that have not been sent yet.
 #: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
@@ -27445,6 +27883,10 @@ msgstr "Wala sa listahan ng mga kaibigan mo"
 msgid "Not one of the choices"
 msgstr "Wala sa mga pagpipilian"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Not refreshed: {message}"
+msgstr ""
+
 #. Prompt under the newest message the current user sent in an announcement channel, suggesting they publish it to the communities that follow the channel.
 #: src/features/channel/components/CrosspostPublishNudge.tsx
 msgid "Not sent to followers yet."
@@ -27649,6 +28091,10 @@ msgstr "Format ng numero"
 msgid "Number of passes"
 msgstr "Bilang ng pass"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Number, subject, player or Discord id"
+msgstr ""
+
 #: src/features/input/utils/KeybindUtils.ts
 msgctxt "keyboard-key-name"
 msgid "Numpad {keyName}"
@@ -27745,6 +28191,11 @@ msgstr "Pinakaluma"
 #: src/features/search/components/search/SortModeSheet.tsx
 msgid "Oldest first"
 msgstr "Pinakaluma muna"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Oldest first"
+msgstr ""
 
 #. On state suffix appended to the reply bar mention toggle label.
 #. Review value when a feature is turned on.
@@ -28133,6 +28584,11 @@ msgstr "Opacity"
 msgid "Open"
 msgstr "Buksan"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-status"
+msgid "Open"
+msgstr ""
+
 #. Windows jump-list task description (tooltip text) for the Open settings action.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Open {appName} settings"
@@ -28177,6 +28633,10 @@ msgstr "Buksan ang {landmarkName}"
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "Open {name}"
 msgstr "Buksan ang {name}"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Open {name} on {server}"
+msgstr ""
 
 #. Button on the settings card that opens the Plutonium page. premiumProductFullName is the full paid tier name.
 #: src/features/premium/components/plutonium_page/PlutoniumPageLinkCard.tsx
@@ -28682,6 +29142,10 @@ msgstr "Buksan ang bagong app at piliin ang \"Mag-sign in gamit ang luma mong {p
 msgid "Open the new app. You are already signed in."
 msgstr "Buksan ang bagong app. Naka-sign in ka na."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Open the staff panel"
+msgstr ""
+
 #. Hint under the account switcher heading, followed by the keyboard shortcut that opens the account switcher.
 #: src/features/auth/components/accounts/account_switcher/AccountSwitcherMessages.ts
 msgid "Open this anytime with"
@@ -28754,6 +29218,16 @@ msgstr "Buksan ang luma mong {PRODUCT_NAME} app at piliin ang \"Mag-link ng bago
 #: src/features/input/state/input_keybind/shared.ts
 msgid "Open your settings"
 msgstr "Buksan ang mga setting mo"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Opened"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket"
+msgid "Opened"
+msgstr ""
 
 #. Activity log detail row under an updated thread that was unarchived. Past tense record, never an instruction.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogThreadPresentation.ts
@@ -28912,6 +29386,11 @@ msgstr "o ipadala ang gift link sa isang kaibigan:"
 #: src/features/app/components/setup/SetupBrandingFields.tsx
 msgid "Orange"
 msgstr "Kahel"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Order"
+msgstr ""
 
 #. Line in the dialog that withdraws from a paid Operator Pass purchase. This is the statutory line naming the contract being withdrawn from, required for the withdrawal function by EU consumer law (Directive 2023/2673, article 11a) and in Sweden by distansavtalslagen 2 kap. 10 a §. {orderNumber} is the order number from the purchase receipt email, such as 1A2B3C4D-0001, keep it as is. {date} is the purchase date, such as Dec 4, 2026.
 #: src/features/premium/components/operator_pass/OperatorPassWithdrawModal.tsx
@@ -29152,6 +29631,10 @@ msgstr "Page {currentPage} ng {totalPages}"
 msgid "Page {number} ({name})"
 msgstr "Page {number} ({name})"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Page {page}"
+msgstr ""
+
 #: src/features/input/utils/KeybindUtils.ts
 msgctxt "keyboard-key-name"
 msgid "Page down"
@@ -29171,6 +29654,10 @@ msgstr "Page up"
 #: src/features/premium/components/operator_pass/OperatorPassPurchasesSection.tsx
 msgid "Paid {date}. Not delivered yet."
 msgstr "Binayaran noong {date}. Hindi pa naibibigay."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Panel"
+msgstr ""
 
 #. Hint shown beside filename:. Sentence case, no trailing punctuation.
 #: src/features/search/utils/SearchUtils.ts
@@ -29843,6 +30330,10 @@ msgstr "Pumili ng kaibigang pagpapasahan mo nito. Puwede nila itong tanggapin o 
 msgid "Pick a reverse image search provider"
 msgstr "Pumili ng provider ng reverse image search"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Pick a ticket from the queue."
+msgstr ""
+
 #. Title of the picker modal when choosing a translation provider.
 #: src/features/search/components/modals/SearchProviderPickerModal.tsx
 msgid "Pick a translation provider"
@@ -30095,6 +30586,10 @@ msgstr "Popout ng mga pin"
 msgid "PiP"
 msgstr "PiP"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Placed {time}"
+msgstr ""
+
 #. Short label in the markdown tab. Keep it concise.
 #: src/features/user/components/modals/tabs/component_gallery_tab/MarkdownTab.tsx
 msgid "Plain"
@@ -30185,6 +30680,43 @@ msgstr "Bilis ng playback"
 #: src/features/voice/components/media_player/components/MediaPlaybackRate.tsx
 msgid "Playback speed: {formattedRate}"
 msgstr "Bilis ng playback: {formattedRate}"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Player"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket"
+msgid "Player"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-author"
+msgid "Player"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Player report"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Player sees: {name} · Staff"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Player sees: Staff"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-section"
+msgid "Players"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server"
+msgid "Players"
+msgstr ""
 
 #. Description shown when an animation setting overrides reduced motion.
 #: src/features/user/components/modals/tabs/accessibility_tab/AnimationTab.tsx
@@ -30284,6 +30816,10 @@ msgstr "Popup"
 #: src/features/app/components/setup/SetupEmailSteps.tsx
 msgid "Port"
 msgstr "Port"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Portal"
+msgstr ""
 
 #. Country name. EU member state in the illegal-content report country dropdown.
 #: src/features/moderation/components/report/OptionDescriptors.ts
@@ -30529,6 +31065,10 @@ msgstr "Pindutin nang matagal ang anumang media, pagkatapos ay i-tap ang Idagdag
 msgid "Press Continue to use your passkey."
 msgstr "Pindutin ang Magpatuloy para gamitin ang passkey mo."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Press Enter or Search to look up. The panel allows 20 searches a minute."
+msgstr ""
+
 #. Label in the channel and chat message reactions.
 #: src/features/channel/components/MessageReactions.tsx
 msgid "press to add reaction"
@@ -30636,6 +31176,11 @@ msgstr "Nakaraan"
 msgctxt "code-editor"
 msgid "Previous"
 msgstr "Nakaraan"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Previous"
+msgstr ""
 
 #. Message-history-deletion option when banning a member. Deletes the member's messages from the last 12 hours.
 #: src/features/moderation/constants/BanDeleteMessageOptions.ts
@@ -30793,6 +31338,10 @@ msgstr "Mga problema"
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Proceed"
 msgstr "Magpatuloy"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Process id"
+msgstr ""
 
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabButtonsTab.tsx
 msgid "Processing"
@@ -31226,6 +31775,10 @@ msgstr "Gumagana lang ang push-to-talk sa labas ng {productName} kapag na-bind m
 msgid "Question"
 msgstr "Tanong"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Queue order"
+msgstr ""
+
 #. Section title in Settings > Themes. Quick CSS is custom CSS the user writes to restyle the app.
 #: src/features/user/components/settings_utils/section_registry/ThemesSections.ts
 msgid "Quick CSS"
@@ -31438,6 +31991,10 @@ msgstr "Basahin ang mga mensaheng ipinadala bago buksan ang isang channel. Kapag
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Read messages sent in this channel before opening it. Without this permission, members only see messages that arrive while they have it open."
 msgstr "Basahin ang mga mensaheng ipinadala sa channel na ito bago ito buksan. Kapag walang ganitong pahintulot, makikita lang ng mga miyembro ang mga mensaheng dumating habang bukas ito."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Read only. Start, stop and restart stay on the staff panel."
+msgstr ""
 
 #. Permission description in the role/permission editor for the View Activity Log permission. Refers to the per-community audit/activity log.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
@@ -31771,6 +32328,11 @@ msgstr "I-refresh ang mga audio source"
 #: src/features/user/components/modals/tabs/notifications_tab/Notifications.tsx
 msgid "Refresh push subscription"
 msgstr "I-refresh ang push subscription"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-staff"
+msgid "Refreshing…"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/PaymentsIndex.ts
@@ -32539,6 +33101,10 @@ msgstr "I-render ang lahat ng mensahe mo bilang hindi kilalang uri ng mensahe."
 msgid "Renews on <0>{renewalDate}.</0>"
 msgstr "Magre-renew sa <0>{renewalDate}.</0>"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Reopened"
+msgstr ""
+
 #. Button or menu action label in the background image gallery modal. Keep it concise.
 #. Button that lets the person enter a new API key in place of the stored one.
 #. Button that replaces an already uploaded branding image.
@@ -32658,6 +33224,10 @@ msgstr "Kagustuhan sa mention sa sagot"
 #: src/features/guild/components/modals/GuildNotificationSettingsModal.tsx
 msgid "Reply mention preference for this community"
 msgstr "Kagustuhan sa mention sa sagot para sa komunidad na ito"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Reply on the panel"
+msgstr ""
 
 #. Keyboard shortcut action label shown in the shortcuts list and keybind editor. Keep short, sentence case.
 #. Tooltip on the media viewer button that closes the viewer and replies to the message containing the media.
@@ -33384,6 +33954,10 @@ msgstr "Nakikita ang resulta pagkatapos bumoto"
 msgid "Results shown when the poll ends"
 msgstr "Nakikita ang resulta kapag natapos ang poll"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Results, by person"
+msgstr ""
+
 #. Button that resumes copying favorites to this computer.
 #: src/features/favorites/components/FavoritesSettings.tsx
 msgid "Resume"
@@ -33570,15 +34144,28 @@ msgstr "Bawiin ang imbitasyon"
 msgid "Revoke this invite? Can't be undone."
 msgstr "Bawiin ang imbitasyong ito? Hindi na ito mababawi."
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-warning"
+msgid "Revoked"
+msgstr ""
+
 #. Activity log detail line under an edited role, listing the permissions the role no longer gives its members. The actor in the summary took them away from the role. It continues the entry summary, so it has no subject. It is a past tense record of a change the actor in the summary already made, never an instruction to the reader. Do not write it as a command, a button label or in first or second person. {permissions} is a list of permission names that the app joins with commas and the word for "and" in your language. When the list is long it ends with a count of the permissions not named, such as "3 more permissions".
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogRoleMessages.ts
 msgid "Revoked {permissions}"
 msgstr "Binawi ang {permissions}"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Revoked {time}"
+msgstr ""
+
 #. placeholder {0}: NicknameUtils.getDisplayName(ban.user)
 #: src/features/guild/components/modals/guild_tabs/GuildBansTab.tsx
 msgid "Revoked ban for {0}"
 msgstr "Inalis ang ban kay {0}"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Revoked by {by} {time}"
+msgstr ""
 
 #. Tooltip / aria label on the rewind button in the standalone audio player. {defaultSeekAmount} is an integer second count.
 #: src/features/voice/components/media_player/components/AudioPlayer.tsx
@@ -33655,6 +34242,10 @@ msgstr "Ringtone"
 #: src/features/lexical/composer/nodes/SlashSlotNode.ts
 msgid "Role"
 msgstr "Role"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Role application"
+msgstr ""
 
 #. Label of the role color picker in the community role editor. American English spelling is canonical.
 #: src/features/guild/components/modals/guild_tabs/guild_roles_tab/RoleEditor.tsx
@@ -34318,6 +34909,11 @@ msgstr "Scrub preview"
 msgid "Search"
 msgstr "Maghanap"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-players"
+msgid "Search"
+msgstr ""
+
 #. Button or menu action label in the channel and chat gif picker header. Keep it concise. Preserve {gifProviderName}; it is inserted by code.
 #: src/features/channel/components/pickers/gif/GifPickerHeader.tsx
 msgid "Search {gifProviderName}"
@@ -34533,6 +35129,10 @@ msgstr "Maghanap ng mga pahintulot"
 msgid "Search permissions…"
 msgstr "Maghanap ng mga pahintulot…"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Search players"
+msgstr ""
+
 #. Placeholder and accessible label of the search input in a forum channel.
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 msgid "Search posts"
@@ -34619,6 +35219,10 @@ msgstr "Maghanap ng mga tema…"
 msgid "Search threads"
 msgstr "Maghanap ng mga thread"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Search tickets"
+msgstr ""
+
 #. Placeholder in the profile timezone picker.
 #: src/features/user/components/modals/tabs/my_profile_tab/TimezoneProfileSettings.tsx
 msgid "Search time zones"
@@ -34652,6 +35256,10 @@ msgstr "Hinahanap ang lahat ng user"
 #: src/features/search/state/QuickSwitcherResultGenerators.ts
 msgid "Searching communities"
 msgstr "Hinahanap ang mga komunidad"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Searching for “{q}”…"
+msgstr ""
 
 #. Loading state in the desktop quick switcher while fetching people results. Trailing ellipsis is intentional.
 #. Loading state shown while the quick switcher fetches matching people. Trailing ellipsis is intentional.
@@ -34814,6 +35422,10 @@ msgstr "Makita kung sino ang bumoto sa bawat sagot sa mga anonymous na poll, sa 
 #: src/features/user/components/settings_utils/search_index/AccessibilityIndex.ts
 msgid "Seek preview"
 msgstr "Seek preview"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "seen {when} ago"
+msgstr ""
 
 #. Settings search synonym. Segoe UI is the name of the Windows system font and must not be translated.
 #: src/features/user/components/settings_utils/search_index/AdvancedSettingsIndex.ts
@@ -35437,6 +36049,20 @@ msgstr "Isa-isang pagpapadala"
 #: src/features/connection/components/modals/AddConnectionModal.tsx
 msgid "Serve the token file"
 msgstr "I-serve ang token file"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Server"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Server to search"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-section"
+msgid "Servers"
+msgstr ""
 
 #. Developer / debug surface — keep terse and technical. Label in the developer Nagbar controls panel for the service incident banner.
 #: src/features/devtools/components/NagbarControls.ts
@@ -36804,6 +37430,14 @@ msgstr "Ipinapakita ang {displayedCount, number} sa {totalCount, plural, one {# 
 msgid "Showing results from your newest {count} favorites"
 msgstr "Mga resulta mula sa {count} pinakabagong favorite mo"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Showing the newest 25. Older ones are on the staff panel."
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Showing the short list the account itself carries."
+msgstr ""
+
 #. Extra note in the chat embed background asset upload source modal.
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/fields/GuildEmbedSplashUploadField.tsx
 msgid "Shown in invite embeds in chat."
@@ -37270,6 +37904,10 @@ msgstr "Slider na may step value"
 #: src/features/user/components/modals/tabs/component_gallery_tab/SelectionsTab.tsx
 msgid "Sliders"
 msgstr "Mga slider"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Slot {slot}"
+msgstr ""
 
 #. Short label in the language and locale names. Keep it concise.
 #: src/features/user/utils/LocaleUtils.ts
@@ -37980,6 +38618,15 @@ msgstr "Nag-time out ang pag-sign in sa SSO. Subukan ulit."
 msgid "Stack traces"
 msgstr "Mga stack trace"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-author"
+msgid "Staff"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Staff application"
+msgstr ""
+
 #. Section label for staff-only menu items.
 #: src/features/ui/action_menu/items/StaffDeveloperUserControlsMenuItem.tsx
 msgid "Staff controls"
@@ -38052,6 +38699,11 @@ msgstr ""
 #: src/features/voice/commands/StageCommands.ts
 #: src/features/voice/engine/media_engine_facade/shared.ts
 msgid "Stages aren't available in this community right now."
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server-channel"
+msgid "Staging"
 msgstr ""
 
 #. Short label in the hdr tab. Keep it concise.
@@ -38252,10 +38904,19 @@ msgstr "Sinimulang ipakita nang hiwalay ang mga miyembrong may role na ito"
 msgid "Starting"
 msgstr "Nagsisimula"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server"
+msgid "Starting"
+msgstr ""
+
 #. Status line in the desktop update window when the app opens without checking for updates because the update server cannot be reached.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Starting offline…"
 msgstr "Nagsisimula nang offline…"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Starting up: the server isn’t ready yet."
+msgstr ""
 
 #. Status line in the desktop update window while the desktop app opens after checking for updates.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
@@ -38290,6 +38951,11 @@ msgstr "Static na Neko"
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Status"
 msgstr "Status"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Status"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/DesktopSettingsIndex.ts
@@ -38339,6 +39005,15 @@ msgstr "Laging nasa ibabaw"
 #: src/features/app/components/dialogs/components/LogoutModal.tsx
 msgid "Stay signed in"
 msgstr "Manatiling naka-sign in"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-player-id"
+msgid "Steam"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Steam id"
+msgstr ""
 
 #. Screen reader text for the progress dots under a macOS permission screen in the desktop first-run setup. {current} and {total} are numbers.
 #. Setup wizard progress next to the Back button. current and total are numbers.
@@ -38661,6 +39336,10 @@ msgstr "Hindi na pinahintulutan ang iba na kopyahin ang mga emoji ng komunidad n
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogGuildMessages.ts
 msgid "Stopped allowing others to clone this community's stickers"
 msgstr "Hindi na pinahintulutan ang iba na kopyahin ang mga sticker ng komunidad na ito"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Stopped at {time}: {how}."
+msgstr ""
 
 #. Activity log detail line under an existing role that was edited to turn off the Show this role separately setting. Members with the role no longer appear in their own section in the member list. Separately describes how the members are displayed, not the role. It continues the entry summary, so it has no subject. It is a past tense record of a change the actor in the summary already made, never an instruction to the reader. Do not write it as a command, a button label or in first or second person. It is not a settings label. Use the same word for role as the rest of the app.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogRoleMessages.ts
@@ -39247,6 +39926,16 @@ msgstr "Syntax highlighting"
 msgid "System"
 msgstr "System"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket"
+msgid "System"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-source"
+msgid "System"
+msgstr ""
+
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/sections/SystemWelcomeSection.tsx
 msgid "System & welcome"
 msgstr "System at pagbati"
@@ -39805,6 +40494,14 @@ msgstr "Ipinapaliwanag ng <0>patakaran sa privacy</0> kung paano namin pinangang
 msgid "The administrators of this instance will review your report. We won't reveal that it came from you."
 msgstr "Susuriin ng mga administrator ng instance na ito ang ulat mo. Hindi namin ibubunyag na galing ito sa iyo."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "The agent is connected; its first status hasn’t arrived yet."
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "The agent on this host isn’t connected, so the panel can neither see nor control this server."
+msgstr ""
+
 #. Error shown when the setup wizard cannot load because the API origin differs from the page origin.
 #: src/features/app/components/setup/SelfHostedSetupWizardGate.tsx
 msgid "The API is on a different origin than this page, so setup requests are sent without your session. Check the public origin and port this instance is configured with, then reload."
@@ -39832,6 +40529,10 @@ msgstr "Nag-expire na ang ban noong {date}"
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogMemberMessages.ts
 msgid "The ban was scheduled to expire on {date}"
 msgstr "Nakatakdang mag-expire ang ban sa {date}"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "The bans couldn’t load ({error})."
+msgstr ""
 
 #. Line on the network blocked screen for a block with an end. date is a date and time.
 #: src/features/auth/flow/AccountRestrictionScreen.tsx
@@ -39874,6 +40575,10 @@ msgstr ""
 #: src/features/channel/components/ChannelLayout.tsx
 msgid "The channel you're looking for may have been deleted or you may not have access to it."
 msgstr "Baka na-delete na ang channel na hinahanap mo o wala kang access dito."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "The character details couldn’t load ({error})."
+msgstr ""
 
 #. Body of the error modal shown when the source community has disabled cloning of this expression.
 #: src/features/app/components/alerts/ExpressionCloneFailedModal.tsx
@@ -39942,6 +40647,10 @@ msgstr "Hindi maidaragdag ang mga taong ito sa group DM na ito:"
 msgid "The Forge service didn’t answer. Try again in a moment."
 msgstr ""
 
+#: src/features/forge/staff/StaffText.ts
+msgid "The game client reports these ids itself. Treat the link as a claim, not proof, before acting on every account."
+msgstr ""
+
 #. Sentence in the dialog that withdraws from a paid Plutonium gift. Withdrawing refunds the buyer, so the gift code no longer works and whoever redeemed it loses the Plutonium time it gave.
 #: src/features/premium/components/operator_pass/OperatorPassWithdrawModal.tsx
 msgid "The gift code stops working, and if someone redeemed it, they lose the time it gave them."
@@ -39966,6 +40675,10 @@ msgstr "Ang ID ng channel kung nasaan ang mensahe."
 #: src/features/theme_settings/editor/AppSelectors.ts
 msgid "The ID of the community a message or avatar belongs to."
 msgstr "Ang ID ng komunidad na kinabibilangan ng mensahe o avatar."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "The inbox couldn’t load"
+msgstr ""
 
 #. Activity log detail under a deleted invite link, used when someone other than the member who deleted it had created it and the creation time was not recorded. {user} is the member who created the invite, shown as a clickable user chip.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogInviteWebhookMessages.ts
@@ -40134,6 +40847,10 @@ msgstr "Hindi natapos ang poll. Subukan ulit."
 msgid "The price is now {price}."
 msgstr "{price} na ang presyo ngayon."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "The process isn’t running."
+msgstr ""
+
 #. OAuth authorize page error shown when the redirect_uri is not registered for this OAuth app.
 #: src/features/auth/components/pages/oauth_authorize_page/state/useAuthorizeFlow.ts
 msgid "The provided redirect_uri is not registered for this application."
@@ -40170,10 +40887,18 @@ msgctxt "screen-share"
 msgid "The screen share source stopped sending video, so your screen share was stopped."
 msgstr "Huminto sa pagpapadala ng video ang source ng screen share, kaya itinigil ang screen share mo."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "The search didn’t finish"
+msgstr ""
+
 #. Sentences after the privacy sentence in the Operator Pass checkout dialog that name the company selling the pass and how to reach it. Fluxer Platform AB is the company name and 559537-3993 its Swedish registration number, keep both as is. Haninge is the Swedish municipality where the company has its registered seat and stays as is. Translate registered seat with the legal term your language uses for the registered seat of a company. The address, phone number and email address are filled in and stay as is. Use the same word for seller as on a receipt.
 #: src/features/app/components/dialogs/components/PurchaseDisclaimer.tsx
 msgid "The seller is Fluxer Platform AB (reg. no. 559537-3993), a Swedish company with its registered seat in Haninge. Write to us at {OPERATOR_PASS_SELLER_ADDRESS}, call {sellerPhone} or email {SUPPORT_EMAIL}."
 msgstr "Ang nagbebenta ay ang Fluxer Platform AB (reg. no. 559537-3993), isang kumpanyang Swedish na may rehistradong punong tanggapan sa Haninge. Sumulat sa amin sa {OPERATOR_PASS_SELLER_ADDRESS}, tumawag sa {sellerPhone} o mag-email sa {SUPPORT_EMAIL}."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "The servers couldn’t load"
+msgstr ""
 
 #. Setup wizard body explaining what the setup token is for.
 #: src/features/app/components/setup/SetupTokenStep.tsx
@@ -40209,6 +40934,10 @@ msgstr "Ang laki ng avatar sa pixel."
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "The small image in the browser tab. Use a square PNG, at least 64 by 64 pixels and up to {size}."
 msgstr "Ang maliit na larawan sa browser tab. Gumamit ng square na PNG, hindi bababa sa 64 by 64 pixel at hanggang {size}."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "The staff panel didn’t answer. Try again in a moment."
+msgstr ""
 
 #: src/features/forge/components/ForgePage.tsx
 msgid "The staff panel has no role for your linked Discord account. Ask an admin if this is wrong."
@@ -40308,6 +41037,10 @@ msgstr "Ang username ng taong nagpadala ng mensahe."
 #: src/features/moderation/components/pages/ReportPage.tsx
 msgid "The verification code is invalid or expired."
 msgstr "Invalid o expired na ang verification code."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "The warnings couldn’t load ({error})."
+msgstr ""
 
 #. Activity log detail under a deleted webhook, used when someone other than the member who deleted it had created it. {user} is the member who created the webhook, shown as a clickable user chip.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogInviteWebhookMessages.ts
@@ -40567,6 +41300,14 @@ msgstr "Ang account na ito"
 #: src/features/relationship/components/alerts/RelationshipErrorModalUtils.tsx
 msgid "This account can't be blocked."
 msgstr "Hindi puwedeng i-block ang account na ito."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "This account couldn’t be loaded."
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "This account has no characters yet."
+msgstr ""
 
 #. Settings alert for an account that has an email but needs a password to sign in on other devices.
 #: src/features/user/utils/AccountGatePresentation.tsx
@@ -41717,6 +42458,10 @@ msgstr "Sarado ang thread na ito. Mabubuksan ito ulit kapag nagpadala ka ng mens
 msgid "This thread is locked. Only moderators can send messages."
 msgstr "Naka-lock ang thread na ito. Mga moderator lang ang puwedeng magpadala ng mensahe."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "This ticket couldn’t be loaded."
+msgstr ""
+
 #: src/features/user/components/popouts/LimitedProfileNotice.tsx
 msgid "This user has limited their profile. Some details are hidden from people who aren't their friends."
 msgstr "Nilimitahan ng user na ito ang profile niya. Nakatago ang ilang detalye sa mga taong hindi niya kaibigan."
@@ -41946,6 +42691,10 @@ msgstr "Thumbnail o live na frame habang nagsi-scrub ng video"
 #: src/features/user/components/settings_utils/search_index/AccessibilityIndex.ts
 msgid "Thumbnail preview"
 msgstr "Preview ng thumbnail"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Ticket"
+msgstr ""
 
 #. Label under "The results were tied" in the message posted when a poll ends. The share of the votes each tied answer got is shown next to it.
 #: src/features/channel/components/PollResultMessage.tsx
@@ -42990,11 +43739,19 @@ msgstr "Mga backup code ng two-factor"
 msgid "Type"
 msgstr "Uri"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Type 1 to 64 characters, without control characters."
+msgstr ""
+
 #. Helper text under the role color input. Lists accepted color formats; the token names "hex", "rgb()", "hsl()" are CSS-standard and should not be translated.
 #: src/features/guild/components/modals/guild_tabs/guild_roles_tab/RoleEditor.tsx
 #: src/features/ui/components/form/ColorPickerField.tsx
 msgid "Type a color (hex, rgb(), hsl(), or name) or use the picker."
 msgstr "Mag-type ng kulay (hex, rgb(), hsl() o pangalan) o gamitin ang picker."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Type a name or an id above. Results are grouped by person, with each server’s account under them."
+msgstr ""
 
 #. Label in the inputs tab.
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabInputsTab.tsx
@@ -43175,6 +43932,10 @@ msgstr "I-unblock ang user"
 msgid "Uncategorized"
 msgstr "Walang kategorya"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Unclaimed"
+msgstr ""
+
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/app/components/dialogs/components/UnclaimedAccountAlert.tsx
@@ -43191,6 +43952,10 @@ msgstr "Nagbar ng hindi na-claim na account"
 #: src/features/channel/components/channel_header_components/developer_tools/AccountPremiumMenu.tsx
 msgid "Unclaimed account override"
 msgstr "Override ng hindi na-claim na account"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Unclaimed over 2 h"
+msgstr ""
 
 #. Voice action label. Restores what the user hears in voice chat. Distinct from microphone unmute.
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
@@ -43853,6 +44618,16 @@ msgstr "Hanggang i-on ko ulit ito"
 msgid "Unverified email"
 msgstr "Hindi na-verify na email"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-game-db"
+msgid "Up"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server"
+msgid "Up"
+msgstr ""
+
 #. Value of the self-assignable role section slider that limits how many of its roles each member can choose. {count} is the limit and is at least 2.
 #: src/features/guild/components/self_assignable_roles/SelfAssignableRoleSectionsEditor.tsx
 msgid "Up to {count, plural, one {# role} other {# roles}}"
@@ -44205,6 +44980,10 @@ msgstr "Ina-upload ang {count, plural, one {# file} other {# file}}"
 #: src/features/emoji/components/modals/EmojiUploadModal.tsx
 msgid "Uploading emojis"
 msgstr "Ina-upload ang mga emoji"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Uptime"
+msgstr ""
 
 #: src/features/forge/board/BoardText.ts
 msgid "Urgent"
@@ -45808,6 +46587,11 @@ msgstr "Maghintay sa pagitan ng mga mensahe. Puwede itong lampasan ng mga miyemb
 msgid "Wait for the images to finish."
 msgstr ""
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server"
+msgid "Waiting"
+msgstr ""
+
 #. Status when favorites cannot be copied because the computer is offline.
 #: src/features/favorites/components/FavoritesCopiesStatus.ts
 msgid "Waiting for a connection"
@@ -45867,6 +46651,10 @@ msgstr "Hinihintay ang desktop mo…"
 msgid "Waiting for your payment"
 msgstr "Hinihintay ang bayad mo"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Waiting on player"
+msgstr ""
+
 #: src/features/input/utils/KeybindUtils.ts
 msgctxt "keyboard-key-name"
 msgid "Wake up"
@@ -45887,6 +46675,10 @@ msgstr "Babala"
 #: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
 msgid "Warning text"
 msgstr "Text ng babala"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Warnings"
+msgstr ""
 
 #. Compact button label on a participant tile. Joins / opens the remote screen share.
 #: src/features/voice/components/voice_participant_tile/shared.ts
@@ -48729,6 +49521,10 @@ msgstr "Ang mga opsyon mo"
 #: src/features/premium/components/operator_pass/OperatorPassPassItOnModal.tsx
 msgid "Your other passes are all on offer. This is your last one."
 msgstr "Naka-alok na lahat ang iba mong pass. Ito na ang huli mo."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Your panel role doesn’t show any game server."
+msgstr ""
 
 #. Text under the heading Your Operator certificate on a slide in the Operator Pass checkout dialog. The certificate is a PDF with one page for each pass, and each page has its own number, the name chosen at checkout and the date and time of payment. Always call it a certificate, never a diploma, card, collectible, token or license, and never suggest it can be resold or has cash value. Keep Operator in English. Checkout is where you pay. Settings are the app settings, where each certificate page has its own private link. The last two sentences tell a buyer who buys a pass as a gift to type the other person's name on that page. Calm and plain.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
