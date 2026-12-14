@@ -20,6 +20,18 @@ forge-bridge is the service behind Forge HUB's Forge tabs. Fluxer's API checks t
 
 It asks the staff panel (forge-platform) what each linked staff member may do: `GET /api/hub/me` with the panel's `hub` service token and the member's Discord id (`src/PanelHttp.ts`). Without a panel address and token, every linked user gets `not_configured`.
 
+### Staff views
+
+The panel's read views (`src/views/StaffViews.ts`), asked as the person's linked Discord account through the panel's Forge HUB API (`/api/hub/…`), so each shows exactly what their panel role shows. The panel's JSON comes back as it is; its refusals come back as `no_role`, `not_allowed`, `not_found`, `invalid`, `rate_limited`, `feature_off`, `server_unreachable` or `panel_error`, with the panel's key as `panel_key`. Nothing here writes.
+
+| Route | Answers | Panel route | Needs |
+| --- | --- | --- | --- |
+| `GET /forge/inbox` | The ticket queue (`status`, `server`, `category`, `claimedBy`, `opener`, `q`, `sort`, `page`) | `/api/hub/tickets` | `tickets.read` |
+| `GET /forge/inbox/:id` | One ticket and its messages (no appeals; files by name only) | `/api/hub/tickets/:id` | `tickets.read` |
+| `GET /forge/servers` | The game servers and their status | `/api/hub/servers` | `server.view` |
+| `GET /forge/players` | A player search on one server or `all` (`server`, `q`, `limit`) | `/api/hub/players` | `players.view` |
+| `GET /forge/players/:server/:accountId` | One account: characters, bans and warnings, without personal data | `/api/hub/players/:server/:accountId` | `players.view` |
+
 ### Board
 
 The staff board (`src/board/`) is kept by the bridge itself, in a SQLite file (`FORGE_BOARD_DB`); the panel only says who is staff. Its routes answer staff with a panel role (asked by Discord id, and kept for 30 seconds), and refuse others with `needs_discord`, `no_role` or `board_unavailable`.

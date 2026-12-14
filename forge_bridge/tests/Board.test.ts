@@ -29,6 +29,9 @@ const panel: PanelClient = {
 	async getStaffAccess(discordId) {
 		return discordId === STAFF_DISCORD ? ACCESS : null;
 	},
+	async read() {
+		return {status: 500, body: null};
+	},
 };
 
 function request(

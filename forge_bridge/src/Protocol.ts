@@ -47,6 +47,6 @@ export function parseHttpRequest(value: unknown): HttpRequest | null {
 	return request as HttpRequest;
 }
 
-export function errorReply(status: number, code: string, message: string): Reply {
-	return {status, body: {code, message}};
+export function errorReply(status: number, code: string, message: string, extra?: Record<string, unknown>): Reply {
+	return {status, body: {code, message, ...extra}};
 }

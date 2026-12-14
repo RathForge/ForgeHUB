@@ -3,6 +3,7 @@
 import {answerBoard, type BoardDeps} from './board/BoardRoutes';
 import type {PanelClient, StaffAccess} from './Panel';
 import {errorReply, type HttpRequest, type Reply} from './Protocol';
+import {answerView} from './views/StaffViews';
 
 export interface RouterDeps {
 	panel: PanelClient;
@@ -49,6 +50,8 @@ const ROUTES: Record<string, (request: HttpRequest, deps: RouterDeps) => Promise
 export async function handleRequest(request: HttpRequest, deps: RouterDeps): Promise<Reply> {
 	const handler = ROUTES[request.route];
 	if (!handler) {
+		const view = await answerView(request, deps);
+		if (view) return view;
 		const board = await answerBoard(request, deps.board ?? null, deps.discordProvider);
 		if (board) return board;
 		return errorReply(404, 'not_found', `forge-bridge has no route ${request.route}.`);

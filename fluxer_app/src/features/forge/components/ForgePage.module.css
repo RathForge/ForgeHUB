@@ -45,6 +45,13 @@
 	margin: 0.75rem 0.75rem 0;
 }
 
+/* Up to five sections share a phone's width. */
+.switcher [role='tab'] {
+	padding-inline: 0.25rem;
+	font-size: 0.8125rem;
+	overflow-wrap: anywhere;
+}
+
 .sidebar {
 	display: flex;
 	flex-direction: column;

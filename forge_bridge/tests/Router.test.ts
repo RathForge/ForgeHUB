@@ -25,7 +25,7 @@ function request(route: string, user: Partial<ForwardedUser> | null): HttpReques
 }
 
 function panel(getStaffAccess: PanelClient['getStaffAccess']): PanelClient {
-	return {configured: true, getStaffAccess};
+	return {configured: true, getStaffAccess, read: async () => ({status: 500, body: null})};
 }
 
 describe('GET /forge/me', () => {

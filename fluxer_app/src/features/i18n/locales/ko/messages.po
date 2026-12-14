@@ -1361,6 +1361,10 @@ msgstr "{count, plural, other {채널 #개}}"
 msgid "{count, plural, one {# character selected} other {# characters selected}}"
 msgstr "{count, plural, one {#자 선택됨} other {#자 선택됨}}"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "{count, plural, one {# character} other {# characters}}"
+msgstr ""
+
 #. Screen-reader status text in Explore. {count} is the total number of matching communities.
 #: src/features/discovery/discovery/DiscoveryPage.tsx
 msgid "{count, plural, one {# community found} other {# communities found}}"
@@ -1847,6 +1851,10 @@ msgstr "{days, plural, one {#일} other {#일}}"
 msgid "{days, plural, one {Your invite link expires in # day.} other {Your invite link expires in # days.}}"
 msgstr "{days, plural, one {초대 링크는 #일 후에 만료됩니다.} other {초대 링크는 #일 후에 만료됩니다.}}"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "{days}d {hours}h {minutes}m"
+msgstr ""
+
 #. Audio device label for a default route with the concrete microphone or speaker endpoint in parentheses. defaultDeviceLabel is already localized, for example "Windows Default".
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
 msgid "{defaultDeviceLabel} ({endpointLabel})"
@@ -2083,6 +2091,10 @@ msgstr "{fps} FPS"
 msgid "{frameRate} FPS"
 msgstr "{frameRate} FPS"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "{group} · grade {grade}"
+msgstr ""
+
 #. Short label in the app layout channel list content. Preserve {guildName}; it is inserted by code.
 #: src/features/app/components/layout/ChannelListContent.tsx
 msgid "{guildName} channels"
@@ -2122,6 +2134,10 @@ msgstr "{hours, plural, one {#시간} other {#시간}} {minutes, plural, one {#�
 #: src/features/invite/components/modals/InviteModal.tsx
 msgid "{hours, plural, one {Your invite link expires in # hour.} other {Your invite link expires in # hours.}}"
 msgstr "{hours, plural, one {초대 링크는 #시간 후에 만료됩니다.} other {초대 링크는 #시간 후에 만료됩니다.}}"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "{hours}h {minutes}m"
+msgstr ""
 
 #. Attachment summary in the forward modal message preview when the message has both images and videos. imageCount and videoCount are the number of each.
 #: src/features/messaging/components/modals/ForwardMessagePreview.tsx
@@ -2403,6 +2419,10 @@ msgstr "{optionName}, 필수 {optionType} 옵션"
 #: src/features/app/components/dialogs/components/PurchaseDisclaimer.tsx
 msgid "{PAYMENT_PROVIDER_NAME} handles payment securely."
 msgstr "{PAYMENT_PROVIDER_NAME}에서 안전하게 결제합니다."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "{people, plural, one {# person} other {# people}} · {accounts, plural, one {# account} other {# accounts}}"
+msgstr ""
 
 #. Shown next to "Tied answers" in the message posted when a poll ends with a tie. {percent} is the share of the votes each tied answer got.
 #: src/features/channel/components/PollResultMessage.tsx
@@ -2868,6 +2888,14 @@ msgstr "{sender}님이 선물을 보냈습니다"
 msgid "{senderName} is passing you an {operatorPassName}. Select to accept or decline."
 msgstr "{senderName}님이 회원님에게 {operatorPassName}을(를) 넘겨주려고 합니다. 선택하여 수락하거나 거절하세요."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "{server} couldn’t be searched ({error})."
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "{size} KB"
+msgstr ""
+
 #. Option of the "Font size" setting in the quick CSS editor. {size} is a number of pixels.
 #: src/features/theme_settings/components/QuickCssEditorSettings.tsx
 msgid "{size} px"
@@ -2922,6 +2950,14 @@ msgstr "{threeDays}일"
 #: src/features/app/config/TimeWindowPresets.ts
 msgid "{threeHours} hours"
 msgstr "{threeHours}시간"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "{time}: healthy"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "{time}: unhealthy"
+msgstr ""
 
 #. Result count header in the channel search results panel. Plural cases describe the result count.
 #: src/features/channel/components/channel_search_results/ChannelSearchResultsShared.tsx
@@ -3144,6 +3180,10 @@ msgstr "@mention"
 #: src/features/user/components/settings_utils/section_registry/NotificationsSections.ts
 msgid "/tts"
 msgstr "/tts"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "#{id}"
+msgstr ""
 
 #. Settings search synonym for the Operator Pass settings tab. #operators is a channel name, keep it as is.
 #: src/features/user/components/settings_utils/search_index/OperatorPassIndex.ts
@@ -3538,6 +3578,10 @@ msgstr "7일"
 msgid "a channel"
 msgstr "채널"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "a clean shutdown"
+msgstr ""
+
 #. Shown under the "This emoji is from" or "This sticker is from" label in the expression info card when the source community is private to the viewer or cannot be reached.
 #: src/features/expressions/components/ExpressionInfoCard.tsx
 msgid "A community that is either invite-only or unavailable."
@@ -3853,6 +3897,19 @@ msgstr "접근 가능한 라이브 영역"
 msgid "Account"
 msgstr "계정"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-player"
+msgid "Account"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Account {id}"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Account {id} on {server}"
+msgstr ""
+
 #. Tray and dock menu account item while streamer mode hides personal information. {number} is the account position in the list, such as 2.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Account {number}"
@@ -3901,6 +3958,10 @@ msgstr "계정 데이터"
 #: src/features/auth/AccountDisplayUtils.ts
 msgid "Account details unavailable"
 msgstr "계정 정보를 불러올 수 없습니다"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Account id"
+msgstr ""
 
 #. One line of the support email written for the user. accountId is the numeric account ID.
 #: src/features/user/utils/MessagingPausedHelpEmail.ts
@@ -3997,6 +4058,11 @@ msgstr "양쪽에 아이콘이 있는 동작."
 #: src/features/user/components/settings_utils/search_index/DevicesIndex.ts
 msgid "Active"
 msgstr "활성"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-status"
+msgid "Active"
+msgstr ""
 
 #. Short status label for the account currently signed in.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
@@ -5033,6 +5099,14 @@ msgstr "계정 삭제 후에는 보낸 메시지를 삭제할 수 없습니다"
 msgid "Age restriction"
 msgstr "연령 제한"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Agent"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Agent offline"
+msgstr ""
+
 #. Short label in the language and locale names. Keep it concise.
 #: src/features/user/utils/LocaleUtils.ts
 msgid "Albanian"
@@ -5085,6 +5159,11 @@ msgstr "전체"
 msgctxt "code-editor"
 msgid "All"
 msgstr "전체"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-status"
+msgid "All"
+msgstr ""
 
 #: src/features/app/components/dialogs/components/plutonium/SubscriptionDescription.tsx
 msgid "All <0/> for <1>{effectiveMonthlyPrice}/month</1>."
@@ -5182,6 +5261,11 @@ msgstr "모든 메시지"
 
 #: src/features/forge/board/BoardText.ts
 msgid "All priorities"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-staff"
+msgid "All servers"
 msgstr ""
 
 #: src/features/user/components/modals/tabs/component_gallery_tab/IndicatorsTab.tsx
@@ -5947,6 +6031,10 @@ msgstr "걸려오는 전화 받기"
 #: src/features/messaging/components/modals/poll/PollForm.tsx
 msgid "Answers"
 msgstr "답변"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Any category"
+msgstr ""
 
 #: src/features/user/components/modals/tabs/keybinds_tab/shared.ts
 msgid "Any key"
@@ -7089,6 +7177,14 @@ msgstr "로그인으로 돌아가기"
 msgid "Back to sticker"
 msgstr "스티커로 돌아가기"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Back to the queue"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Back to the results"
+msgstr ""
+
 #. Tooltip / aria label on the back button that returns from the call view to the voice channel view.
 #: src/features/voice/components/VoiceCallView.tsx
 msgid "Back to voice channel"
@@ -7218,6 +7314,10 @@ msgstr "{tag}님 차단"
 msgid "Ban a member from this community."
 msgstr "이 커뮤니티에서 멤버를 차단합니다."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Ban appeal"
+msgstr ""
+
 #. Button or menu action label in the ban details modal. Keep it concise. Keep the tone plain and specific.
 #: src/features/moderation/components/modals/BanDetailsModal.tsx
 msgid "Ban details"
@@ -7269,6 +7369,10 @@ msgstr "{targetUserTag}님을 커뮤니티에서 차단했습니다"
 msgid "Banned by"
 msgstr "차단한 사람"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Banned id: {provider} {subject}"
+msgstr ""
+
 #: src/features/moderation/components/modals/BanDetailsModal.tsx
 msgid "Banned on"
 msgstr "차단일"
@@ -7299,6 +7403,10 @@ msgstr "배너 모드 선택"
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/fields/GuildBannerUploadField.tsx
 msgid "Banner preview"
 msgstr "배너 미리보기"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Bans"
+msgstr ""
 
 #. Community settings tab for banned users.
 #: src/features/user/components/settings_utils/GuildSettingsConstants.ts
@@ -7859,6 +7967,11 @@ msgstr "브라우저는 HTTPS를 사용하는 사이트에서만 이를 허용�
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "Browsers set to a dark theme show this instead of the favicon. Add one when your favicon is too dark to see on a dark tab. Use a square PNG, at least 64 by 64 pixels and up to {size}."
 msgstr "다크 테마를 사용하는 브라우저에서는 파비콘 대신 이 이미지가 표시됩니다. 파비콘이 너무 어두워 어두운 탭에서 잘 보이지 않을 때 추가하세요. 64×64픽셀 이상의 정사각형 PNG를 사용하세요. 최대 {size}까지 가능합니다."
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-category"
+msgid "Bug"
+msgstr ""
 
 #. Description shown on the settings page above the Export my data button.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/data_request_modal/DataRequestModal.tsx
@@ -8454,6 +8567,11 @@ msgstr "카테고리"
 #: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
 msgid "Category"
 msgstr "카테고리"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Category"
+msgstr ""
 
 #. Title in a modal shown before opening a category with a custom content warning.
 #: src/features/channel/components/MatureContentChannelGate.tsx
@@ -9210,10 +9328,18 @@ msgstr "이 카테고리를 따르는 채널: {channelNames}"
 msgid "Channels that follow this category: {channelNames} and {count, plural, one {# more} other {# more}}"
 msgstr "이 카테고리를 따르는 채널: {channelNames} 외 {count}개"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Character {id}"
+msgstr ""
+
 #. Character counter status indicating the input exceeds the limit by a number of characters.
 #: src/features/ui/character_counter/CharacterCountMessages.ts
 msgid "Character limit exceeded by {remaining}"
 msgstr "{remaining}자 초과"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Characters"
+msgstr ""
 
 #. Plutonium page list item for the message length limit.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
@@ -9841,9 +9967,26 @@ msgstr "{premiumProductName} 구독을 활성화하려면 선물을 받으세요
 msgid "Claimed"
 msgstr ""
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-status"
+msgid "Claimed"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Claimed by"
+msgstr ""
+
 #. Line on a claimed gift in the gift inventory. userTag is the display name of the person who claimed it.
 #: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
 msgid "Claimed by {userTag} on {date}"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Claimed by anyone"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Claimed by me"
 msgstr ""
 
 #. Settings section label for gifts claimed in the last 7 days.
@@ -10117,6 +10260,10 @@ msgstr "클라이언트 보안 비밀이 재생성되었습니다. 이전 보안
 msgid "Clock"
 msgstr "시계"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Clock off by {seconds} s"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/AdvancedSettingsIndex.ts
 msgid "Clone emoji"
@@ -10184,6 +10331,10 @@ msgstr "미디어 뷰어 닫기"
 msgid "Close modal"
 msgstr "모달 닫기"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Close reason (visible to the player)"
+msgstr ""
+
 #. Body of the close confirmation alert for a group DM. Reassures that the DM can be reopened.
 #: src/features/channel/components/direct_message/useDMListItemHandlers.tsx
 msgid "Close this group DM? You can reopen it anytime."
@@ -10226,6 +10377,16 @@ msgstr "{username}님과의 DM을 닫으시겠어요? 언제든지 다시 열 �
 msgid "Closed"
 msgstr "닫힘"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket"
+msgid "Closed"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-status"
+msgid "Closed"
+msgstr ""
+
 #. Summary chip on the confirm step indicating only previously-closed 1:1 DMs are included.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/data_request_modal/DataRequestModal.tsx
 msgid "Closed direct messages"
@@ -10235,6 +10396,10 @@ msgstr "닫은 DM"
 #: src/features/user/components/modals/tabs/privacy_safety_tab/data_request_modal/DataRequestModal.tsx
 msgid "Closed DMs"
 msgstr "닫은 DM"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Closed on its own: the player didn’t answer."
+msgstr ""
 
 #. Tab in the thread browser that lists closed private threads. Keep it short, it shares a row with Active and Closed.
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
@@ -10610,6 +10775,10 @@ msgstr "커뮤니티 ID"
 #: src/features/moderation/components/report/ReportStepDetails.tsx
 msgid "Community ID is required."
 msgstr "커뮤니티 ID는 필수 항목입니다."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Community manager"
+msgstr ""
 
 #. Title of the developer-mode community member debug modal.
 #: src/features/ui/action_menu/items/DebugMenuItems.tsx
@@ -11534,6 +11703,10 @@ msgstr "채널 목록에서 음소거된 채널의 읽지 않은 메시지 표�
 #: src/features/user/components/settings_utils/section_registry/AccessibilitySections.ts
 msgid "Control which chat updates are announced by assistive technology."
 msgstr "보조 기술이 어떤 채팅 업데이트를 알릴지 제어합니다."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Conversation"
+msgstr ""
 
 #: src/features/channel/components/channel_view/DMChannelView.tsx
 msgid "Conversation not found"
@@ -12872,6 +13045,10 @@ msgstr "현재 계신 국가"
 msgid "Country: {country}"
 msgstr "국가: {country}"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Counts"
+msgstr ""
+
 #. Hint under the When the poll ends option of Show results when creating a poll.
 #: src/features/messaging/components/modals/poll/PollForm.tsx
 msgid "Counts stay hidden until the poll ends."
@@ -13158,6 +13335,11 @@ msgstr "웹훅을 생성, 수정 또는 삭제합니다."
 #: src/features/invite/components/InviteListItem.tsx
 msgid "Created"
 msgstr "생성됨"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-player"
+msgid "Created"
+msgstr ""
 
 #: src/features/user/components/modals/tabs/applications_tab/ApplicationsList.tsx
 msgid "Created {createdAt}"
@@ -14472,6 +14654,10 @@ msgstr "간결한 레이아웃"
 msgid "Deny"
 msgstr "거부"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Deployed"
+msgstr ""
+
 #. Placeholder of the alt text field of a favorite.
 #: src/features/favorites/components/FavoritesMessages.ts
 msgid "Describe it for people using screen readers"
@@ -15030,6 +15216,11 @@ msgstr "이 기기에서 비디오 끄기"
 msgid "Disabled"
 msgstr "사용 안 함"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server"
+msgid "Disabled"
+msgstr ""
+
 #. Button or menu action label in the selections tab. Keep it concise.
 #: src/features/user/components/modals/tabs/component_gallery_tab/SelectionsTab.tsx
 msgid "Disabled (checked)"
@@ -15162,6 +15353,20 @@ msgstr "연결 끊김"
 msgctxt "voice-connection-status"
 msgid "Disconnected"
 msgstr "연결 끊김"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-player-id"
+msgid "Discord"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Discord id"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-player"
+msgid "Discord id"
+msgstr ""
 
 #. Short label in the bot profile section. Keep it concise.
 #: src/features/user/components/modals/tabs/applications_tab/application_detail/BotProfileSection.tsx
@@ -15481,6 +15686,10 @@ msgstr "{deviceName} 다시 추천 안 함"
 msgid "Donate"
 msgstr "기부하기"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Donations"
+msgstr ""
+
 #. Button that closes the recovery kit modal once the kit is stored.
 #. Button that turns off selecting several favorites.
 #. Generic action or status label indicating that the current flow is complete.
@@ -15519,6 +15728,16 @@ msgstr "다른 사람을 더블 클릭하여 스트림을 시청하세요."
 #: src/features/user/components/settings_utils/search_index/ChatSettingsIndex.ts
 msgid "Double-click your own message to edit it, or someone else's message to reply to it"
 msgstr "자신의 메시지를 더블 클릭하여 수정하거나, 다른 사람의 메시지를 더블 클릭하여 답장하세요"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-game-db"
+msgid "Down"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server"
+msgid "Down"
+msgstr ""
 
 #. Button that downloads account backup codes as a text file.
 #. Generic action label that downloads an attachment / file.
@@ -16822,6 +17041,10 @@ msgstr "엔드포인트"
 msgid "Endpoint:"
 msgstr "엔드포인트:"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Ends {time}"
+msgstr ""
+
 #. Short label in the language and locale names. Keep it concise.
 #: src/features/user/utils/LocaleUtils.ts
 msgid "English"
@@ -17220,6 +17443,10 @@ msgstr "입장음 볼륨"
 msgid "Entrance sounds unavailable"
 msgstr "입장음을 사용할 수 없습니다"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Epic id"
+msgstr ""
+
 #. Heading shown above the error message in the channel search results error state.
 #: src/features/channel/components/bottomsheets/ChannelSearchBottomSheet.tsx
 #: src/features/channel/components/channel_search_results/ChannelSearchResultsShared.tsx
@@ -17500,6 +17727,16 @@ msgstr "다음 기간 후 만료"
 msgid "Expired"
 msgstr "만료됨"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ban"
+msgid "Expired"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-warning"
+msgid "Expired"
+msgstr ""
+
 #. Developer premium-state scenario label.
 #: src/features/devtools/components/PremiumScenarioOptions.ts
 msgid "Expired (over 30 days ago)"
@@ -17533,6 +17770,10 @@ msgstr "<0>{expiredDate}</0>에 만료되었습니다. <1/>은(는) 더 이상 �
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Expires"
 msgstr "만료"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Expires {time}"
+msgstr ""
 
 #. Label in the channel and chat attachment mosaic. Preserve {earliest}, {latest}; they are inserted by code.
 #: src/features/channel/components/embeds/attachments/AttachmentMosaic.tsx
@@ -18227,6 +18468,10 @@ msgstr "파일 이름"
 msgid "Files"
 msgstr "파일"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Files open on the staff panel."
+msgstr ""
+
 #. Helper text in the upload drop modal when shift-drop is active.
 #: src/features/messaging/components/modals/UploadDropModal.tsx
 msgid "Files will be sent immediately without preview."
@@ -18271,6 +18516,10 @@ msgstr "계정 생성일로 필터링"
 msgid "Filter by action"
 msgstr "작업으로 필터링"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Filter by category"
+msgstr ""
+
 #. Title of the mobile in: (channel) filter sheet in message search. Title Case.
 #: src/features/search/components/search/ChannelFilterSheet.tsx
 msgid "Filter by channel"
@@ -18307,12 +18556,20 @@ msgstr ""
 msgid "Filter by roles"
 msgstr "역할로 필터링"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Filter by status"
+msgstr ""
+
 #. Label of the user filter dropdown in the activity log tab.
 #. Short label in the search user filter sheet. Keep it concise.
 #: src/features/guild/components/modals/guild_tabs/GuildAuditLogTab.tsx
 #: src/features/search/components/search/UserFilterSheet.tsx
 msgid "Filter by user"
 msgstr "사용자로 필터링"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Filter by who claimed it"
+msgstr ""
 
 #. Activity log value for the explicit content filter setting that filters messages from every member.
 #. Explicit content filter option in the community moderation settings tab. Checks images and videos from every member regardless of role.
@@ -18890,6 +19147,10 @@ msgstr "슬로우 모드 강제 활성화"
 msgid "Force unknown message type"
 msgstr "알 수 없는 메시지 유형 강제 적용"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "forced"
+msgstr ""
+
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/channel/components/channel_header_components/developer_tools/DeveloperToolsShared.ts
 msgid "Forced off"
@@ -18927,6 +19188,10 @@ msgstr ""
 msgid "Forge sections"
 msgstr ""
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Forge shows tickets read only for now. Reply, claim or close this ticket on the staff panel."
+msgstr ""
+
 #: src/features/forge/components/ForgePage.tsx
 msgid "Forge uses your Discord account to find your staff role. Link it in Settings under Connections."
 msgstr ""
@@ -18955,6 +19220,10 @@ msgstr "비밀번호 찾기"
 #: src/features/auth/AuthMessageDescriptors.ts
 msgid "Forgot your password?"
 msgstr "비밀번호를 잊으셨나요?"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Form answers"
+msgstr ""
 
 #. Button in the quick CSS editor that tidies the indentation and spacing of the CSS.
 #: src/features/theme_settings/components/QuickCssEditor.tsx
@@ -19331,6 +19600,18 @@ msgstr "갤러리"
 msgid "Game controller"
 msgstr "게임 컨트롤러"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Game database"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Game language"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Game server"
+msgstr ""
+
 #: src/features/input/utils/KeybindUtils.ts
 msgctxt "gamepad-button-name"
 msgid "Gamepad A / Cross"
@@ -19449,6 +19730,10 @@ msgstr "GDPR"
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "General"
 msgstr "일반"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "General help"
+msgstr ""
 
 #. Short label in the add friends to group modal. Keep it concise.
 #: src/features/relationship/components/modals/AddFriendsToGroupModal.tsx
@@ -19809,6 +20094,10 @@ msgstr "보내기 전에 스레드 이름을 입력하세요."
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 msgid "Give your post a title"
 msgstr "게시물 제목을 입력하세요"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Given {time}"
+msgstr ""
 
 #. Randomly selected welcome message that appears as a system message when a user joins a community. Plural placeholder is the new member username. Tone is friendly and warm; keep variety across these strings.
 #: src/features/messaging/utils/SystemMessageUtils.tsx
@@ -20222,6 +20511,10 @@ msgstr "핸들"
 msgid "Hang out with voice, video and screen share"
 msgstr "음성, 영상, 화면 공유로 함께 시간을 보내세요"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Hard stop"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/DesktopSettingsIndex.ts
 msgid "Hardware"
@@ -20240,6 +20533,10 @@ msgstr "하드웨어 가속은 투명 창에서 렌더링 오류를 일으킬 �
 #: src/features/user/components/settings_utils/search_index/VoiceVideoIndex.ts
 msgid "Hardware encoder"
 msgstr "하드웨어 인코더"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Hardware ids and IP addresses stay on the staff panel."
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/AccountSecurityIndex.ts
@@ -20963,6 +21260,10 @@ msgstr "아이콘 파일이 너무 큽니다"
 msgid "Icon file is too large. Choose a file smaller than {imageMaxSizeLabel}."
 msgstr "아이콘 파일이 너무 큽니다. {imageMaxSizeLabel}보다 작은 파일을 선택하세요."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "id {id} · uuid {uuid}"
+msgstr ""
+
 #: src/features/forge/board/BoardText.ts
 msgid "Ideas"
 msgstr ""
@@ -21488,6 +21789,14 @@ msgstr "채널 내"
 msgid "In channels I moderate"
 msgstr "내가 관리하는 채널"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "In force"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "In game"
+msgstr ""
+
 #: src/features/forge/board/BoardText.ts
 msgid "In progress"
 msgstr ""
@@ -21549,6 +21858,11 @@ msgstr "비활성 시간 제한"
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Inbox"
 msgstr "받은 메시지함"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-section"
+msgid "Inbox"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/KeybindsIndex.ts
@@ -21932,6 +22246,14 @@ msgstr "인터페이스 언어"
 #: src/features/user/components/settings_utils/section_registry/AppearanceSections.ts
 msgid "Interface size"
 msgstr "인터페이스 크기"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Internal note"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Internal note. The player never sees it."
+msgstr ""
 
 #. Error message in the use entrance sound.
 #: src/features/user/utils/UserMessageDescriptors.ts
@@ -22885,6 +23207,11 @@ msgstr "Klipy API 키"
 msgid "Korean"
 msgstr "한국어"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server-channel"
+msgid "Lab"
+msgstr ""
+
 #. Label for the language selector in the auth preferences step.
 #. Label for the language selector on the first setup wizard screen.
 #. Settings search entry label. Also used as a search synonym in the settings search bar.
@@ -22929,6 +23256,14 @@ msgstr "마지막 변경: 없음"
 #: src/features/favorites/components/FavoritesSettings.tsx
 msgid "Last copied"
 msgstr "마지막 복사"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Last seen"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Last start"
+msgstr ""
 
 #: src/features/user/components/modals/tabs/DevicesTab.tsx
 msgid "Last used"
@@ -23301,6 +23636,14 @@ msgstr "평생"
 msgid "Lifetime {premiumProductName}"
 msgstr "평생 {premiumProductName}"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Lifted"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Lifted {time}"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/expressions/components/modals/sticker_form/StickerPreview.tsx
 #: src/features/user/components/settings_utils/section_registry/ThemesSections.ts
@@ -23530,6 +23873,10 @@ msgstr "테마 파일 {length, plural, one {#개} other {#개}}를 연결했습�
 msgid "Linked accounts"
 msgstr "연결된 계정"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Linked by the same Discord/Steam id, not verified"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Linked devices"
@@ -23630,6 +23977,11 @@ msgstr ""
 msgid "Live"
 msgstr "라이브"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server-channel"
+msgid "Live"
+msgstr ""
+
 #. Status next to the name and avatar the Operators' wall shows for this account.
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassWallSettings.tsx
 msgctxt "operators-wall-status"
@@ -23709,12 +24061,28 @@ msgstr "반응 불러오는 중"
 msgid "Loading states"
 msgstr "로딩 상태"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Loading the account…"
+msgstr ""
+
 #: src/features/forge/board/BoardText.ts
 msgid "Loading the board…"
 msgstr ""
 
 #: src/features/forge/board/BoardText.ts
 msgid "Loading the card…"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Loading the inbox…"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Loading the servers…"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Loading the ticket…"
 msgstr ""
 
 #: src/features/theme/components/modals/ThemeAcceptModal.tsx
@@ -25428,6 +25796,10 @@ msgstr "더 보기"
 msgid "More about this image"
 msgstr "이 이미지에 대해 자세히 알아보기"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "More accounts match on {servers} than are shown. Narrow the search to see them all."
+msgstr ""
+
 #. Accessible label of the button that opens more actions for a gift in the gift inventory.
 #. Short label in the user profile modal. Keep it concise.
 #: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
@@ -26166,6 +26538,14 @@ msgstr "패스키 이름 양식"
 msgid "Name your instance"
 msgstr "인스턴스 이름 짓기"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Name, Discord id or Steam id"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Names match from their start; ids must be typed whole."
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/NotificationsSections.ts
 msgid "Narrate"
@@ -26282,6 +26662,10 @@ msgstr "애니메이션 사용 안 함"
 #: src/features/user/components/modals/tabs/notifications_tab/TextToSpeech.tsx
 msgid "Never automatically"
 msgstr "자동으로 하지 않음"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Never ends"
+msgstr ""
 
 #. Badge on a forum post card for a post created since the user last opened the forum.
 #: src/features/channel/components/ChannelDivider.tsx
@@ -26468,6 +26852,11 @@ msgstr "최신순"
 msgid "Newest first"
 msgstr "최신순"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Newest first"
+msgstr ""
+
 #. Generic primary or pagination action label that advances to the next step, page, or item.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Next"
@@ -26478,6 +26867,11 @@ msgstr "다음"
 msgctxt "code-editor"
 msgid "Next"
 msgstr "다음"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Next"
+msgstr ""
 
 #. Accessible label for the next-attachment navigation button in the media viewer.
 #: src/features/messaging/components/modals/media_modal/shared.ts
@@ -26534,6 +26928,10 @@ msgstr "액세스 권한 없음"
 msgid "No accessible channels"
 msgstr "접근 가능한 채널 없음"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "No account matches “{q}”."
+msgstr ""
+
 #. Error under the email field when the address is new and the instance does not allow sign-ups.
 #: src/features/auth/flow/identifier_first/AuthIdentifierEmailStep.tsx
 msgid "No account uses this email, and this instance isn't taking new accounts right now."
@@ -26568,6 +26966,10 @@ msgstr "고급 설정이 없습니다"
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/sections/IdleSettingsSection.tsx
 msgid "No AFK channel"
 msgstr "AFK 채널 없음"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "No answer for 48 h"
+msgstr ""
 
 #: src/features/voice/components/modals/ScreenSharePickerModal.tsx
 msgid "No application windows found"
@@ -26612,6 +27014,10 @@ msgstr "배경 없음"
 #: src/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings.tsx
 msgid "No badges match."
 msgstr "일치하는 배지가 없습니다."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "No ban was ever placed on this account."
+msgstr ""
 
 #: src/features/guild/components/modals/guild_tabs/GuildBansTab.tsx
 msgid "No banned users"
@@ -26732,6 +27138,10 @@ msgstr "설명 없음."
 msgid "No desktop update is available."
 msgstr "사용 가능한 데스크톱 업데이트가 없습니다."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "No Discord or Steam id"
+msgstr ""
+
 #: src/features/voice/components/modals/ScreenSharePickerModal.tsx
 msgid "No displays found"
 msgstr "디스플레이를 찾을 수 없습니다"
@@ -26813,6 +27223,10 @@ msgstr "아직 선물이 없습니다"
 msgid "No group DMs or communities where you can grant the requested permissions are available."
 msgstr "요청한 권한을 부여할 수 있는 커뮤니티 또는 그룹 DM이 없습니다."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "No groups"
+msgstr ""
+
 #. Description for the encoder path select, shown when this device has no hardware video encoder. Prefer hardware and Automatic are the option labels of the same select.
 #: src/features/user/components/modals/tabs/advanced_settings_tab/AdvancedVideoControlsState.ts
 msgid "No hardware encoder was found on this device, so Prefer hardware works like Automatic."
@@ -26890,6 +27304,10 @@ msgstr "일치하는 게시물이 없습니다"
 #: src/features/messaging/components/popouts/RecentMentionsContent.tsx
 msgid "No mentions yet"
 msgstr "아직 멘션이 없습니다"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "No messages yet."
+msgstr ""
 
 #. Toast shown in a voice call when the microphone cannot start because no input device is connected. The mute state still changes.
 #: src/features/user/components/modals/tabs/UserVoiceTab.tsx
@@ -27132,6 +27550,10 @@ msgstr "검색 결과와 일치하는 스티커가 없습니다"
 msgid "No stickers yet"
 msgstr "아직 스티커가 없습니다"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "no stop recorded"
+msgstr ""
+
 #. Empty-state text in the system welcome section.
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/sections/SystemWelcomeSection.tsx
 msgid "No system channel"
@@ -27156,6 +27578,14 @@ msgstr "저장된 테마가 아직 없습니다."
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
 msgid "No threads match"
 msgstr "일치하는 스레드가 없습니다"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "No ticket matches these filters."
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "No ticket needs an answer."
+msgstr ""
 
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/channel/components/channel_header_components/developer_tools/FormatHelpers.ts
@@ -27213,6 +27643,10 @@ msgstr "사용 가능한 인증 방법 없음"
 msgid "No votes yet"
 msgstr "아직 투표가 없어요"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "No warnings."
+msgstr ""
+
 #: src/features/channel/components/modals/channel_tabs/ChannelWebhooksTab.tsx
 #: src/features/guild/components/modals/guild_tabs/GuildWebhooksTab.tsx
 msgid "No webhooks"
@@ -27237,6 +27671,10 @@ msgstr ""
 #: src/features/app/components/setup/SetupAttachmentsStep.tsx
 msgid "No, keep everything"
 msgstr "아니요, 모두 보관"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Nobody"
+msgstr ""
 
 #. One-line description of the gift inventory section with bought gifts that have not been sent yet.
 #: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
@@ -27451,6 +27889,10 @@ msgstr "친구 목록에 없음"
 msgid "Not one of the choices"
 msgstr "선택지에 없습니다"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Not refreshed: {message}"
+msgstr ""
+
 #. Prompt under the newest message the current user sent in an announcement channel, suggesting they publish it to the communities that follow the channel.
 #: src/features/channel/components/CrosspostPublishNudge.tsx
 msgid "Not sent to followers yet."
@@ -27655,6 +28097,10 @@ msgstr "숫자 형식"
 msgid "Number of passes"
 msgstr "패스 수"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Number, subject, player or Discord id"
+msgstr ""
+
 #: src/features/input/utils/KeybindUtils.ts
 msgctxt "keyboard-key-name"
 msgid "Numpad {keyName}"
@@ -27751,6 +28197,11 @@ msgstr "오래된 순"
 #: src/features/search/components/search/SortModeSheet.tsx
 msgid "Oldest first"
 msgstr "오래된 순"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Oldest first"
+msgstr ""
 
 #. On state suffix appended to the reply bar mention toggle label.
 #. Review value when a feature is turned on.
@@ -28139,6 +28590,11 @@ msgstr "불투명도"
 msgid "Open"
 msgstr "열기"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-status"
+msgid "Open"
+msgstr ""
+
 #. Windows jump-list task description (tooltip text) for the Open settings action.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Open {appName} settings"
@@ -28183,6 +28639,10 @@ msgstr "{landmarkName} 열기"
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "Open {name}"
 msgstr "{name} 열기"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Open {name} on {server}"
+msgstr ""
 
 #. Button on the settings card that opens the Plutonium page. premiumProductFullName is the full paid tier name.
 #: src/features/premium/components/plutonium_page/PlutoniumPageLinkCard.tsx
@@ -28688,6 +29148,10 @@ msgstr "새 앱을 열고 기존 {productName} 앱으로 로그인을 선택하�
 msgid "Open the new app. You are already signed in."
 msgstr "새 앱을 열어보세요. 이미 로그인되어 있습니다."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Open the staff panel"
+msgstr ""
+
 #. Hint under the account switcher heading, followed by the keyboard shortcut that opens the account switcher.
 #: src/features/auth/components/accounts/account_switcher/AccountSwitcherMessages.ts
 msgid "Open this anytime with"
@@ -28760,6 +29224,16 @@ msgstr "기존 {PRODUCT_NAME} 앱을 열고 새 기기 연결을 선택한 다�
 #: src/features/input/state/input_keybind/shared.ts
 msgid "Open your settings"
 msgstr "설정 열기"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Opened"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket"
+msgid "Opened"
+msgstr ""
 
 #. Activity log detail row under an updated thread that was unarchived. Past tense record, never an instruction.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogThreadPresentation.ts
@@ -28918,6 +29392,11 @@ msgstr "또는 친구에게 선물 링크 보내기:"
 #: src/features/app/components/setup/SetupBrandingFields.tsx
 msgid "Orange"
 msgstr "주황색"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Order"
+msgstr ""
 
 #. Line in the dialog that withdraws from a paid Operator Pass purchase. This is the statutory line naming the contract being withdrawn from, required for the withdrawal function by EU consumer law (Directive 2023/2673, article 11a) and in Sweden by distansavtalslagen 2 kap. 10 a §. {orderNumber} is the order number from the purchase receipt email, such as 1A2B3C4D-0001, keep it as is. {date} is the purchase date, such as Dec 4, 2026.
 #: src/features/premium/components/operator_pass/OperatorPassWithdrawModal.tsx
@@ -29158,6 +29637,10 @@ msgstr "{currentPage}/{totalPages} 페이지"
 msgid "Page {number} ({name})"
 msgstr "{number}페이지({name})"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Page {page}"
+msgstr ""
+
 #: src/features/input/utils/KeybindUtils.ts
 msgctxt "keyboard-key-name"
 msgid "Page down"
@@ -29177,6 +29660,10 @@ msgstr "Page Up"
 #: src/features/premium/components/operator_pass/OperatorPassPurchasesSection.tsx
 msgid "Paid {date}. Not delivered yet."
 msgstr "{date}에 결제됨. 아직 제공되지 않았습니다."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Panel"
+msgstr ""
 
 #. Hint shown beside filename:. Sentence case, no trailing punctuation.
 #: src/features/search/utils/SearchUtils.ts
@@ -29849,6 +30336,10 @@ msgstr "패스를 넘겨줄 친구를 선택하세요. 친구는 수락하거나
 msgid "Pick a reverse image search provider"
 msgstr "이미지 역검색 공급자 선택"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Pick a ticket from the queue."
+msgstr ""
+
 #. Title of the picker modal when choosing a translation provider.
 #: src/features/search/components/modals/SearchProviderPickerModal.tsx
 msgid "Pick a translation provider"
@@ -30101,6 +30592,10 @@ msgstr "고정 메시지 팝업"
 msgid "PiP"
 msgstr "PIP"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Placed {time}"
+msgstr ""
+
 #. Short label in the markdown tab. Keep it concise.
 #: src/features/user/components/modals/tabs/component_gallery_tab/MarkdownTab.tsx
 msgid "Plain"
@@ -30191,6 +30686,43 @@ msgstr "재생 속도"
 #: src/features/voice/components/media_player/components/MediaPlaybackRate.tsx
 msgid "Playback speed: {formattedRate}"
 msgstr "재생 속도: {formattedRate}"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Player"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket"
+msgid "Player"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-author"
+msgid "Player"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Player report"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Player sees: {name} · Staff"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Player sees: Staff"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-section"
+msgid "Players"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server"
+msgid "Players"
+msgstr ""
 
 #. Description shown when an animation setting overrides reduced motion.
 #: src/features/user/components/modals/tabs/accessibility_tab/AnimationTab.tsx
@@ -30290,6 +30822,10 @@ msgstr "팝업"
 #: src/features/app/components/setup/SetupEmailSteps.tsx
 msgid "Port"
 msgstr "포트"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Portal"
+msgstr ""
 
 #. Country name. EU member state in the illegal-content report country dropdown.
 #: src/features/moderation/components/report/OptionDescriptors.ts
@@ -30535,6 +31071,10 @@ msgstr "미디어를 길게 누른 다음 즐겨찾기에 추가를 탭하세요
 msgid "Press Continue to use your passkey."
 msgstr "\"계속\"을 눌러 패스키를 사용하세요."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Press Enter or Search to look up. The panel allows 20 searches a minute."
+msgstr ""
+
 #. Label in the channel and chat message reactions.
 #: src/features/channel/components/MessageReactions.tsx
 msgid "press to add reaction"
@@ -30642,6 +31182,11 @@ msgstr "이전"
 msgctxt "code-editor"
 msgid "Previous"
 msgstr "이전"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Previous"
+msgstr ""
 
 #. Message-history-deletion option when banning a member. Deletes the member's messages from the last 12 hours.
 #: src/features/moderation/constants/BanDeleteMessageOptions.ts
@@ -30799,6 +31344,10 @@ msgstr "문제"
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Proceed"
 msgstr "계속하기"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Process id"
+msgstr ""
 
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabButtonsTab.tsx
 msgid "Processing"
@@ -31232,6 +31781,10 @@ msgstr "눌러서 말하기를 {productName} 밖에서 사용하려면 Hyprland 
 msgid "Question"
 msgstr "질문"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Queue order"
+msgstr ""
+
 #. Section title in Settings > Themes. Quick CSS is custom CSS the user writes to restyle the app.
 #: src/features/user/components/settings_utils/section_registry/ThemesSections.ts
 msgid "Quick CSS"
@@ -31444,6 +31997,10 @@ msgstr "채널을 열기 전에 보낸 메시지를 읽습니다. 이 권한이 
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Read messages sent in this channel before opening it. Without this permission, members only see messages that arrive while they have it open."
 msgstr "이 채널을 열기 전에 보낸 메시지를 읽습니다. 이 권한이 없으면 멤버는 채널을 열어 둔 동안 도착하는 메시지만 볼 수 있습니다."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Read only. Start, stop and restart stay on the staff panel."
+msgstr ""
 
 #. Permission description in the role/permission editor for the View Activity Log permission. Refers to the per-community audit/activity log.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
@@ -31777,6 +32334,11 @@ msgstr "오디오 소스 새로고침"
 #: src/features/user/components/modals/tabs/notifications_tab/Notifications.tsx
 msgid "Refresh push subscription"
 msgstr "푸시 알림 구독 새로고침"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-staff"
+msgid "Refreshing…"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/PaymentsIndex.ts
@@ -32545,6 +33107,10 @@ msgstr "모든 메시지를 알 수 없는 메시지 유형으로 렌더링합�
 msgid "Renews on <0>{renewalDate}.</0>"
 msgstr "<0>{renewalDate}</0>에 갱신됩니다."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Reopened"
+msgstr ""
+
 #. Button or menu action label in the background image gallery modal. Keep it concise.
 #. Button that lets the person enter a new API key in place of the stored one.
 #. Button that replaces an already uploaded branding image.
@@ -32664,6 +33230,10 @@ msgstr "답장 멘션 환경설정"
 #: src/features/guild/components/modals/GuildNotificationSettingsModal.tsx
 msgid "Reply mention preference for this community"
 msgstr "이 커뮤니티의 답장 멘션 환경설정"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Reply on the panel"
+msgstr ""
 
 #. Keyboard shortcut action label shown in the shortcuts list and keybind editor. Keep short, sentence case.
 #. Tooltip on the media viewer button that closes the viewer and replies to the message containing the media.
@@ -33390,6 +33960,10 @@ msgstr "투표 후 결과 표시"
 msgid "Results shown when the poll ends"
 msgstr "투표가 끝나면 결과 표시"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Results, by person"
+msgstr ""
+
 #. Button that resumes copying favorites to this computer.
 #: src/features/favorites/components/FavoritesSettings.tsx
 msgid "Resume"
@@ -33576,15 +34150,28 @@ msgstr "초대 취소"
 msgid "Revoke this invite? Can't be undone."
 msgstr "이 초대를 취소하시겠어요? 되돌릴 수 없습니다."
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-warning"
+msgid "Revoked"
+msgstr ""
+
 #. Activity log detail line under an edited role, listing the permissions the role no longer gives its members. The actor in the summary took them away from the role. It continues the entry summary, so it has no subject. It is a past tense record of a change the actor in the summary already made, never an instruction to the reader. Do not write it as a command, a button label or in first or second person. {permissions} is a list of permission names that the app joins with commas and the word for "and" in your language. When the list is long it ends with a count of the permissions not named, such as "3 more permissions".
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogRoleMessages.ts
 msgid "Revoked {permissions}"
 msgstr "{permissions} 권한을 회수했습니다"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Revoked {time}"
+msgstr ""
+
 #. placeholder {0}: NicknameUtils.getDisplayName(ban.user)
 #: src/features/guild/components/modals/guild_tabs/GuildBansTab.tsx
 msgid "Revoked ban for {0}"
 msgstr "{0}님에 대한 차단이 해제되었습니다"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Revoked by {by} {time}"
+msgstr ""
 
 #. Tooltip / aria label on the rewind button in the standalone audio player. {defaultSeekAmount} is an integer second count.
 #: src/features/voice/components/media_player/components/AudioPlayer.tsx
@@ -33661,6 +34248,10 @@ msgstr "벨소리"
 #: src/features/lexical/composer/nodes/SlashSlotNode.ts
 msgid "Role"
 msgstr "역할"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Role application"
+msgstr ""
 
 #. Label of the role color picker in the community role editor. American English spelling is canonical.
 #: src/features/guild/components/modals/guild_tabs/guild_roles_tab/RoleEditor.tsx
@@ -34324,6 +34915,11 @@ msgstr "스크러빙 미리보기"
 msgid "Search"
 msgstr "검색"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-players"
+msgid "Search"
+msgstr ""
+
 #. Button or menu action label in the channel and chat gif picker header. Keep it concise. Preserve {gifProviderName}; it is inserted by code.
 #: src/features/channel/components/pickers/gif/GifPickerHeader.tsx
 msgid "Search {gifProviderName}"
@@ -34539,6 +35135,10 @@ msgstr "권한 검색"
 msgid "Search permissions…"
 msgstr "권한 검색…"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Search players"
+msgstr ""
+
 #. Placeholder and accessible label of the search input in a forum channel.
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 msgid "Search posts"
@@ -34625,6 +35225,10 @@ msgstr "테마 검색…"
 msgid "Search threads"
 msgstr "스레드 검색"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Search tickets"
+msgstr ""
+
 #. Placeholder in the profile timezone picker.
 #: src/features/user/components/modals/tabs/my_profile_tab/TimezoneProfileSettings.tsx
 msgid "Search time zones"
@@ -34658,6 +35262,10 @@ msgstr "모든 사용자 검색 중"
 #: src/features/search/state/QuickSwitcherResultGenerators.ts
 msgid "Searching communities"
 msgstr "커뮤니티 검색 중"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Searching for “{q}”…"
+msgstr ""
 
 #. Loading state in the desktop quick switcher while fetching people results. Trailing ellipsis is intentional.
 #. Loading state shown while the quick switcher fetches matching people. Trailing ellipsis is intentional.
@@ -34820,6 +35428,10 @@ msgstr "'모더레이터가 익명 투표를 볼 수 있음'이 켜진 채널에
 #: src/features/user/components/settings_utils/search_index/AccessibilityIndex.ts
 msgid "Seek preview"
 msgstr "탐색 미리보기"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "seen {when} ago"
+msgstr ""
 
 #. Settings search synonym. Segoe UI is the name of the Windows system font and must not be translated.
 #: src/features/user/components/settings_utils/search_index/AdvancedSettingsIndex.ts
@@ -35443,6 +36055,20 @@ msgstr "직렬 전송"
 #: src/features/connection/components/modals/AddConnectionModal.tsx
 msgid "Serve the token file"
 msgstr "토큰 파일 제공"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Server"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Server to search"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-section"
+msgid "Servers"
+msgstr ""
 
 #. Developer / debug surface — keep terse and technical. Label in the developer Nagbar controls panel for the service incident banner.
 #: src/features/devtools/components/NagbarControls.ts
@@ -36810,6 +37436,14 @@ msgstr "전체 멤버 {totalCount, plural, one {#명} other {#명}} 중 {display
 msgid "Showing results from your newest {count} favorites"
 msgstr "가장 최근 즐겨찾기 {count}개의 결과"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Showing the newest 25. Older ones are on the staff panel."
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Showing the short list the account itself carries."
+msgstr ""
+
 #. Extra note in the chat embed background asset upload source modal.
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/fields/GuildEmbedSplashUploadField.tsx
 msgid "Shown in invite embeds in chat."
@@ -37276,6 +37910,10 @@ msgstr "단계 값 슬라이더"
 #: src/features/user/components/modals/tabs/component_gallery_tab/SelectionsTab.tsx
 msgid "Sliders"
 msgstr "슬라이더"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Slot {slot}"
+msgstr ""
 
 #. Short label in the language and locale names. Keep it concise.
 #: src/features/user/utils/LocaleUtils.ts
@@ -37986,6 +38624,15 @@ msgstr "SSO 로그인 시간이 초과되었습니다. 다시 시도해 주세�
 msgid "Stack traces"
 msgstr "스택 추적"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-author"
+msgid "Staff"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Staff application"
+msgstr ""
+
 #. Section label for staff-only menu items.
 #: src/features/ui/action_menu/items/StaffDeveloperUserControlsMenuItem.tsx
 msgid "Staff controls"
@@ -38058,6 +38705,11 @@ msgstr ""
 #: src/features/voice/commands/StageCommands.ts
 #: src/features/voice/engine/media_engine_facade/shared.ts
 msgid "Stages aren't available in this community right now."
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server-channel"
+msgid "Staging"
 msgstr ""
 
 #. Short label in the hdr tab. Keep it concise.
@@ -38258,10 +38910,19 @@ msgstr "이 역할이 있는 멤버를 별도로 표시하기 시작했습니다
 msgid "Starting"
 msgstr "시작 중"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server"
+msgid "Starting"
+msgstr ""
+
 #. Status line in the desktop update window when the app opens without checking for updates because the update server cannot be reached.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Starting offline…"
 msgstr "오프라인으로 시작하는 중…"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Starting up: the server isn’t ready yet."
+msgstr ""
 
 #. Status line in the desktop update window while the desktop app opens after checking for updates.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
@@ -38296,6 +38957,11 @@ msgstr "움직이지 않는 네코"
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Status"
 msgstr "상태"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Status"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/DesktopSettingsIndex.ts
@@ -38345,6 +39011,15 @@ msgstr "항상 위에 표시"
 #: src/features/app/components/dialogs/components/LogoutModal.tsx
 msgid "Stay signed in"
 msgstr "로그인 상태 유지"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-player-id"
+msgid "Steam"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Steam id"
+msgstr ""
 
 #. Screen reader text for the progress dots under a macOS permission screen in the desktop first-run setup. {current} and {total} are numbers.
 #. Setup wizard progress next to the Back button. current and total are numbers.
@@ -38667,6 +39342,10 @@ msgstr "다른 커뮤니티의 멤버가 이 커뮤니티의 이모지를 복제
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogGuildMessages.ts
 msgid "Stopped allowing others to clone this community's stickers"
 msgstr "다른 커뮤니티의 멤버가 이 커뮤니티의 스티커를 복제하지 못하도록 차단했습니다"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Stopped at {time}: {how}."
+msgstr ""
 
 #. Activity log detail line under an existing role that was edited to turn off the Show this role separately setting. Members with the role no longer appear in their own section in the member list. Separately describes how the members are displayed, not the role. It continues the entry summary, so it has no subject. It is a past tense record of a change the actor in the summary already made, never an instruction to the reader. Do not write it as a command, a button label or in first or second person. It is not a settings label. Use the same word for role as the rest of the app.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogRoleMessages.ts
@@ -39253,6 +39932,16 @@ msgstr "구문 강조"
 msgid "System"
 msgstr "시스템"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket"
+msgid "System"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-source"
+msgid "System"
+msgstr ""
+
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/sections/SystemWelcomeSection.tsx
 msgid "System & welcome"
 msgstr "시스템 및 환영"
@@ -39811,6 +40500,14 @@ msgstr "데이터 처리 방식은 <0>개인정보처리방침</0>에서 설명�
 msgid "The administrators of this instance will review your report. We won't reveal that it came from you."
 msgstr "이 인스턴스의 관리자가 신고 내용을 검토합니다. 회원님이 신고했다는 사실은 밝히지 않습니다."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "The agent is connected; its first status hasn’t arrived yet."
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "The agent on this host isn’t connected, so the panel can neither see nor control this server."
+msgstr ""
+
 #. Error shown when the setup wizard cannot load because the API origin differs from the page origin.
 #: src/features/app/components/setup/SelfHostedSetupWizardGate.tsx
 msgid "The API is on a different origin than this page, so setup requests are sent without your session. Check the public origin and port this instance is configured with, then reload."
@@ -39838,6 +40535,10 @@ msgstr "차단은 이미 {date}에 만료되었습니다"
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogMemberMessages.ts
 msgid "The ban was scheduled to expire on {date}"
 msgstr "차단은 {date}에 해제될 예정이었습니다"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "The bans couldn’t load ({error})."
+msgstr ""
 
 #. Line on the network blocked screen for a block with an end. date is a date and time.
 #: src/features/auth/flow/AccountRestrictionScreen.tsx
@@ -39880,6 +40581,10 @@ msgstr ""
 #: src/features/channel/components/ChannelLayout.tsx
 msgid "The channel you're looking for may have been deleted or you may not have access to it."
 msgstr "찾으시는 채널이 삭제되었거나 접근 권한이 없을 수 있습니다."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "The character details couldn’t load ({error})."
+msgstr ""
 
 #. Body of the error modal shown when the source community has disabled cloning of this expression.
 #: src/features/app/components/alerts/ExpressionCloneFailedModal.tsx
@@ -39948,6 +40653,10 @@ msgstr "다음 사용자는 그룹 DM에 추가할 수 없습니다:"
 msgid "The Forge service didn’t answer. Try again in a moment."
 msgstr ""
 
+#: src/features/forge/staff/StaffText.ts
+msgid "The game client reports these ids itself. Treat the link as a claim, not proof, before acting on every account."
+msgstr ""
+
 #. Sentence in the dialog that withdraws from a paid Plutonium gift. Withdrawing refunds the buyer, so the gift code no longer works and whoever redeemed it loses the Plutonium time it gave.
 #: src/features/premium/components/operator_pass/OperatorPassWithdrawModal.tsx
 msgid "The gift code stops working, and if someone redeemed it, they lose the time it gave them."
@@ -39972,6 +40681,10 @@ msgstr "메시지가 속한 채널의 ID."
 #: src/features/theme_settings/editor/AppSelectors.ts
 msgid "The ID of the community a message or avatar belongs to."
 msgstr "메시지나 아바타가 속한 커뮤니티의 ID."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "The inbox couldn’t load"
+msgstr ""
 
 #. Activity log detail under a deleted invite link, used when someone other than the member who deleted it had created it and the creation time was not recorded. {user} is the member who created the invite, shown as a clickable user chip.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogInviteWebhookMessages.ts
@@ -40140,6 +40853,10 @@ msgstr "투표를 종료하지 못했어요. 다시 시도하세요."
 msgid "The price is now {price}."
 msgstr "가격이 {price}(으)로 바뀌었습니다."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "The process isn’t running."
+msgstr ""
+
 #. OAuth authorize page error shown when the redirect_uri is not registered for this OAuth app.
 #: src/features/auth/components/pages/oauth_authorize_page/state/useAuthorizeFlow.ts
 msgid "The provided redirect_uri is not registered for this application."
@@ -40176,10 +40893,18 @@ msgctxt "screen-share"
 msgid "The screen share source stopped sending video, so your screen share was stopped."
 msgstr "화면 공유 소스가 더 이상 비디오를 보내지 않아 화면 공유가 중단되었습니다."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "The search didn’t finish"
+msgstr ""
+
 #. Sentences after the privacy sentence in the Operator Pass checkout dialog that name the company selling the pass and how to reach it. Fluxer Platform AB is the company name and 559537-3993 its Swedish registration number, keep both as is. Haninge is the Swedish municipality where the company has its registered seat and stays as is. Translate registered seat with the legal term your language uses for the registered seat of a company. The address, phone number and email address are filled in and stay as is. Use the same word for seller as on a receipt.
 #: src/features/app/components/dialogs/components/PurchaseDisclaimer.tsx
 msgid "The seller is Fluxer Platform AB (reg. no. 559537-3993), a Swedish company with its registered seat in Haninge. Write to us at {OPERATOR_PASS_SELLER_ADDRESS}, call {sellerPhone} or email {SUPPORT_EMAIL}."
 msgstr "판매자는 본점 소재지가 Haninge인 스웨덴 회사 Fluxer Platform AB(등록번호 559537-3993)입니다. 문의는 우편({OPERATOR_PASS_SELLER_ADDRESS}), 전화({sellerPhone}) 또는 이메일({SUPPORT_EMAIL})로 해 주세요."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "The servers couldn’t load"
+msgstr ""
 
 #. Setup wizard body explaining what the setup token is for.
 #: src/features/app/components/setup/SetupTokenStep.tsx
@@ -40215,6 +40940,10 @@ msgstr "아바타의 크기(픽셀 단위)."
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "The small image in the browser tab. Use a square PNG, at least 64 by 64 pixels and up to {size}."
 msgstr "브라우저 탭에 표시되는 작은 이미지입니다. 64×64픽셀 이상의 정사각형 PNG를 사용하세요. 최대 {size}까지 가능합니다."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "The staff panel didn’t answer. Try again in a moment."
+msgstr ""
 
 #: src/features/forge/components/ForgePage.tsx
 msgid "The staff panel has no role for your linked Discord account. Ask an admin if this is wrong."
@@ -40314,6 +41043,10 @@ msgstr "메시지를 보낸 사람의 사용자 이름."
 #: src/features/moderation/components/pages/ReportPage.tsx
 msgid "The verification code is invalid or expired."
 msgstr "인증 코드가 유효하지 않거나 만료되었습니다."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "The warnings couldn’t load ({error})."
+msgstr ""
 
 #. Activity log detail under a deleted webhook, used when someone other than the member who deleted it had created it. {user} is the member who created the webhook, shown as a clickable user chip.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogInviteWebhookMessages.ts
@@ -40573,6 +41306,14 @@ msgstr "이 계정"
 #: src/features/relationship/components/alerts/RelationshipErrorModalUtils.tsx
 msgid "This account can't be blocked."
 msgstr "이 계정은 차단할 수 없습니다."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "This account couldn’t be loaded."
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "This account has no characters yet."
+msgstr ""
 
 #. Settings alert for an account that has an email but needs a password to sign in on other devices.
 #: src/features/user/utils/AccountGatePresentation.tsx
@@ -41723,6 +42464,10 @@ msgstr "이 스레드는 닫혔습니다. 메시지를 보내면 다시 열립�
 msgid "This thread is locked. Only moderators can send messages."
 msgstr "이 스레드는 잠겼습니다. 메시지는 모더레이터만 보낼 수 있습니다."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "This ticket couldn’t be loaded."
+msgstr ""
+
 #: src/features/user/components/popouts/LimitedProfileNotice.tsx
 msgid "This user has limited their profile. Some details are hidden from people who aren't their friends."
 msgstr "이 사용자는 프로필을 제한했습니다. 친구가 아닌 사람에게는 일부 세부 정보가 숨겨집니다."
@@ -41952,6 +42697,10 @@ msgstr "동영상 탐색 중 표시되는 썸네일 또는 실시간 프레임"
 #: src/features/user/components/settings_utils/search_index/AccessibilityIndex.ts
 msgid "Thumbnail preview"
 msgstr "썸네일 미리보기"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Ticket"
+msgstr ""
 
 #. Label under "The results were tied" in the message posted when a poll ends. The share of the votes each tied answer got is shown next to it.
 #: src/features/channel/components/PollResultMessage.tsx
@@ -42996,11 +43745,19 @@ msgstr "2단계 인증 백업 코드"
 msgid "Type"
 msgstr "유형"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Type 1 to 64 characters, without control characters."
+msgstr ""
+
 #. Helper text under the role color input. Lists accepted color formats; the token names "hex", "rgb()", "hsl()" are CSS-standard and should not be translated.
 #: src/features/guild/components/modals/guild_tabs/guild_roles_tab/RoleEditor.tsx
 #: src/features/ui/components/form/ColorPickerField.tsx
 msgid "Type a color (hex, rgb(), hsl(), or name) or use the picker."
 msgstr "색상(hex, rgb(), hsl() 또는 이름)을 입력하거나 선택 도구를 사용하세요."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Type a name or an id above. Results are grouped by person, with each server’s account under them."
+msgstr ""
 
 #. Label in the inputs tab.
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabInputsTab.tsx
@@ -43181,6 +43938,10 @@ msgstr "차단 해제"
 msgid "Uncategorized"
 msgstr "미분류"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Unclaimed"
+msgstr ""
+
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/app/components/dialogs/components/UnclaimedAccountAlert.tsx
@@ -43197,6 +43958,10 @@ msgstr "미등록 계정 알림 표시줄"
 #: src/features/channel/components/channel_header_components/developer_tools/AccountPremiumMenu.tsx
 msgid "Unclaimed account override"
 msgstr "미등록 계정 재정의"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Unclaimed over 2 h"
+msgstr ""
 
 #. Voice action label. Restores what the user hears in voice chat. Distinct from microphone unmute.
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
@@ -43859,6 +44624,16 @@ msgstr "다시 켤 때까지"
 msgid "Unverified email"
 msgstr "인증되지 않은 이메일"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-game-db"
+msgid "Up"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server"
+msgid "Up"
+msgstr ""
+
 #. Value of the self-assignable role section slider that limits how many of its roles each member can choose. {count} is the limit and is at least 2.
 #: src/features/guild/components/self_assignable_roles/SelfAssignableRoleSectionsEditor.tsx
 msgid "Up to {count, plural, one {# role} other {# roles}}"
@@ -44211,6 +44986,10 @@ msgstr "{count, plural, one {#개 파일 업로드 중} other {#개 파일 업�
 #: src/features/emoji/components/modals/EmojiUploadModal.tsx
 msgid "Uploading emojis"
 msgstr "이모지 업로드 중"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Uptime"
+msgstr ""
 
 #: src/features/forge/board/BoardText.ts
 msgid "Urgent"
@@ -45814,6 +46593,11 @@ msgstr "메시지를 보낸 후 다음 메시지까지 기다려야 합니다. \
 msgid "Wait for the images to finish."
 msgstr ""
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server"
+msgid "Waiting"
+msgstr ""
+
 #. Status when favorites cannot be copied because the computer is offline.
 #: src/features/favorites/components/FavoritesCopiesStatus.ts
 msgid "Waiting for a connection"
@@ -45873,6 +46657,10 @@ msgstr "데스크톱 응답 대기 중…"
 msgid "Waiting for your payment"
 msgstr "결제를 기다리는 중"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Waiting on player"
+msgstr ""
+
 #: src/features/input/utils/KeybindUtils.ts
 msgctxt "keyboard-key-name"
 msgid "Wake up"
@@ -45893,6 +46681,10 @@ msgstr "경고"
 #: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
 msgid "Warning text"
 msgstr "경고 문구"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Warnings"
+msgstr ""
 
 #. Compact button label on a participant tile. Joins / opens the remote screen share.
 #: src/features/voice/components/voice_participant_tile/shared.ts
@@ -48735,6 +49527,10 @@ msgstr "회원님의 선택지"
 #: src/features/premium/components/operator_pass/OperatorPassPassItOnModal.tsx
 msgid "Your other passes are all on offer. This is your last one."
 msgstr "다른 패스는 모두 제안 중입니다. 이것이 마지막 패스입니다."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Your panel role doesn’t show any game server."
+msgstr ""
 
 #. Text under the heading Your Operator certificate on a slide in the Operator Pass checkout dialog. The certificate is a PDF with one page for each pass, and each page has its own number, the name chosen at checkout and the date and time of payment. Always call it a certificate, never a diploma, card, collectible, token or license, and never suggest it can be resold or has cash value. Keep Operator in English. Checkout is where you pay. Settings are the app settings, where each certificate page has its own private link. The last two sentences tell a buyer who buys a pass as a gift to type the other person's name on that page. Calm and plain.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts

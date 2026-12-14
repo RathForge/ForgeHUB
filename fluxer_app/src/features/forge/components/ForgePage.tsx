@@ -4,6 +4,11 @@ import {BOARD_TEXT} from '@app/features/forge/board/BoardText';
 import {ForgeBoard} from '@app/features/forge/board/ForgeBoard';
 import {type ForgeMe, openConnectionsSettings} from '@app/features/forge/commands/ForgeCommands';
 import styles from '@app/features/forge/components/ForgePage.module.css';
+import {ForgeInbox} from '@app/features/forge/staff/ForgeInbox';
+import {ForgePlayers} from '@app/features/forge/staff/ForgePlayers';
+import {ForgeServers} from '@app/features/forge/staff/ForgeServers';
+import {staffViewAvailable} from '@app/features/forge/staff/StaffAccess';
+import {STAFF_TEXT} from '@app/features/forge/staff/StaffText';
 import ForgeAccess from '@app/features/forge/state/ForgeAccess';
 import Navigation from '@app/features/navigation/state/Navigation';
 import {useParams} from '@app/features/platform/components/router/RouterReact';
@@ -14,7 +19,7 @@ import MobileLayout from '@app/features/ui/state/MobileLayout';
 import type {MessageDescriptor} from '@lingui/core';
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
-import {HammerIcon, HouseIcon, KanbanIcon} from '@phosphor-icons/react';
+import {HammerIcon, HardDrivesIcon, HouseIcon, KanbanIcon, TrayIcon, UsersThreeIcon} from '@phosphor-icons/react';
 import {clsx} from 'clsx';
 import {observer} from 'mobx-react-lite';
 import type React from 'react';
@@ -127,20 +132,48 @@ function currentScreen(retry: () => void): Screen {
 }
 
 /** Forge's sections, by the route's optional :section (/channels/@forge/board). */
-type ForgeSection = 'overview' | 'board';
+type ForgeSection = 'overview' | 'board' | 'inbox' | 'servers' | 'players';
+
+const SECTIONS: ReadonlyArray<ForgeSection> = ['overview', 'board', 'inbox', 'servers', 'players'];
 
 function useForgeSection(): ForgeSection {
 	const {section} = useParams() as {section?: string};
-	return section === 'board' ? 'board' : 'overview';
+	return SECTIONS.find((candidate) => candidate !== 'overview' && candidate === section) ?? 'overview';
 }
 
 function openSection(section: ForgeSection): void {
-	Navigation.navigateToForge('push', section === 'board' ? 'board' : undefined);
+	Navigation.navigateToForge('push', section === 'overview' ? undefined : section);
 }
 
 /** The board needs a staff role in the panel. */
 function boardAvailable(): boolean {
 	return ForgeAccess.state === 'ready' && ForgeAccess.me?.panel.status === 'ok';
+}
+
+/** Overview always; the board with a staff role; each staff view with its panel permission. */
+function sectionAvailable(section: ForgeSection): boolean {
+	switch (section) {
+		case 'overview':
+			return true;
+		case 'board':
+			return boardAvailable();
+		case 'inbox':
+		case 'servers':
+		case 'players':
+			return staffViewAvailable(section);
+	}
+}
+
+const SECTION_LABELS: Record<ForgeSection, MessageDescriptor> = {
+	overview: BOARD_TEXT.overview,
+	board: BOARD_TEXT.board,
+	inbox: STAFF_TEXT.inbox,
+	servers: STAFF_TEXT.servers,
+	players: STAFF_TEXT.players,
+};
+
+function availableSections(): Array<ForgeSection> {
+	return SECTIONS.filter(sectionAvailable);
 }
 
 const SectionSwitcher = observer(function SectionSwitcher({section}: {section: ForgeSection}) {
@@ -151,10 +184,7 @@ const SectionSwitcher = observer(function SectionSwitcher({section}: {section: F
 			ariaLabel={i18n._(BOARD_TEXT.navLabel)}
 			selectedTab={section}
 			onTabChange={openSection}
-			tabs={[
-				{id: 'overview', label: i18n._(BOARD_TEXT.overview)},
-				{id: 'board', label: i18n._(BOARD_TEXT.board)},
-			]}
+			tabs={availableSections().map((id) => ({id, label: i18n._(SECTION_LABELS[id])}))}
 			data-flx="forge.forge-page.section-switcher.switcher"
 		/>
 	);
@@ -167,14 +197,20 @@ export const ForgePage = observer(function ForgePage() {
 		void ForgeAccess.load();
 	}, []);
 	const switcher =
-		MobileLayout.enabled && boardAvailable() ? (
-			<SectionSwitcher section={section} data-flx="forge.forge-page.section-switcher" />
+		MobileLayout.enabled && availableSections().length > 1 ? (
+			<SectionSwitcher
+				section={sectionAvailable(section) ? section : 'overview'}
+				data-flx="forge.forge-page.section-switcher"
+			/>
 		) : null;
-	if (section === 'board' && boardAvailable()) {
+	if (section !== 'overview' && sectionAvailable(section)) {
 		return (
 			<div className={styles.column} data-flx="forge.forge-page.column">
 				{switcher}
-				<ForgeBoard data-flx="forge.forge-page.forge-board" />
+				{section === 'board' && <ForgeBoard data-flx="forge.forge-page.forge-board" />}
+				{section === 'inbox' && <ForgeInbox data-flx="forge.forge-page.forge-inbox" />}
+				{section === 'servers' && <ForgeServers data-flx="forge.forge-page.forge-servers" />}
+				{section === 'players' && <ForgePlayers data-flx="forge.forge-page.forge-players" />}
 			</div>
 		);
 	}
@@ -209,19 +245,14 @@ export const ForgePage = observer(function ForgePage() {
 export const ForgeSidebar = observer(function ForgeSidebar() {
 	const {i18n} = useLingui();
 	const section = useForgeSection();
-	const items: Array<{id: ForgeSection; label: MessageDescriptor; icon: React.ReactNode}> = [
-		{
-			id: 'overview',
-			label: BOARD_TEXT.overview,
-			icon: <HouseIcon size={20} weight="duotone" data-flx="forge.forge-page.forge-sidebar.house-icon" />,
-		},
-	];
-	if (boardAvailable())
-		items.push({
-			id: 'board',
-			label: BOARD_TEXT.board,
-			icon: <KanbanIcon size={20} weight="duotone" data-flx="forge.forge-page.forge-sidebar.kanban-icon" />,
-		});
+	const icons: Record<ForgeSection, React.ReactNode> = {
+		overview: <HouseIcon size={20} weight="duotone" data-flx="forge.forge-page.forge-sidebar.house-icon" />,
+		board: <KanbanIcon size={20} weight="duotone" data-flx="forge.forge-page.forge-sidebar.kanban-icon" />,
+		inbox: <TrayIcon size={20} weight="duotone" data-flx="forge.forge-page.forge-sidebar.tray-icon" />,
+		servers: <HardDrivesIcon size={20} weight="duotone" data-flx="forge.forge-page.forge-sidebar.hard-drives-icon" />,
+		players: <UsersThreeIcon size={20} weight="duotone" data-flx="forge.forge-page.forge-sidebar.users-three-icon" />,
+	};
+	const items = availableSections().map((id) => ({id, label: SECTION_LABELS[id], icon: icons[id]}));
 	return (
 		<nav className={styles.sidebar} aria-label={i18n._(BOARD_TEXT.navLabel)} data-flx="forge.forge-sidebar.div">
 			{items.map((item) => {

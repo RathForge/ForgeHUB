@@ -1355,6 +1355,10 @@ msgstr "{count, plural, one {# canal} many {# canals} other {# canals}}"
 msgid "{count, plural, one {# character selected} other {# characters selected}}"
 msgstr "{count, plural, one {# caràcter seleccionat} many {# caràcters seleccionats} other {# caràcters seleccionats}}"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "{count, plural, one {# character} other {# characters}}"
+msgstr ""
+
 #. Screen-reader status text in Explore. {count} is the total number of matching communities.
 #: src/features/discovery/discovery/DiscoveryPage.tsx
 msgid "{count, plural, one {# community found} other {# communities found}}"
@@ -1841,6 +1845,10 @@ msgstr "{days, plural, one {# dia} many {# dies} other {# dies}}"
 msgid "{days, plural, one {Your invite link expires in # day.} other {Your invite link expires in # days.}}"
 msgstr "{days, plural, one {L'enllaç d'invitació caduca d'aquí a # dia.} many {L'enllaç d'invitació caduca d'aquí a # dies.} other {L'enllaç d'invitació caduca d'aquí a # dies.}}"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "{days}d {hours}h {minutes}m"
+msgstr ""
+
 #. Audio device label for a default route with the concrete microphone or speaker endpoint in parentheses. defaultDeviceLabel is already localized, for example "Windows Default".
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
 msgid "{defaultDeviceLabel} ({endpointLabel})"
@@ -2077,6 +2085,10 @@ msgstr "{fps} FPS"
 msgid "{frameRate} FPS"
 msgstr "{frameRate} FPS"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "{group} · grade {grade}"
+msgstr ""
+
 #. Short label in the app layout channel list content. Preserve {guildName}; it is inserted by code.
 #: src/features/app/components/layout/ChannelListContent.tsx
 msgid "{guildName} channels"
@@ -2116,6 +2128,10 @@ msgstr "{hours, plural, one {# hora} many {# hores} other {# hores}} i {minutes,
 #: src/features/invite/components/modals/InviteModal.tsx
 msgid "{hours, plural, one {Your invite link expires in # hour.} other {Your invite link expires in # hours.}}"
 msgstr "{hours, plural, one {L'enllaç d'invitació caduca d'aquí a # hora.} many {L'enllaç d'invitació caduca d'aquí a # hores.} other {L'enllaç d'invitació caduca d'aquí a # hores.}}"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "{hours}h {minutes}m"
+msgstr ""
 
 #. Attachment summary in the forward modal message preview when the message has both images and videos. imageCount and videoCount are the number of each.
 #: src/features/messaging/components/modals/ForwardMessagePreview.tsx
@@ -2397,6 +2413,10 @@ msgstr "{optionName}, opció obligatòria de tipus {optionType}"
 #: src/features/app/components/dialogs/components/PurchaseDisclaimer.tsx
 msgid "{PAYMENT_PROVIDER_NAME} handles payment securely."
 msgstr "{PAYMENT_PROVIDER_NAME} gestiona el pagament de manera segura."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "{people, plural, one {# person} other {# people}} · {accounts, plural, one {# account} other {# accounts}}"
+msgstr ""
 
 #. Shown next to "Tied answers" in the message posted when a poll ends with a tie. {percent} is the share of the votes each tied answer got.
 #: src/features/channel/components/PollResultMessage.tsx
@@ -2862,6 +2882,14 @@ msgstr "{sender} t'ha enviat un regal"
 msgid "{senderName} is passing you an {operatorPassName}. Select to accept or decline."
 msgstr "{senderName} et vol passar un {operatorPassName}. Selecciona per acceptar-lo o rebutjar-lo."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "{server} couldn’t be searched ({error})."
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "{size} KB"
+msgstr ""
+
 #. Option of the "Font size" setting in the quick CSS editor. {size} is a number of pixels.
 #: src/features/theme_settings/components/QuickCssEditorSettings.tsx
 msgid "{size} px"
@@ -2916,6 +2944,14 @@ msgstr "{threeDays} dies"
 #: src/features/app/config/TimeWindowPresets.ts
 msgid "{threeHours} hours"
 msgstr "{threeHours} hores"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "{time}: healthy"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "{time}: unhealthy"
+msgstr ""
 
 #. Result count header in the channel search results panel. Plural cases describe the result count.
 #: src/features/channel/components/channel_search_results/ChannelSearchResultsShared.tsx
@@ -3138,6 +3174,10 @@ msgstr "@menció"
 #: src/features/user/components/settings_utils/section_registry/NotificationsSections.ts
 msgid "/tts"
 msgstr "/tts"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "#{id}"
+msgstr ""
 
 #. Settings search synonym for the Operator Pass settings tab. #operators is a channel name, keep it as is.
 #: src/features/user/components/settings_utils/search_index/OperatorPassIndex.ts
@@ -3532,6 +3572,10 @@ msgstr "7 dies"
 msgid "a channel"
 msgstr "un canal"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "a clean shutdown"
+msgstr ""
+
 #. Shown under the "This emoji is from" or "This sticker is from" label in the expression info card when the source community is private to the viewer or cannot be reached.
 #: src/features/expressions/components/ExpressionInfoCard.tsx
 msgid "A community that is either invite-only or unavailable."
@@ -3847,6 +3891,19 @@ msgstr "Regió dinàmica accessible"
 msgid "Account"
 msgstr "Compte"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-player"
+msgid "Account"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Account {id}"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Account {id} on {server}"
+msgstr ""
+
 #. Tray and dock menu account item while streamer mode hides personal information. {number} is the account position in the list, such as 2.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Account {number}"
@@ -3895,6 +3952,10 @@ msgstr "Dades del compte"
 #: src/features/auth/AccountDisplayUtils.ts
 msgid "Account details unavailable"
 msgstr "Els detalls del compte no estan disponibles"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Account id"
+msgstr ""
 
 #. One line of the support email written for the user. accountId is the numeric account ID.
 #: src/features/user/utils/MessagingPausedHelpEmail.ts
@@ -3991,6 +4052,11 @@ msgstr "Acció amb totes dues icones."
 #: src/features/user/components/settings_utils/search_index/DevicesIndex.ts
 msgid "Active"
 msgstr "Actiu"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-status"
+msgid "Active"
+msgstr ""
 
 #. Short status label for the account currently signed in.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
@@ -5027,6 +5093,14 @@ msgstr "Un cop se suprimeixi el teu compte, no podràs suprimir els missatges qu
 msgid "Age restriction"
 msgstr "Restricció d'edat"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Agent"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Agent offline"
+msgstr ""
+
 #. Short label in the language and locale names. Keep it concise.
 #: src/features/user/utils/LocaleUtils.ts
 msgid "Albanian"
@@ -5079,6 +5153,11 @@ msgstr "Tots"
 msgctxt "code-editor"
 msgid "All"
 msgstr "Tot"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-status"
+msgid "All"
+msgstr ""
 
 #: src/features/app/components/dialogs/components/plutonium/SubscriptionDescription.tsx
 msgid "All <0/> for <1>{effectiveMonthlyPrice}/month</1>."
@@ -5176,6 +5255,11 @@ msgstr "Tots els missatges"
 
 #: src/features/forge/board/BoardText.ts
 msgid "All priorities"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-staff"
+msgid "All servers"
 msgstr ""
 
 #: src/features/user/components/modals/tabs/component_gallery_tab/IndicatorsTab.tsx
@@ -5941,6 +6025,10 @@ msgstr "Respon la trucada entrant"
 #: src/features/messaging/components/modals/poll/PollForm.tsx
 msgid "Answers"
 msgstr "Respostes"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Any category"
+msgstr ""
 
 #: src/features/user/components/modals/tabs/keybinds_tab/shared.ts
 msgid "Any key"
@@ -7083,6 +7171,14 @@ msgstr "Torna a l'inici de la sessió"
 msgid "Back to sticker"
 msgstr "Torna a l'adhesiu"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Back to the queue"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Back to the results"
+msgstr ""
+
 #. Tooltip / aria label on the back button that returns from the call view to the voice channel view.
 #: src/features/voice/components/VoiceCallView.tsx
 msgid "Back to voice channel"
@@ -7212,6 +7308,10 @@ msgstr "Bandeja {tag}"
 msgid "Ban a member from this community."
 msgstr "Bandeja un membre d'aquesta comunitat."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Ban appeal"
+msgstr ""
+
 #. Button or menu action label in the ban details modal. Keep it concise. Keep the tone plain and specific.
 #: src/features/moderation/components/modals/BanDetailsModal.tsx
 msgid "Ban details"
@@ -7263,6 +7363,10 @@ msgstr "S'ha bandejat {targetUserTag} de la comunitat"
 msgid "Banned by"
 msgstr "Bandejat per"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Banned id: {provider} {subject}"
+msgstr ""
+
 #: src/features/moderation/components/modals/BanDetailsModal.tsx
 msgid "Banned on"
 msgstr "Bandejat el"
@@ -7293,6 +7397,10 @@ msgstr "Selecció del mode de bàner"
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/fields/GuildBannerUploadField.tsx
 msgid "Banner preview"
 msgstr "Previsualització del bàner"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Bans"
+msgstr ""
 
 #. Community settings tab for banned users.
 #: src/features/user/components/settings_utils/GuildSettingsConstants.ts
@@ -7853,6 +7961,11 @@ msgstr "Els navegadors només ho permeten als llocs que fan servir HTTPS, i aque
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "Browsers set to a dark theme show this instead of the favicon. Add one when your favicon is too dark to see on a dark tab. Use a square PNG, at least 64 by 64 pixels and up to {size}."
 msgstr "Els navegadors amb tema fosc mostren això en lloc de la icona del lloc. Afegeix-ne una si la teva icona és massa fosca per veure-la en una pestanya fosca. Fes servir un PNG quadrat d'almenys 64 per 64 píxels i de fins a {size}."
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-category"
+msgid "Bug"
+msgstr ""
 
 #. Description shown on the settings page above the Export my data button.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/data_request_modal/DataRequestModal.tsx
@@ -8448,6 +8561,11 @@ msgstr "categoria"
 #: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
 msgid "Category"
 msgstr "Categoria"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Category"
+msgstr ""
 
 #. Title in a modal shown before opening a category with a custom content warning.
 #: src/features/channel/components/MatureContentChannelGate.tsx
@@ -9204,10 +9322,18 @@ msgstr "Canals que segueixen aquesta categoria: {channelNames}"
 msgid "Channels that follow this category: {channelNames} and {count, plural, one {# more} other {# more}}"
 msgstr "Canals que segueixen aquesta categoria: {channelNames} i {count, plural, one {# més} other {# més}}"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Character {id}"
+msgstr ""
+
 #. Character counter status indicating the input exceeds the limit by a number of characters.
 #: src/features/ui/character_counter/CharacterCountMessages.ts
 msgid "Character limit exceeded by {remaining}"
 msgstr "Has superat el límit de caràcters en {remaining}"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Characters"
+msgstr ""
 
 #. Plutonium page list item for the message length limit.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
@@ -9835,9 +9961,26 @@ msgstr "Reclama el regal per activar la teva subscripció a {premiumProductName}
 msgid "Claimed"
 msgstr ""
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-status"
+msgid "Claimed"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Claimed by"
+msgstr ""
+
 #. Line on a claimed gift in the gift inventory. userTag is the display name of the person who claimed it.
 #: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
 msgid "Claimed by {userTag} on {date}"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Claimed by anyone"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Claimed by me"
 msgstr ""
 
 #. Settings section label for gifts claimed in the last 7 days.
@@ -10111,6 +10254,10 @@ msgstr "S'ha regenerat el secret del client. Actualitza el codi que faci servir 
 msgid "Clock"
 msgstr "Rellotge"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Clock off by {seconds} s"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/AdvancedSettingsIndex.ts
 msgid "Clone emoji"
@@ -10178,6 +10325,10 @@ msgstr "Tanca el visualitzador multimèdia"
 msgid "Close modal"
 msgstr "Tanca la finestra modal"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Close reason (visible to the player)"
+msgstr ""
+
 #. Body of the close confirmation alert for a group DM. Reassures that the DM can be reopened.
 #: src/features/channel/components/direct_message/useDMListItemHandlers.tsx
 msgid "Close this group DM? You can reopen it anytime."
@@ -10220,6 +10371,16 @@ msgstr "Vols tancar el MD amb {username}? Pots tornar-lo a obrir quan vulguis."
 msgid "Closed"
 msgstr "Tancats"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket"
+msgid "Closed"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-status"
+msgid "Closed"
+msgstr ""
+
 #. Summary chip on the confirm step indicating only previously-closed 1:1 DMs are included.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/data_request_modal/DataRequestModal.tsx
 msgid "Closed direct messages"
@@ -10229,6 +10390,10 @@ msgstr "Missatges directes tancats"
 #: src/features/user/components/modals/tabs/privacy_safety_tab/data_request_modal/DataRequestModal.tsx
 msgid "Closed DMs"
 msgstr "MD tancats"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Closed on its own: the player didn’t answer."
+msgstr ""
 
 #. Tab in the thread browser that lists closed private threads. Keep it short, it shares a row with Active and Closed.
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
@@ -10604,6 +10769,10 @@ msgstr "ID de la comunitat"
 #: src/features/moderation/components/report/ReportStepDetails.tsx
 msgid "Community ID is required."
 msgstr "Cal l'ID de la comunitat."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Community manager"
+msgstr ""
 
 #. Title of the developer-mode community member debug modal.
 #: src/features/ui/action_menu/items/DebugMenuItems.tsx
@@ -11528,6 +11697,10 @@ msgstr "Controla com es comporta l'indicador de no llegits dels canals silenciat
 #: src/features/user/components/settings_utils/section_registry/AccessibilitySections.ts
 msgid "Control which chat updates are announced by assistive technology."
 msgstr "Controla quines novetats del xat anuncien les tecnologies d'assistència."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Conversation"
+msgstr ""
 
 #: src/features/channel/components/channel_view/DMChannelView.tsx
 msgid "Conversation not found"
@@ -12866,6 +13039,10 @@ msgstr "País on ets"
 msgid "Country: {country}"
 msgstr "País: {country}"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Counts"
+msgstr ""
+
 #. Hint under the When the poll ends option of Show results when creating a poll.
 #: src/features/messaging/components/modals/poll/PollForm.tsx
 msgid "Counts stay hidden until the poll ends."
@@ -13152,6 +13329,11 @@ msgstr "Crear, editar o suprimir webhooks."
 #: src/features/invite/components/InviteListItem.tsx
 msgid "Created"
 msgstr "Creat"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-player"
+msgid "Created"
+msgstr ""
 
 #: src/features/user/components/modals/tabs/applications_tab/ApplicationsList.tsx
 msgid "Created {createdAt}"
@@ -14466,6 +14648,10 @@ msgstr "Disposició densa"
 msgid "Deny"
 msgstr "Denega"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Deployed"
+msgstr ""
+
 #. Placeholder of the alt text field of a favorite.
 #: src/features/favorites/components/FavoritesMessages.ts
 msgid "Describe it for people using screen readers"
@@ -15024,6 +15210,11 @@ msgstr "Desactiva el vídeo localment"
 msgid "Disabled"
 msgstr "Desactivada"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server"
+msgid "Disabled"
+msgstr ""
+
 #. Button or menu action label in the selections tab. Keep it concise.
 #: src/features/user/components/modals/tabs/component_gallery_tab/SelectionsTab.tsx
 msgid "Disabled (checked)"
@@ -15156,6 +15347,20 @@ msgstr "Desconnectat"
 msgctxt "voice-connection-status"
 msgid "Disconnected"
 msgstr "Desconnectat"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-player-id"
+msgid "Discord"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Discord id"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-player"
+msgid "Discord id"
+msgstr ""
 
 #. Short label in the bot profile section. Keep it concise.
 #: src/features/user/components/modals/tabs/applications_tab/application_detail/BotProfileSection.tsx
@@ -15475,6 +15680,10 @@ msgstr "No tornis a suggerir {deviceName}"
 msgid "Donate"
 msgstr "Fes un donatiu"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Donations"
+msgstr ""
+
 #. Button that closes the recovery kit modal once the kit is stored.
 #. Button that turns off selecting several favorites.
 #. Generic action or status label indicating that the current flow is complete.
@@ -15513,6 +15722,16 @@ msgstr "Fes doble clic en algú per veure la seva transmissió."
 #: src/features/user/components/settings_utils/search_index/ChatSettingsIndex.ts
 msgid "Double-click your own message to edit it, or someone else's message to reply to it"
 msgstr "Fes doble clic en un missatge teu per editar-lo o en el d'algú altre per respondre-hi"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-game-db"
+msgid "Down"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server"
+msgid "Down"
+msgstr ""
 
 #. Button that downloads account backup codes as a text file.
 #. Generic action label that downloads an attachment / file.
@@ -16816,6 +17035,10 @@ msgstr "Punt de connexió"
 msgid "Endpoint:"
 msgstr "Punt de connexió:"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Ends {time}"
+msgstr ""
+
 #. Short label in the language and locale names. Keep it concise.
 #: src/features/user/utils/LocaleUtils.ts
 msgid "English"
@@ -17214,6 +17437,10 @@ msgstr "Volum del so d'entrada"
 msgid "Entrance sounds unavailable"
 msgstr "Els sons d'entrada no estan disponibles"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Epic id"
+msgstr ""
+
 #. Heading shown above the error message in the channel search results error state.
 #: src/features/channel/components/bottomsheets/ChannelSearchBottomSheet.tsx
 #: src/features/channel/components/channel_search_results/ChannelSearchResultsShared.tsx
@@ -17494,6 +17721,16 @@ msgstr "Caduca al cap de"
 msgid "Expired"
 msgstr "Caducada"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ban"
+msgid "Expired"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-warning"
+msgid "Expired"
+msgstr ""
+
 #. Developer premium-state scenario label.
 #: src/features/devtools/components/PremiumScenarioOptions.ts
 msgid "Expired (over 30 days ago)"
@@ -17527,6 +17764,10 @@ msgstr "Va caducar el <0>{expiredDate}</0>. <1/> ja no estan actius. Et pots tor
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Expires"
 msgstr "Caduca"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Expires {time}"
+msgstr ""
 
 #. Label in the channel and chat attachment mosaic. Preserve {earliest}, {latest}; they are inserted by code.
 #: src/features/channel/components/embeds/attachments/AttachmentMosaic.tsx
@@ -18221,6 +18462,10 @@ msgstr "Nom del fitxer"
 msgid "Files"
 msgstr "Fitxers"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Files open on the staff panel."
+msgstr ""
+
 #. Helper text in the upload drop modal when shift-drop is active.
 #: src/features/messaging/components/modals/UploadDropModal.tsx
 msgid "Files will be sent immediately without preview."
@@ -18265,6 +18510,10 @@ msgstr "Filtra per data de creació del compte"
 msgid "Filter by action"
 msgstr "Filtra per acció"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Filter by category"
+msgstr ""
+
 #. Title of the mobile in: (channel) filter sheet in message search. Title Case.
 #: src/features/search/components/search/ChannelFilterSheet.tsx
 msgid "Filter by channel"
@@ -18301,12 +18550,20 @@ msgstr ""
 msgid "Filter by roles"
 msgstr "Filtra per rols"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Filter by status"
+msgstr ""
+
 #. Label of the user filter dropdown in the activity log tab.
 #. Short label in the search user filter sheet. Keep it concise.
 #: src/features/guild/components/modals/guild_tabs/GuildAuditLogTab.tsx
 #: src/features/search/components/search/UserFilterSheet.tsx
 msgid "Filter by user"
 msgstr "Filtra per usuari"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Filter by who claimed it"
+msgstr ""
 
 #. Activity log value for the explicit content filter setting that filters messages from every member.
 #. Explicit content filter option in the community moderation settings tab. Checks images and videos from every member regardless of role.
@@ -18884,6 +19141,10 @@ msgstr "Força el mode lent actiu"
 msgid "Force unknown message type"
 msgstr "Força un tipus de missatge desconegut"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "forced"
+msgstr ""
+
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/channel/components/channel_header_components/developer_tools/DeveloperToolsShared.ts
 msgid "Forced off"
@@ -18921,6 +19182,10 @@ msgstr ""
 msgid "Forge sections"
 msgstr ""
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Forge shows tickets read only for now. Reply, claim or close this ticket on the staff panel."
+msgstr ""
+
 #: src/features/forge/components/ForgePage.tsx
 msgid "Forge uses your Discord account to find your staff role. Link it in Settings under Connections."
 msgstr ""
@@ -18949,6 +19214,10 @@ msgstr "He oblidat la contrasenya"
 #: src/features/auth/AuthMessageDescriptors.ts
 msgid "Forgot your password?"
 msgstr "Has oblidat la contrasenya?"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Form answers"
+msgstr ""
 
 #. Button in the quick CSS editor that tidies the indentation and spacing of the CSS.
 #: src/features/theme_settings/components/QuickCssEditor.tsx
@@ -19325,6 +19594,18 @@ msgstr "Galeria"
 msgid "Game controller"
 msgstr "Comandament de joc"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Game database"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Game language"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Game server"
+msgstr ""
+
 #: src/features/input/utils/KeybindUtils.ts
 msgctxt "gamepad-button-name"
 msgid "Gamepad A / Cross"
@@ -19443,6 +19724,10 @@ msgstr "RGPD"
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "General"
 msgstr "General"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "General help"
+msgstr ""
 
 #. Short label in the add friends to group modal. Keep it concise.
 #: src/features/relationship/components/modals/AddFriendsToGroupModal.tsx
@@ -19803,6 +20088,10 @@ msgstr "Posa un nom al fil abans d'enviar-lo."
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 msgid "Give your post a title"
 msgstr "Posa un títol a la publicació"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Given {time}"
+msgstr ""
 
 #. Randomly selected welcome message that appears as a system message when a user joins a community. Plural placeholder is the new member username. Tone is friendly and warm; keep variety across these strings.
 #: src/features/messaging/utils/SystemMessageUtils.tsx
@@ -20216,6 +20505,10 @@ msgstr "Identificador"
 msgid "Hang out with voice, video and screen share"
 msgstr "Queda amb veu, vídeo i compartició de pantalla"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Hard stop"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/DesktopSettingsIndex.ts
 msgid "Hardware"
@@ -20234,6 +20527,10 @@ msgstr "L'acceleració per maquinari pot causar errors de renderització amb fin
 #: src/features/user/components/settings_utils/search_index/VoiceVideoIndex.ts
 msgid "Hardware encoder"
 msgstr "Codificador per maquinari"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Hardware ids and IP addresses stay on the staff panel."
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/AccountSecurityIndex.ts
@@ -20957,6 +21254,10 @@ msgstr "El fitxer de la icona és massa gran"
 msgid "Icon file is too large. Choose a file smaller than {imageMaxSizeLabel}."
 msgstr "El fitxer de la icona és massa gran. Tria un fitxer de menys de {imageMaxSizeLabel}."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "id {id} · uuid {uuid}"
+msgstr ""
+
 #: src/features/forge/board/BoardText.ts
 msgid "Ideas"
 msgstr ""
@@ -21482,6 +21783,14 @@ msgstr "Al canal"
 msgid "In channels I moderate"
 msgstr "Als canals que modero"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "In force"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "In game"
+msgstr ""
+
 #: src/features/forge/board/BoardText.ts
 msgid "In progress"
 msgstr ""
@@ -21543,6 +21852,11 @@ msgstr "Temps d'inactivitat"
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Inbox"
 msgstr "Safata d'entrada"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-section"
+msgid "Inbox"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/KeybindsIndex.ts
@@ -21926,6 +22240,14 @@ msgstr "Idioma de la interfície"
 #: src/features/user/components/settings_utils/section_registry/AppearanceSections.ts
 msgid "Interface size"
 msgstr "Mida de la interfície"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Internal note"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Internal note. The player never sees it."
+msgstr ""
 
 #. Error message in the use entrance sound.
 #: src/features/user/utils/UserMessageDescriptors.ts
@@ -22879,6 +23201,11 @@ msgstr "Clau de l'API de Klipy"
 msgid "Korean"
 msgstr "Coreà"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server-channel"
+msgid "Lab"
+msgstr ""
+
 #. Label for the language selector in the auth preferences step.
 #. Label for the language selector on the first setup wizard screen.
 #. Settings search entry label. Also used as a search synonym in the settings search bar.
@@ -22923,6 +23250,14 @@ msgstr "Últim canvi: mai"
 #: src/features/favorites/components/FavoritesSettings.tsx
 msgid "Last copied"
 msgstr "Última còpia"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Last seen"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Last start"
+msgstr ""
 
 #: src/features/user/components/modals/tabs/DevicesTab.tsx
 msgid "Last used"
@@ -23295,6 +23630,14 @@ msgstr "Per sempre"
 msgid "Lifetime {premiumProductName}"
 msgstr "{premiumProductName} per sempre"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Lifted"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Lifted {time}"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/expressions/components/modals/sticker_form/StickerPreview.tsx
 #: src/features/user/components/settings_utils/section_registry/ThemesSections.ts
@@ -23524,6 +23867,10 @@ msgstr "{length, plural, one {S'ha vinculat # fitxer de tema} many {S'han vincul
 msgid "Linked accounts"
 msgstr "Comptes vinculats"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Linked by the same Discord/Steam id, not verified"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Linked devices"
@@ -23624,6 +23971,11 @@ msgstr ""
 msgid "Live"
 msgstr "En directe"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server-channel"
+msgid "Live"
+msgstr ""
+
 #. Status next to the name and avatar the Operators' wall shows for this account.
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassWallSettings.tsx
 msgctxt "operators-wall-status"
@@ -23703,12 +24055,28 @@ msgstr "S'estan carregant les reaccions"
 msgid "Loading states"
 msgstr "Estats de càrrega"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Loading the account…"
+msgstr ""
+
 #: src/features/forge/board/BoardText.ts
 msgid "Loading the board…"
 msgstr ""
 
 #: src/features/forge/board/BoardText.ts
 msgid "Loading the card…"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Loading the inbox…"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Loading the servers…"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Loading the ticket…"
 msgstr ""
 
 #: src/features/theme/components/modals/ThemeAcceptModal.tsx
@@ -25422,6 +25790,10 @@ msgstr "Més"
 msgid "More about this image"
 msgstr "Més informació sobre aquesta imatge"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "More accounts match on {servers} than are shown. Narrow the search to see them all."
+msgstr ""
+
 #. Accessible label of the button that opens more actions for a gift in the gift inventory.
 #. Short label in the user profile modal. Keep it concise.
 #: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
@@ -26160,6 +26532,14 @@ msgstr "Formulari per posar nom a la clau d'accés"
 msgid "Name your instance"
 msgstr "Posa nom a la teva instància"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Name, Discord id or Steam id"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Names match from their start; ids must be typed whole."
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/NotificationsSections.ts
 msgid "Narrate"
@@ -26276,6 +26656,10 @@ msgstr "No animis mai"
 #: src/features/user/components/modals/tabs/notifications_tab/TextToSpeech.tsx
 msgid "Never automatically"
 msgstr "Mai automàticament"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Never ends"
+msgstr ""
 
 #. Badge on a forum post card for a post created since the user last opened the forum.
 #: src/features/channel/components/ChannelDivider.tsx
@@ -26462,6 +26846,11 @@ msgstr "Més recents"
 msgid "Newest first"
 msgstr "Primer els més recents"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Newest first"
+msgstr ""
+
 #. Generic primary or pagination action label that advances to the next step, page, or item.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Next"
@@ -26472,6 +26861,11 @@ msgstr "Següent"
 msgctxt "code-editor"
 msgid "Next"
 msgstr "Següent"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Next"
+msgstr ""
 
 #. Accessible label for the next-attachment navigation button in the media viewer.
 #: src/features/messaging/components/modals/media_modal/shared.ts
@@ -26528,6 +26922,10 @@ msgstr "Sense accés"
 msgid "No accessible channels"
 msgstr "No hi ha canals accessibles"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "No account matches “{q}”."
+msgstr ""
+
 #. Error under the email field when the address is new and the instance does not allow sign-ups.
 #: src/features/auth/flow/identifier_first/AuthIdentifierEmailStep.tsx
 msgid "No account uses this email, and this instance isn't taking new accounts right now."
@@ -26562,6 +26960,10 @@ msgstr "No s'ha trobat cap opció avançada"
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/sections/IdleSettingsSection.tsx
 msgid "No AFK channel"
 msgstr "Cap canal d'absència"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "No answer for 48 h"
+msgstr ""
 
 #: src/features/voice/components/modals/ScreenSharePickerModal.tsx
 msgid "No application windows found"
@@ -26606,6 +27008,10 @@ msgstr "Sense fons"
 #: src/features/user/components/modals/tabs/my_profile_tab/ProfileBadgeSettings.tsx
 msgid "No badges match."
 msgstr "Cap insígnia coincideix."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "No ban was ever placed on this account."
+msgstr ""
 
 #: src/features/guild/components/modals/guild_tabs/GuildBansTab.tsx
 msgid "No banned users"
@@ -26726,6 +27132,10 @@ msgstr "Sense descripció."
 msgid "No desktop update is available."
 msgstr "No hi ha cap actualització de l'aplicació d'escriptori disponible."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "No Discord or Steam id"
+msgstr ""
+
 #: src/features/voice/components/modals/ScreenSharePickerModal.tsx
 msgid "No displays found"
 msgstr "No s'ha trobat cap pantalla"
@@ -26807,6 +27217,10 @@ msgstr "Encara no tens regals"
 msgid "No group DMs or communities where you can grant the requested permissions are available."
 msgstr "No hi ha MD de grup ni comunitats on puguis concedir els permisos sol·licitats."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "No groups"
+msgstr ""
+
 #. Description for the encoder path select, shown when this device has no hardware video encoder. Prefer hardware and Automatic are the option labels of the same select.
 #: src/features/user/components/modals/tabs/advanced_settings_tab/AdvancedVideoControlsState.ts
 msgid "No hardware encoder was found on this device, so Prefer hardware works like Automatic."
@@ -26884,6 +27298,10 @@ msgstr "Cap publicació coincideix"
 #: src/features/messaging/components/popouts/RecentMentionsContent.tsx
 msgid "No mentions yet"
 msgstr "Encara no hi ha mencions"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "No messages yet."
+msgstr ""
 
 #. Toast shown in a voice call when the microphone cannot start because no input device is connected. The mute state still changes.
 #: src/features/user/components/modals/tabs/UserVoiceTab.tsx
@@ -27126,6 +27544,10 @@ msgstr "Cap adhesiu coincideix amb la cerca"
 msgid "No stickers yet"
 msgstr "Encara no hi ha adhesius"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "no stop recorded"
+msgstr ""
+
 #. Empty-state text in the system welcome section.
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/sections/SystemWelcomeSection.tsx
 msgid "No system channel"
@@ -27150,6 +27572,14 @@ msgstr "Encara no has desat cap tema."
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
 msgid "No threads match"
 msgstr "Cap fil coincideix"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "No ticket matches these filters."
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "No ticket needs an answer."
+msgstr ""
 
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/channel/components/channel_header_components/developer_tools/FormatHelpers.ts
@@ -27207,6 +27637,10 @@ msgstr "No hi ha mètodes de verificació disponibles"
 msgid "No votes yet"
 msgstr "Encara no hi ha vots"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "No warnings."
+msgstr ""
+
 #: src/features/channel/components/modals/channel_tabs/ChannelWebhooksTab.tsx
 #: src/features/guild/components/modals/guild_tabs/GuildWebhooksTab.tsx
 msgid "No webhooks"
@@ -27231,6 +27665,10 @@ msgstr ""
 #: src/features/app/components/setup/SetupAttachmentsStep.tsx
 msgid "No, keep everything"
 msgstr "No, conserva-ho tot"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Nobody"
+msgstr ""
 
 #. One-line description of the gift inventory section with bought gifts that have not been sent yet.
 #: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
@@ -27445,6 +27883,10 @@ msgstr "No és a la teva llista d'amics"
 msgid "Not one of the choices"
 msgstr "No és cap de les opcions"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Not refreshed: {message}"
+msgstr ""
+
 #. Prompt under the newest message the current user sent in an announcement channel, suggesting they publish it to the communities that follow the channel.
 #: src/features/channel/components/CrosspostPublishNudge.tsx
 msgid "Not sent to followers yet."
@@ -27649,6 +28091,10 @@ msgstr "Format dels números"
 msgid "Number of passes"
 msgstr "Nombre de passis"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Number, subject, player or Discord id"
+msgstr ""
+
 #: src/features/input/utils/KeybindUtils.ts
 msgctxt "keyboard-key-name"
 msgid "Numpad {keyName}"
@@ -27745,6 +28191,11 @@ msgstr "Més antics"
 #: src/features/search/components/search/SortModeSheet.tsx
 msgid "Oldest first"
 msgstr "Primer els més antics"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Oldest first"
+msgstr ""
 
 #. On state suffix appended to the reply bar mention toggle label.
 #. Review value when a feature is turned on.
@@ -28133,6 +28584,11 @@ msgstr "Opacitat"
 msgid "Open"
 msgstr "Obre"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-status"
+msgid "Open"
+msgstr ""
+
 #. Windows jump-list task description (tooltip text) for the Open settings action.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Open {appName} settings"
@@ -28177,6 +28633,10 @@ msgstr "Obre {landmarkName}"
 #: src/features/app/components/setup/SetupWizardSteps.tsx
 msgid "Open {name}"
 msgstr "Obre {name}"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Open {name} on {server}"
+msgstr ""
 
 #. Button on the settings card that opens the Plutonium page. premiumProductFullName is the full paid tier name.
 #: src/features/premium/components/plutonium_page/PlutoniumPageLinkCard.tsx
@@ -28682,6 +29142,10 @@ msgstr "Obre l'aplicació nova i tria «Inicia la sessió amb l'aplicació antig
 msgid "Open the new app. You are already signed in."
 msgstr "Obre l'aplicació nova. Ja tens la sessió iniciada."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Open the staff panel"
+msgstr ""
+
 #. Hint under the account switcher heading, followed by the keyboard shortcut that opens the account switcher.
 #: src/features/auth/components/accounts/account_switcher/AccountSwitcherMessages.ts
 msgid "Open this anytime with"
@@ -28754,6 +29218,16 @@ msgstr "Obre l'antiga aplicació {PRODUCT_NAME}, tria «Vincula un dispositiu no
 #: src/features/input/state/input_keybind/shared.ts
 msgid "Open your settings"
 msgstr "Obre la configuració"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Opened"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket"
+msgid "Opened"
+msgstr ""
 
 #. Activity log detail row under an updated thread that was unarchived. Past tense record, never an instruction.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogThreadPresentation.ts
@@ -28912,6 +29386,11 @@ msgstr "o envia l'enllaç del regal a un amic:"
 #: src/features/app/components/setup/SetupBrandingFields.tsx
 msgid "Orange"
 msgstr "Taronja"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Order"
+msgstr ""
 
 #. Line in the dialog that withdraws from a paid Operator Pass purchase. This is the statutory line naming the contract being withdrawn from, required for the withdrawal function by EU consumer law (Directive 2023/2673, article 11a) and in Sweden by distansavtalslagen 2 kap. 10 a §. {orderNumber} is the order number from the purchase receipt email, such as 1A2B3C4D-0001, keep it as is. {date} is the purchase date, such as Dec 4, 2026.
 #: src/features/premium/components/operator_pass/OperatorPassWithdrawModal.tsx
@@ -29152,6 +29631,10 @@ msgstr "Pàgina {currentPage} de {totalPages}"
 msgid "Page {number} ({name})"
 msgstr "Pàgina {number} ({name})"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Page {page}"
+msgstr ""
+
 #: src/features/input/utils/KeybindUtils.ts
 msgctxt "keyboard-key-name"
 msgid "Page down"
@@ -29171,6 +29654,10 @@ msgstr "Re Pàg"
 #: src/features/premium/components/operator_pass/OperatorPassPurchasesSection.tsx
 msgid "Paid {date}. Not delivered yet."
 msgstr "Pagat el {date}. Encara no s'ha lliurat."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Panel"
+msgstr ""
 
 #. Hint shown beside filename:. Sentence case, no trailing punctuation.
 #: src/features/search/utils/SearchUtils.ts
@@ -29843,6 +30330,10 @@ msgstr "Tria un amic a qui passar-lo. Pot acceptar-lo o rebutjar-lo, i el pots r
 msgid "Pick a reverse image search provider"
 msgstr "Tria un proveïdor de cerca inversa d'imatges"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Pick a ticket from the queue."
+msgstr ""
+
 #. Title of the picker modal when choosing a translation provider.
 #: src/features/search/components/modals/SearchProviderPickerModal.tsx
 msgid "Pick a translation provider"
@@ -30095,6 +30586,10 @@ msgstr "Finestra de missatges fixats"
 msgid "PiP"
 msgstr "PiP"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Placed {time}"
+msgstr ""
+
 #. Short label in the markdown tab. Keep it concise.
 #: src/features/user/components/modals/tabs/component_gallery_tab/MarkdownTab.tsx
 msgid "Plain"
@@ -30185,6 +30680,43 @@ msgstr "Velocitat de reproducció"
 #: src/features/voice/components/media_player/components/MediaPlaybackRate.tsx
 msgid "Playback speed: {formattedRate}"
 msgstr "Velocitat de reproducció: {formattedRate}"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Player"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket"
+msgid "Player"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-author"
+msgid "Player"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Player report"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Player sees: {name} · Staff"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Player sees: Staff"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-section"
+msgid "Players"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server"
+msgid "Players"
+msgstr ""
 
 #. Description shown when an animation setting overrides reduced motion.
 #: src/features/user/components/modals/tabs/accessibility_tab/AnimationTab.tsx
@@ -30284,6 +30816,10 @@ msgstr "Finestra emergent"
 #: src/features/app/components/setup/SetupEmailSteps.tsx
 msgid "Port"
 msgstr "Port"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Portal"
+msgstr ""
 
 #. Country name. EU member state in the illegal-content report country dropdown.
 #: src/features/moderation/components/report/OptionDescriptors.ts
@@ -30529,6 +31065,10 @@ msgstr "Mantén premut qualsevol contingut multimèdia i després toca Afegeix a
 msgid "Press Continue to use your passkey."
 msgstr "Prem Continua per fer servir la clau d'accés."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Press Enter or Search to look up. The panel allows 20 searches a minute."
+msgstr ""
+
 #. Label in the channel and chat message reactions.
 #: src/features/channel/components/MessageReactions.tsx
 msgid "press to add reaction"
@@ -30636,6 +31176,11 @@ msgstr "Anterior"
 msgctxt "code-editor"
 msgid "Previous"
 msgstr "Anterior"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Previous"
+msgstr ""
 
 #. Message-history-deletion option when banning a member. Deletes the member's messages from the last 12 hours.
 #: src/features/moderation/constants/BanDeleteMessageOptions.ts
@@ -30793,6 +31338,10 @@ msgstr "Problemes"
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Proceed"
 msgstr "Continua"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Process id"
+msgstr ""
 
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabButtonsTab.tsx
 msgid "Processing"
@@ -31226,6 +31775,10 @@ msgstr "«Prem per parlar» funciona fora de {productName} només després d'ass
 msgid "Question"
 msgstr "Pregunta"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Queue order"
+msgstr ""
+
 #. Section title in Settings > Themes. Quick CSS is custom CSS the user writes to restyle the app.
 #: src/features/user/components/settings_utils/section_registry/ThemesSections.ts
 msgid "Quick CSS"
@@ -31438,6 +31991,10 @@ msgstr "Llegeix els missatges enviats abans d'obrir un canal. Sense aquest perm�
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Read messages sent in this channel before opening it. Without this permission, members only see messages that arrive while they have it open."
 msgstr "Llegeix els missatges enviats en aquest canal abans d'obrir-lo. Sense aquest permís, els membres només veuen els missatges que arriben mentre el tenen obert."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Read only. Start, stop and restart stay on the staff panel."
+msgstr ""
 
 #. Permission description in the role/permission editor for the View Activity Log permission. Refers to the per-community audit/activity log.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
@@ -31771,6 +32328,11 @@ msgstr "Actualitza les fonts d'àudio"
 #: src/features/user/components/modals/tabs/notifications_tab/Notifications.tsx
 msgid "Refresh push subscription"
 msgstr "Actualitza la subscripció push"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-staff"
+msgid "Refreshing…"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/PaymentsIndex.ts
@@ -32539,6 +33101,10 @@ msgstr "Mostra tots els teus missatges com a tipus de missatge desconegut."
 msgid "Renews on <0>{renewalDate}.</0>"
 msgstr "Es renova el <0>{renewalDate}.</0>"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Reopened"
+msgstr ""
+
 #. Button or menu action label in the background image gallery modal. Keep it concise.
 #. Button that lets the person enter a new API key in place of the stored one.
 #. Button that replaces an already uploaded branding image.
@@ -32658,6 +33224,10 @@ msgstr "Preferència de menció en les respostes"
 #: src/features/guild/components/modals/GuildNotificationSettingsModal.tsx
 msgid "Reply mention preference for this community"
 msgstr "Preferència de menció en les respostes per a aquesta comunitat"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Reply on the panel"
+msgstr ""
 
 #. Keyboard shortcut action label shown in the shortcuts list and keybind editor. Keep short, sentence case.
 #. Tooltip on the media viewer button that closes the viewer and replies to the message containing the media.
@@ -33384,6 +33954,10 @@ msgstr "Resultats visibles després de votar"
 msgid "Results shown when the poll ends"
 msgstr "Resultats visibles quan acabi l'enquesta"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Results, by person"
+msgstr ""
+
 #. Button that resumes copying favorites to this computer.
 #: src/features/favorites/components/FavoritesSettings.tsx
 msgid "Resume"
@@ -33570,15 +34144,28 @@ msgstr "Revoca la invitació"
 msgid "Revoke this invite? Can't be undone."
 msgstr "Vols revocar aquesta invitació? No es pot desfer."
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-warning"
+msgid "Revoked"
+msgstr ""
+
 #. Activity log detail line under an edited role, listing the permissions the role no longer gives its members. The actor in the summary took them away from the role. It continues the entry summary, so it has no subject. It is a past tense record of a change the actor in the summary already made, never an instruction to the reader. Do not write it as a command, a button label or in first or second person. {permissions} is a list of permission names that the app joins with commas and the word for "and" in your language. When the list is long it ends with a count of the permissions not named, such as "3 more permissions".
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogRoleMessages.ts
 msgid "Revoked {permissions}"
 msgstr "Ha retirat {permissions}"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Revoked {time}"
+msgstr ""
+
 #. placeholder {0}: NicknameUtils.getDisplayName(ban.user)
 #: src/features/guild/components/modals/guild_tabs/GuildBansTab.tsx
 msgid "Revoked ban for {0}"
 msgstr "Ha revocat el bandejament de {0}"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Revoked by {by} {time}"
+msgstr ""
 
 #. Tooltip / aria label on the rewind button in the standalone audio player. {defaultSeekAmount} is an integer second count.
 #: src/features/voice/components/media_player/components/AudioPlayer.tsx
@@ -33655,6 +34242,10 @@ msgstr "To de trucada"
 #: src/features/lexical/composer/nodes/SlashSlotNode.ts
 msgid "Role"
 msgstr "Rol"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Role application"
+msgstr ""
 
 #. Label of the role color picker in the community role editor. American English spelling is canonical.
 #: src/features/guild/components/modals/guild_tabs/guild_roles_tab/RoleEditor.tsx
@@ -34318,6 +34909,11 @@ msgstr "Previsualització en desplaçar"
 msgid "Search"
 msgstr "Cerca"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-players"
+msgid "Search"
+msgstr ""
+
 #. Button or menu action label in the channel and chat gif picker header. Keep it concise. Preserve {gifProviderName}; it is inserted by code.
 #: src/features/channel/components/pickers/gif/GifPickerHeader.tsx
 msgid "Search {gifProviderName}"
@@ -34533,6 +35129,10 @@ msgstr "Cerca permisos"
 msgid "Search permissions…"
 msgstr "Cerca permisos…"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Search players"
+msgstr ""
+
 #. Placeholder and accessible label of the search input in a forum channel.
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 msgid "Search posts"
@@ -34619,6 +35219,10 @@ msgstr "Cerca temes…"
 msgid "Search threads"
 msgstr "Cerca fils"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Search tickets"
+msgstr ""
+
 #. Placeholder in the profile timezone picker.
 #: src/features/user/components/modals/tabs/my_profile_tab/TimezoneProfileSettings.tsx
 msgid "Search time zones"
@@ -34652,6 +35256,10 @@ msgstr "S'estan cercant tots els usuaris"
 #: src/features/search/state/QuickSwitcherResultGenerators.ts
 msgid "Searching communities"
 msgstr "S'estan cercant comunitats"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Searching for “{q}”…"
+msgstr ""
 
 #. Loading state in the desktop quick switcher while fetching people results. Trailing ellipsis is intentional.
 #. Loading state shown while the quick switcher fetches matching people. Trailing ellipsis is intentional.
@@ -34814,6 +35422,10 @@ msgstr "Veure qui ha votat cada resposta a les enquestes anònimes, als canals o
 #: src/features/user/components/settings_utils/search_index/AccessibilityIndex.ts
 msgid "Seek preview"
 msgstr "Previsualització en avançar"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "seen {when} ago"
+msgstr ""
 
 #. Settings search synonym. Segoe UI is the name of the Windows system font and must not be translated.
 #: src/features/user/components/settings_utils/search_index/AdvancedSettingsIndex.ts
@@ -35437,6 +36049,20 @@ msgstr "Enviament en sèrie"
 #: src/features/connection/components/modals/AddConnectionModal.tsx
 msgid "Serve the token file"
 msgstr "Serveix el fitxer del token"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Server"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Server to search"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-section"
+msgid "Servers"
+msgstr ""
 
 #. Developer / debug surface — keep terse and technical. Label in the developer Nagbar controls panel for the service incident banner.
 #: src/features/devtools/components/NagbarControls.ts
@@ -36804,6 +37430,14 @@ msgstr "Es mostren {displayedCount, number} de {totalCount, plural, one {# membr
 msgid "Showing results from your newest {count} favorites"
 msgstr "Resultats dels teus {count} preferits més recents"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Showing the newest 25. Older ones are on the staff panel."
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Showing the short list the account itself carries."
+msgstr ""
+
 #. Extra note in the chat embed background asset upload source modal.
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/fields/GuildEmbedSplashUploadField.tsx
 msgid "Shown in invite embeds in chat."
@@ -37270,6 +37904,10 @@ msgstr "Control lliscant amb valors esglaonats"
 #: src/features/user/components/modals/tabs/component_gallery_tab/SelectionsTab.tsx
 msgid "Sliders"
 msgstr "Controls lliscants"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Slot {slot}"
+msgstr ""
 
 #. Short label in the language and locale names. Keep it concise.
 #: src/features/user/utils/LocaleUtils.ts
@@ -37980,6 +38618,15 @@ msgstr "S'ha esgotat el temps de l'inici de sessió únic. Torna-ho a provar."
 msgid "Stack traces"
 msgstr "Traces de la pila"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-author"
+msgid "Staff"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Staff application"
+msgstr ""
+
 #. Section label for staff-only menu items.
 #: src/features/ui/action_menu/items/StaffDeveloperUserControlsMenuItem.tsx
 msgid "Staff controls"
@@ -38052,6 +38699,11 @@ msgstr ""
 #: src/features/voice/commands/StageCommands.ts
 #: src/features/voice/engine/media_engine_facade/shared.ts
 msgid "Stages aren't available in this community right now."
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server-channel"
+msgid "Staging"
 msgstr ""
 
 #. Short label in the hdr tab. Keep it concise.
@@ -38252,10 +38904,19 @@ msgstr "Ha començat a mostrar per separat els membres amb aquest rol"
 msgid "Starting"
 msgstr "S'està iniciant"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server"
+msgid "Starting"
+msgstr ""
+
 #. Status line in the desktop update window when the app opens without checking for updates because the update server cannot be reached.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Starting offline…"
 msgstr "S'està iniciant sense connexió…"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Starting up: the server isn’t ready yet."
+msgstr ""
 
 #. Status line in the desktop update window while the desktop app opens after checking for updates.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
@@ -38290,6 +38951,11 @@ msgstr "Neko estàtic"
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Status"
 msgstr "Estat"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-inbox"
+msgid "Status"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/DesktopSettingsIndex.ts
@@ -38339,6 +39005,15 @@ msgstr "Sempre al davant"
 #: src/features/app/components/dialogs/components/LogoutModal.tsx
 msgid "Stay signed in"
 msgstr "Mantén la sessió iniciada"
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-player-id"
+msgid "Steam"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Steam id"
+msgstr ""
 
 #. Screen reader text for the progress dots under a macOS permission screen in the desktop first-run setup. {current} and {total} are numbers.
 #. Setup wizard progress next to the Back button. current and total are numbers.
@@ -38661,6 +39336,10 @@ msgstr "Ha deixat de permetre que altres clonin els emojis d'aquesta comunitat"
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogGuildMessages.ts
 msgid "Stopped allowing others to clone this community's stickers"
 msgstr "Ha deixat de permetre que altres clonin els adhesius d'aquesta comunitat"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Stopped at {time}: {how}."
+msgstr ""
 
 #. Activity log detail line under an existing role that was edited to turn off the Show this role separately setting. Members with the role no longer appear in their own section in the member list. Separately describes how the members are displayed, not the role. It continues the entry summary, so it has no subject. It is a past tense record of a change the actor in the summary already made, never an instruction to the reader. Do not write it as a command, a button label or in first or second person. It is not a settings label. Use the same word for role as the rest of the app.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogRoleMessages.ts
@@ -39247,6 +39926,16 @@ msgstr "Ressaltat de sintaxi"
 msgid "System"
 msgstr "Sistema"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket"
+msgid "System"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-ticket-source"
+msgid "System"
+msgstr ""
+
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/sections/SystemWelcomeSection.tsx
 msgid "System & welcome"
 msgstr "Sistema i benvinguda"
@@ -39805,6 +40494,14 @@ msgstr "La <0>política de privadesa</0> explica com tractem les teves dades."
 msgid "The administrators of this instance will review your report. We won't reveal that it came from you."
 msgstr "Els administradors d'aquesta instància revisaran la teva denúncia. No revelarem que l'has feta tu."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "The agent is connected; its first status hasn’t arrived yet."
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "The agent on this host isn’t connected, so the panel can neither see nor control this server."
+msgstr ""
+
 #. Error shown when the setup wizard cannot load because the API origin differs from the page origin.
 #: src/features/app/components/setup/SelfHostedSetupWizardGate.tsx
 msgid "The API is on a different origin than this page, so setup requests are sent without your session. Check the public origin and port this instance is configured with, then reload."
@@ -39832,6 +40529,10 @@ msgstr "El bandejament ja havia caducat el {date}"
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogMemberMessages.ts
 msgid "The ban was scheduled to expire on {date}"
 msgstr "El bandejament havia de caducar el {date}"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "The bans couldn’t load ({error})."
+msgstr ""
 
 #. Line on the network blocked screen for a block with an end. date is a date and time.
 #: src/features/auth/flow/AccountRestrictionScreen.tsx
@@ -39874,6 +40575,10 @@ msgstr ""
 #: src/features/channel/components/ChannelLayout.tsx
 msgid "The channel you're looking for may have been deleted or you may not have access to it."
 msgstr "És possible que el canal que cerques s'hagi suprimit o que no hi tinguis accés."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "The character details couldn’t load ({error})."
+msgstr ""
 
 #. Body of the error modal shown when the source community has disabled cloning of this expression.
 #: src/features/app/components/alerts/ExpressionCloneFailedModal.tsx
@@ -39942,6 +40647,10 @@ msgstr "Les persones següents no es poden afegir a aquest MD de grup:"
 msgid "The Forge service didn’t answer. Try again in a moment."
 msgstr ""
 
+#: src/features/forge/staff/StaffText.ts
+msgid "The game client reports these ids itself. Treat the link as a claim, not proof, before acting on every account."
+msgstr ""
+
 #. Sentence in the dialog that withdraws from a paid Plutonium gift. Withdrawing refunds the buyer, so the gift code no longer works and whoever redeemed it loses the Plutonium time it gave.
 #: src/features/premium/components/operator_pass/OperatorPassWithdrawModal.tsx
 msgid "The gift code stops working, and if someone redeemed it, they lose the time it gave them."
@@ -39966,6 +40675,10 @@ msgstr "L'ID del canal on és un missatge."
 #: src/features/theme_settings/editor/AppSelectors.ts
 msgid "The ID of the community a message or avatar belongs to."
 msgstr "L'ID de la comunitat a la qual pertany un missatge o un avatar."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "The inbox couldn’t load"
+msgstr ""
 
 #. Activity log detail under a deleted invite link, used when someone other than the member who deleted it had created it and the creation time was not recorded. {user} is the member who created the invite, shown as a clickable user chip.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogInviteWebhookMessages.ts
@@ -40134,6 +40847,10 @@ msgstr "No s'ha pogut acabar l'enquesta. Torna-ho a provar."
 msgid "The price is now {price}."
 msgstr "Ara el preu és de {price}."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "The process isn’t running."
+msgstr ""
+
 #. OAuth authorize page error shown when the redirect_uri is not registered for this OAuth app.
 #: src/features/auth/components/pages/oauth_authorize_page/state/useAuthorizeFlow.ts
 msgid "The provided redirect_uri is not registered for this application."
@@ -40170,10 +40887,18 @@ msgctxt "screen-share"
 msgid "The screen share source stopped sending video, so your screen share was stopped."
 msgstr "La font de la compartició de pantalla ha deixat d'enviar vídeo, així que s'ha aturat la compartició."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "The search didn’t finish"
+msgstr ""
+
 #. Sentences after the privacy sentence in the Operator Pass checkout dialog that name the company selling the pass and how to reach it. Fluxer Platform AB is the company name and 559537-3993 its Swedish registration number, keep both as is. Haninge is the Swedish municipality where the company has its registered seat and stays as is. Translate registered seat with the legal term your language uses for the registered seat of a company. The address, phone number and email address are filled in and stay as is. Use the same word for seller as on a receipt.
 #: src/features/app/components/dialogs/components/PurchaseDisclaimer.tsx
 msgid "The seller is Fluxer Platform AB (reg. no. 559537-3993), a Swedish company with its registered seat in Haninge. Write to us at {OPERATOR_PASS_SELLER_ADDRESS}, call {sellerPhone} or email {SUPPORT_EMAIL}."
 msgstr "El venedor és Fluxer Platform AB (núm. de registre 559537-3993), una societat sueca amb domicili social a Haninge. Escriu-nos a {OPERATOR_PASS_SELLER_ADDRESS}, truca'ns al {sellerPhone} o envia'ns un correu electrònic a {SUPPORT_EMAIL}."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "The servers couldn’t load"
+msgstr ""
 
 #. Setup wizard body explaining what the setup token is for.
 #: src/features/app/components/setup/SetupTokenStep.tsx
@@ -40209,6 +40934,10 @@ msgstr "La mida d'un avatar en píxels."
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "The small image in the browser tab. Use a square PNG, at least 64 by 64 pixels and up to {size}."
 msgstr "La imatge petita de la pestanya del navegador. Fes servir un PNG quadrat d'almenys 64 per 64 píxels i de fins a {size}."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "The staff panel didn’t answer. Try again in a moment."
+msgstr ""
 
 #: src/features/forge/components/ForgePage.tsx
 msgid "The staff panel has no role for your linked Discord account. Ask an admin if this is wrong."
@@ -40308,6 +41037,10 @@ msgstr "El nom d'usuari de qui ha enviat un missatge."
 #: src/features/moderation/components/pages/ReportPage.tsx
 msgid "The verification code is invalid or expired."
 msgstr "El codi de verificació no és vàlid o ha caducat."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "The warnings couldn’t load ({error})."
+msgstr ""
 
 #. Activity log detail under a deleted webhook, used when someone other than the member who deleted it had created it. {user} is the member who created the webhook, shown as a clickable user chip.
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogInviteWebhookMessages.ts
@@ -40567,6 +41300,14 @@ msgstr "Aquest compte"
 #: src/features/relationship/components/alerts/RelationshipErrorModalUtils.tsx
 msgid "This account can't be blocked."
 msgstr "Aquest compte no es pot bloquejar."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "This account couldn’t be loaded."
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgid "This account has no characters yet."
+msgstr ""
 
 #. Settings alert for an account that has an email but needs a password to sign in on other devices.
 #: src/features/user/utils/AccountGatePresentation.tsx
@@ -41717,6 +42458,10 @@ msgstr "Aquest fil està tancat. Si envies un missatge, es tornarà a obrir."
 msgid "This thread is locked. Only moderators can send messages."
 msgstr "Aquest fil està bloquejat. Només els moderadors hi poden enviar missatges."
 
+#: src/features/forge/staff/StaffText.ts
+msgid "This ticket couldn’t be loaded."
+msgstr ""
+
 #: src/features/user/components/popouts/LimitedProfileNotice.tsx
 msgid "This user has limited their profile. Some details are hidden from people who aren't their friends."
 msgstr "Aquest usuari ha limitat el seu perfil. Alguns detalls s'amaguen a qui no és amic seu."
@@ -41946,6 +42691,10 @@ msgstr "Miniatura o fotograma en directe en desplaçar-se pel vídeo"
 #: src/features/user/components/settings_utils/search_index/AccessibilityIndex.ts
 msgid "Thumbnail preview"
 msgstr "Previsualització de la miniatura"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Ticket"
+msgstr ""
 
 #. Label under "The results were tied" in the message posted when a poll ends. The share of the votes each tied answer got is shown next to it.
 #: src/features/channel/components/PollResultMessage.tsx
@@ -42990,11 +43739,19 @@ msgstr "Codis de seguretat de l'autenticació en dos passos"
 msgid "Type"
 msgstr "Tipus"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Type 1 to 64 characters, without control characters."
+msgstr ""
+
 #. Helper text under the role color input. Lists accepted color formats; the token names "hex", "rgb()", "hsl()" are CSS-standard and should not be translated.
 #: src/features/guild/components/modals/guild_tabs/guild_roles_tab/RoleEditor.tsx
 #: src/features/ui/components/form/ColorPickerField.tsx
 msgid "Type a color (hex, rgb(), hsl(), or name) or use the picker."
 msgstr "Escriu un color (hex, rgb(), hsl() o nom) o fes servir el selector."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Type a name or an id above. Results are grouped by person, with each server’s account under them."
+msgstr ""
 
 #. Label in the inputs tab.
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabInputsTab.tsx
@@ -43175,6 +43932,10 @@ msgstr "Desbloqueja l'usuari"
 msgid "Uncategorized"
 msgstr "Sense categoria"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Unclaimed"
+msgstr ""
+
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/app/components/dialogs/components/UnclaimedAccountAlert.tsx
@@ -43191,6 +43952,10 @@ msgstr "Barra d'avís de compte no reclamat"
 #: src/features/channel/components/channel_header_components/developer_tools/AccountPremiumMenu.tsx
 msgid "Unclaimed account override"
 msgstr "Substitució de compte no reclamat"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Unclaimed over 2 h"
+msgstr ""
 
 #. Voice action label. Restores what the user hears in voice chat. Distinct from microphone unmute.
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
@@ -43853,6 +44618,16 @@ msgstr "Fins que el torni a activar"
 msgid "Unverified email"
 msgstr "Adreça electrònica no verificada"
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-game-db"
+msgid "Up"
+msgstr ""
+
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server"
+msgid "Up"
+msgstr ""
+
 #. Value of the self-assignable role section slider that limits how many of its roles each member can choose. {count} is the limit and is at least 2.
 #: src/features/guild/components/self_assignable_roles/SelfAssignableRoleSectionsEditor.tsx
 msgid "Up to {count, plural, one {# role} other {# roles}}"
@@ -44205,6 +44980,10 @@ msgstr "{count, plural, one {S'està pujant # fitxer} many {S'estan pujant # fit
 #: src/features/emoji/components/modals/EmojiUploadModal.tsx
 msgid "Uploading emojis"
 msgstr "S'estan pujant els emojis"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Uptime"
+msgstr ""
 
 #: src/features/forge/board/BoardText.ts
 msgid "Urgent"
@@ -45808,6 +46587,11 @@ msgstr "Temps d'espera entre missatges. Els membres amb «{bypassSlowmodePermiss
 msgid "Wait for the images to finish."
 msgstr ""
 
+#: src/features/forge/staff/StaffText.ts
+msgctxt "forge-server"
+msgid "Waiting"
+msgstr ""
+
 #. Status when favorites cannot be copied because the computer is offline.
 #: src/features/favorites/components/FavoritesCopiesStatus.ts
 msgid "Waiting for a connection"
@@ -45867,6 +46651,10 @@ msgstr "S'està esperant l'escriptori…"
 msgid "Waiting for your payment"
 msgstr "S'està esperant el pagament"
 
+#: src/features/forge/staff/StaffText.ts
+msgid "Waiting on player"
+msgstr ""
+
 #: src/features/input/utils/KeybindUtils.ts
 msgctxt "keyboard-key-name"
 msgid "Wake up"
@@ -45887,6 +46675,10 @@ msgstr "Avís"
 #: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
 msgid "Warning text"
 msgstr "Text de l'avís"
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Warnings"
+msgstr ""
 
 #. Compact button label on a participant tile. Joins / opens the remote screen share.
 #: src/features/voice/components/voice_participant_tile/shared.ts
@@ -48729,6 +49521,10 @@ msgstr "Les teves opcions"
 #: src/features/premium/components/operator_pass/OperatorPassPassItOnModal.tsx
 msgid "Your other passes are all on offer. This is your last one."
 msgstr "Tots els altres passis ja estan oferts. Aquest és l'últim."
+
+#: src/features/forge/staff/StaffText.ts
+msgid "Your panel role doesn’t show any game server."
+msgstr ""
 
 #. Text under the heading Your Operator certificate on a slide in the Operator Pass checkout dialog. The certificate is a PDF with one page for each pass, and each page has its own number, the name chosen at checkout and the date and time of payment. Always call it a certificate, never a diploma, card, collectible, token or license, and never suggest it can be resold or has cash value. Keep Operator in English. Checkout is where you pay. Settings are the app settings, where each certificate page has its own private link. The last two sentences tell a buyer who buys a pass as a gift to type the other person's name on that page. Calm and plain.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcaseSlides.ts
