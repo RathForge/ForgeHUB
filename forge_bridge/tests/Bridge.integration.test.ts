@@ -19,7 +19,7 @@ describe.skipIf(!natsUrl)('forge-bridge over NATS', () => {
 
 	beforeAll(async () => {
 		bridge = await startBridge(
-			{natsUrl: natsUrl!, natsToken: undefined, subject, discordProvider: 'discord', panel: null},
+			{natsUrl: natsUrl!, natsToken: undefined, subject, discordProvider: 'discord', panel: null, board: null},
 			{panel: UNCONFIGURED_PANEL, discordProvider: 'discord'},
 		);
 		client = await connect({servers: natsUrl!});

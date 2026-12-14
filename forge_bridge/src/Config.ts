@@ -11,6 +11,56 @@ export interface BridgeConfig {
 	discordProvider: string;
 	/** The staff panel, or null when no address or no token is set (the panel is then "not configured"). */
 	panel: {address: PanelAddress; token: string} | null;
+	/** The staff board, or null when FORGE_BOARD_DB isn't set. */
+	board: BoardConfig | null;
+}
+
+export interface BoardConfig {
+	/** The board's SQLite file. */
+	database: string;
+	/** Forge HUB's public origin, such as https://forgehub.rathforge.com: the board's link and the MCP address. */
+	publicOrigin: string;
+	/** A staff channel's webhook for "card added" and "card moved", or null for none. */
+	webhookUrl: string | null;
+	/** Discord's /card command, or null when it isn't set up. */
+	discord: {applicationId: string; guildId: string; publicKey: string} | null;
+}
+
+const SNOWFLAKE = /^\d{17,20}$/;
+
+function boardConfig(env: NodeJS.ProcessEnv, readFile: ReadFile): BoardConfig | null {
+	const database = env.FORGE_BOARD_DB || undefined;
+	if (database === undefined) return null;
+	const origin = env.FORGE_PUBLIC_ORIGIN || undefined;
+	if (origin === undefined) throw new Error('FORGE_BOARD_DB needs FORGE_PUBLIC_ORIGIN, such as https://forgehub.example.com');
+	const parsed = new URL(origin);
+	if (parsed.protocol !== 'https:' && parsed.hostname !== 'localhost') {
+		throw new Error(`FORGE_PUBLIC_ORIGIN must be an https:// origin, not ${origin}`);
+	}
+	const applicationId = env.FORGE_DISCORD_APPLICATION_ID || undefined;
+	const guildId = env.FORGE_DISCORD_GUILD_ID || undefined;
+	const publicKey = env.FORGE_DISCORD_PUBLIC_KEY || undefined;
+	const discordSet = [applicationId, guildId, publicKey].filter((value) => value !== undefined).length;
+	if (discordSet !== 0 && discordSet !== 3) {
+		throw new Error(
+			'Set all of FORGE_DISCORD_APPLICATION_ID, FORGE_DISCORD_GUILD_ID and FORGE_DISCORD_PUBLIC_KEY, or none of them',
+		);
+	}
+	if (applicationId !== undefined && (!SNOWFLAKE.test(applicationId) || !SNOWFLAKE.test(guildId ?? ''))) {
+		throw new Error('FORGE_DISCORD_APPLICATION_ID and FORGE_DISCORD_GUILD_ID must be Discord ids (digits)');
+	}
+	if (publicKey !== undefined && !/^[a-f\d]{64}$/i.test(publicKey)) {
+		throw new Error('FORGE_DISCORD_PUBLIC_KEY must be the application’s 64-character public key');
+	}
+	return {
+		database,
+		publicOrigin: parsed.origin,
+		webhookUrl: setting(env, 'FORGE_BOARD_WEBHOOK_URL', readFile) ?? null,
+		discord:
+			applicationId !== undefined && guildId !== undefined && publicKey !== undefined
+				? {applicationId, guildId, publicKey}
+				: null,
+	};
 }
 
 type ReadFile = (path: string) => string;
@@ -53,5 +103,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env, readFile: ReadF
 		subject: env.FORGE_BRIDGE_SUBJECT || 'forge.bridge',
 		discordProvider: env.FORGE_DISCORD_PROVIDER || 'discord',
 		panel: address !== null && token !== undefined ? {address, token} : null,
+		board: boardConfig(env, readFile),
 	};
 }

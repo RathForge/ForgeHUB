@@ -1427,6 +1427,7 @@ msgid "{count, plural, one {# hour} other {# hours}}"
 msgstr "{count, plural, one {# tunti} other {# tuntia}}"
 
 #. Attachment summary in the forward modal message preview when the message has images and no videos. count is the number of images.
+#: src/features/forge/board/BoardText.ts
 #: src/features/messaging/components/modals/ForwardMessagePreview.tsx
 msgid "{count, plural, one {# image} other {# images}}"
 msgstr "{count, plural, one {# kuva} other {# kuvaa}}"
@@ -1444,6 +1445,10 @@ msgstr ""
 #. Title of the gift send dialog after several gift links were made at once. The links are listed under it.
 #: src/features/gift/components/GiftSendModal.tsx
 msgid "{count, plural, one {# link ready} other {# links ready}}"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "{count, plural, one {# link} other {# links}}"
 msgstr ""
 
 #. Status under the forum search box once results are in.
@@ -1896,6 +1901,10 @@ msgstr "{domain} uudelleenohjasi pyynnön. Fluxer tarvitsee suoran vastauksen os
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
 msgid "{domain} runs a newer version of Fluxer than this app. Update Fluxer, then try again."
 msgstr "{domain} käyttää uudempaa Fluxer-versiota kuin tämä sovellus. Päivitä Fluxer ja yritä uudelleen."
+
+#: src/features/forge/board/BoardText.ts
+msgid "{done}/{total} tasks"
+msgstr ""
 
 #. Profile timezone difference text. duration is a localized hours/minutes phrase for how far ahead the target user's local time is.
 #: src/features/user/components/popouts/UserProfileShared.tsx
@@ -3146,6 +3155,30 @@ msgstr "#operators"
 msgid "#operators in Fluxer Labs"
 msgstr "#operators Fluxer Labs -yhteisössä"
 
+#: src/features/forge/board/BoardText.ts
+msgid "+ Add link"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "+ Add task"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "+ Area"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "+ Card"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "+ Image address"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "+ New card"
+msgstr ""
+
 #. Badge on the forward modal preview thumbnail. count is the number of other attachments that the thumbnail does not show.
 #. Short count of badges that are not shown next to a name or on a profile, such as +3. Pressing it opens the full list. Keep it as short as possible.
 #: src/features/messaging/components/modals/ForwardMessagePreview.tsx
@@ -3620,6 +3653,10 @@ msgstr "Moderaattori aloittaa sen pian."
 msgid "A new desktop version is available. Download the installer, then run it to update {productName}."
 msgstr "Uusi työpöytäversio on saatavilla. Lataa asennusohjelma ja suorita se, niin {productName} päivittyy."
 
+#: src/features/forge/board/BoardText.ts
+msgid "A new key replaces the old one; anything still using the old key stops working."
+msgstr ""
+
 #. Status line in the desktop update window when this version of the desktop app is too old to continue. A Download update button is shown below. {appName} is the desktop app name (typically Fluxer).
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "A new version of {appName} is required"
@@ -4084,6 +4121,10 @@ msgstr "Lisää {providerName}-yhteys"
 msgid "Add a bot to a community with requested permissions"
 msgstr "Lisätä botin yhteisöön pyydetyillä käyttöoikeuksilla"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Add a card to {stage}"
+msgstr ""
+
 #. Placeholder text in the optional comment field of the forward modal.
 #: src/features/messaging/components/modals/ForwardModal.tsx
 msgid "Add a comment (optional)"
@@ -4476,6 +4517,10 @@ msgstr "Lisää toinen reaktio"
 #: src/features/messaging/components/modals/poll/PollForm.tsx
 msgid "Add answer"
 msgstr "Lisää vastaus"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Add area"
+msgstr ""
 
 #. Error shown when someone tries to post a poll without any answers.
 #: src/features/messaging/components/modals/poll/PollForm.tsx
@@ -5135,6 +5180,10 @@ msgstr "Kaikki kielet"
 msgid "All messages"
 msgstr "Kaikki viestit"
 
+#: src/features/forge/board/BoardText.ts
+msgid "All priorities"
+msgstr ""
+
 #: src/features/user/components/modals/tabs/component_gallery_tab/IndicatorsTab.tsx
 msgid "All status types"
 msgstr "Kaikki tilatyypit"
@@ -5607,6 +5656,10 @@ msgstr "Vienti tai tuonti on vielä käynnissä. Yritä uudelleen, kun se on val
 #: src/features/premium/components/pages/PremiumCallbackPage.tsx
 msgid "An invalid status was provided. You can now close this tab and return to the app."
 msgstr "Annettu tila on virheellinen. Voit nyt sulkea tämän välilehden ja palata takaisin sovellukseen."
+
+#: src/features/forge/board/BoardText.ts
+msgid "An MCP key lets Claude Code, Codex or another MCP client read and change the board as you. Anyone with the key can do what you can on the board, so keep it private."
+msgstr ""
 
 #. Short label in the authentication auth form. Keep the tone plain and specific.
 #: src/features/auth/hooks/useAuthForm.ts
@@ -6189,6 +6242,14 @@ msgstr "arabia"
 msgid "Archive"
 msgstr "Arkistoi"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Archive card"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Archive this card? It leaves the board."
+msgstr ""
+
 #. Confirm dialog body before deleting a channel.
 #: src/features/ui/action_menu/items/ChannelMenuItems.tsx
 msgid "Are you sure you want to delete {channelLabel}? This cannot be undone."
@@ -6279,6 +6340,18 @@ msgstr "Haluatko varmasti kumota käyttäjän <0>{0}</0> porttikiellon? Hän voi
 msgid "Are you sure you want to suppress all link embeds on this message? This action will hide all embeds from this message."
 msgstr "Haluatko varmasti piilottaa kaikki linkkiupotukset tästä viestistä? Tämä toiminto piilottaa viestin kaikki upotukset."
 
+#: src/features/forge/board/BoardText.ts
+msgid "Area"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Area name"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Areas"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/AccessibilitySections.ts
 msgid "ARIA"
@@ -6364,9 +6437,14 @@ msgid "Attach an image or a video to post in a media channel."
 msgstr "Liitä kuva tai video, jotta voit julkaista sen mediakanavalla."
 
 #. Permission name: allows uploading files to messages.
+#: src/features/forge/board/BoardText.ts
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Attach files"
 msgstr "Liitä tiedostoja"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Attached image"
+msgstr ""
 
 #. Accessible label for a thumbnail in the media viewer. index1 is the 1-based attachment index.
 #. Accessible label for the active attachment in the media viewer. index1 is the 1-based index.
@@ -7481,6 +7559,14 @@ msgstr "Sumenna"
 msgid "Blur strength"
 msgstr "Sumennuksen voimakkuus"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Board"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Board view"
+msgstr ""
+
 #. Selection formatting toolbar button.
 #: src/features/lexical/composer/SelectionFormattingToolbar.tsx
 msgid "Bold"
@@ -8301,6 +8387,10 @@ msgstr "Ei muokattavissa"
 #: src/features/guild/components/modals/GuildOwnershipWarningModal.tsx
 msgid "Cannot delete account"
 msgstr "Tiliä ei voi poistaa"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Caption"
+msgstr ""
 
 #. Section header in the Linux audio source picker. Lists capture-target options (entire system / specific apps).
 #: src/features/voice/components/AudioSourcePickerLinux.tsx
@@ -9274,6 +9364,18 @@ msgstr "Tarkistetaan näytön tallennuslupaa…"
 msgid "Checking the sign-in request…"
 msgstr "Tarkistetaan kirjautumispyyntöä…"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Checking your key…"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Checklist"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Checklist progress"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/PlutoniumIndex.ts
 msgid "Checkout"
@@ -9381,6 +9483,14 @@ msgstr "Valitse uusi salasana. Saat uuden palautussarjan, ja tämä lakkaa toimi
 msgid "Choose a person"
 msgstr ""
 
+#: src/features/forge/board/BoardText.ts
+msgid "Choose a PNG, JPEG or WebP image of up to 12 MB."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Choose a smaller image."
+msgstr ""
+
 #. Description text in the accessibility tab.
 #: src/features/user/components/modals/tabs/AccessibilityTab.tsx
 msgid "Choose a speed for spoken text."
@@ -9425,6 +9535,10 @@ msgstr "Valitse tili…"
 #: src/features/user/components/modals/tabs/keybinds_tab/CustomKeybindRow.tsx
 msgid "Choose an action."
 msgstr "Valitse toiminto."
+
+#: src/features/forge/board/BoardText.ts
+msgid "Choose an area. Add one with + Area first if there are none."
+msgstr ""
 
 #. Button or menu action label in the custom status bottom sheet. Keep it concise.
 #: src/features/user/utils/UserMessageDescriptors.ts
@@ -9740,6 +9854,10 @@ msgstr ""
 #. Line on a claimed gift in the gift inventory when the person who claimed it is not known.
 #: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
 msgid "Claimed on {date}"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Claude Code: run this in a terminal"
 msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
@@ -10198,6 +10316,10 @@ msgstr "Koodit"
 #: src/features/user/components/modals/tabs/account_security_tab/SecurityTab.tsx
 msgid "Codes from your authenticator app are your second step when you sign in."
 msgstr "Koodit todennussovelluksestasi ovat toinen vaihe kirjautuessasi sisään."
+
+#: src/features/forge/board/BoardText.ts
+msgid "Codex: add this to ~/.codex/config.toml"
+msgstr ""
 
 #. Short label in the unread channels content.
 #: src/features/app/components/floating/UnreadChannelsContent.tsx
@@ -11070,6 +11192,10 @@ msgstr "Liitä näyttö ja yritä uudelleen."
 msgid "Connect a microphone and try again."
 msgstr "Liitä mikrofoni ja yritä uudelleen."
 
+#: src/features/forge/board/BoardText.ts
+msgid "Connect Claude or Codex"
+msgstr ""
+
 #. Permission name: allows joining voice channels.
 #. Primary CTA in the mobile voice-channel lobby bottom sheet. Joins the voice channel.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
@@ -11512,6 +11638,7 @@ msgstr "Kopiointi keskeytetty"
 #: src/features/auth/components/modals/BackupCodesModal.tsx
 #: src/features/auth/components/modals/RecoveryKitModal.tsx
 #: src/features/channel/components/textarea/TextareaContextMenu.tsx
+#: src/features/forge/board/BoardText.ts
 #: src/features/gift/components/GiftSendModal.tsx
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 #: src/features/theme_settings/components/QuickCssFiles.tsx
@@ -12908,6 +13035,10 @@ msgstr "Luo kutsu"
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Create invite links"
 msgstr "Luo kutsulinkkejä"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Create key"
+msgstr ""
 
 #: src/features/auth/components/pages/VerifyEmailPage.tsx
 msgid "Create new account"
@@ -14370,6 +14501,7 @@ msgstr "Kuvaile, mistä yhteisössäsi on kyse"
 
 #. Generic form-field label for a free-form description.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
+#: src/features/forge/board/BoardText.ts
 #: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 #: src/features/user/components/settings_utils/search_index/MyProfileIndex.ts
@@ -15037,7 +15169,9 @@ msgid "Discriminator"
 msgstr "Tunnistenumero"
 
 #. Button in the requests to speak panel for stage moderators that turns down a request to speak.
+#. Button that hides an error message on the Forge board.
 #. Generic button label that dismisses a banner, modal, sheet, or prompt without taking the primary action.
+#: src/features/forge/board/BoardText.ts
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Dismiss"
@@ -15353,6 +15487,7 @@ msgstr "Lahjoita"
 #: src/features/auth/components/modals/RecoveryKitModal.tsx
 #: src/features/auth/components/pages/oauth_authorize_page/OAuthSuccessState.tsx
 #: src/features/favorites/components/FavoritesLibrary.tsx
+#: src/features/forge/board/BoardText.ts
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 #: src/features/input/components/KeybindRecorder.tsx
 #: src/features/moderation/components/report/ReportBreadcrumbs.tsx
@@ -15634,6 +15769,10 @@ msgstr "Pudota kohde"
 msgid "Drop to upload background"
 msgstr "Lataa taustakuva pudottamalla se tähän"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Due date"
+msgstr ""
+
 #. Menu item in Settings > Themes that makes a copy of a theme.
 #: src/features/theme_settings/components/YourThemesSection.tsx
 #: src/features/user/components/modals/tabs/component_gallery_tab/index.tsx
@@ -15798,6 +15937,10 @@ msgstr "Muokkaa liitettä"
 #: src/features/user/components/popouts/UserProfileBadges.tsx
 msgid "Edit badges"
 msgstr "Muokkaa merkkejä"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Edit card"
+msgstr ""
 
 #. Action that opens the edit-category modal.
 #. Tooltip and accessible label for the category settings button in the channel list.
@@ -16669,6 +16812,7 @@ msgid "End-to-end encryption is unavailable because an unsupported participant i
 msgstr "Päästä päähän -salaus ei ole käytettävissä, koska tällä äänikanavalla on osallistuja, jonka sovellus ei tue sitä."
 
 #. Voice stats field label (mobile voice lobby). Shows the voice server endpoint hostname.
+#: src/features/forge/board/BoardText.ts
 #: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
 msgid "Endpoint"
 msgstr "Päätepiste"
@@ -16687,6 +16831,10 @@ msgstr "englanti"
 #: src/features/user/utils/LocaleUtils.ts
 msgid "English (US)"
 msgstr "englanti (Yhdysvallat)"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Enlarge"
+msgstr ""
 
 #. Settings search entry description. One-line summary of what the settings search entry controls.
 #: src/features/user/components/settings_utils/search_index/ChatSettingsIndex.ts
@@ -16736,6 +16884,10 @@ msgstr "Syötä 1–80 merkin pituinen nimi."
 msgid "Enter a name, or turn off \"Show me on the Operators' wall\"."
 msgstr "Anna nimi tai poista ”Näytä minut Operators-seinällä” käytöstä."
 
+#: src/features/forge/board/BoardText.ts
+msgid "Enter a name."
+msgstr ""
+
 #. Error under the SMTP port field.
 #: src/features/app/components/setup/SetupEmailSteps.tsx
 msgid "Enter a port between 1 and 65535."
@@ -16761,6 +16913,10 @@ msgstr "Anna turvallinen salasana"
 msgid "Enter a site address like https://example.com."
 msgstr "Kirjoita sivuston osoite, esimerkiksi https://example.com."
 
+#: src/features/forge/board/BoardText.ts
+msgid "Enter a title."
+msgstr ""
+
 #. Validation error in the import-template form when the entered URL or code is malformed. {theOtherPlatform} is a third-party product name placeholder.
 #: src/features/guild/components/modals/add_guild_modal/shared.ts
 msgid "Enter a valid {theOtherPlatform} template URL or code."
@@ -16770,6 +16926,10 @@ msgstr "Anna kelvollinen {theOtherPlatform}-mallin URL-osoite tai koodi."
 #: src/features/premium/components/BusinessPurchaseField.tsx
 msgid "Enter a valid CNPJ, or leave the field empty."
 msgstr "Anna kelvollinen CNPJ tai jätä kenttä tyhjäksi."
+
+#: src/features/forge/board/BoardText.ts
+msgid "Enter a valid due date."
+msgstr ""
 
 #. Inline validation error on the email step of the DSA report flow when the email is malformed.
 #: src/features/moderation/components/pages/ReportPage.tsx
@@ -17139,6 +17299,14 @@ msgstr "Jokainen yhteisö"
 #: src/features/messaging/components/modals/MessageCrosspostConfirmModal.tsx
 msgid "Every community that follows this channel gets a copy. If you edit or delete it later, the copies change too."
 msgstr "Jokainen tätä kanavaa seuraava yhteisö saa kopion. Jos muokkaat tai poistat sen myöhemmin, myös kopiot muuttuvat."
+
+#: src/features/forge/board/BoardText.ts
+msgid "Every image needs a valid http or https address."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Every link needs a valid http or https address."
+msgstr ""
 
 #. Sentence in the dialog that withdraws from a whole paid Operator Pass purchase whose certificate was already delivered, which the law allows in some countries such as Brazil. The certificate pages are the pages for these passes in the Operator certificate PDF. Never translate certificate as diploma, card, license or token.
 #: src/features/premium/components/operator_pass/OperatorPassWithdrawModal.tsx
@@ -18069,6 +18237,10 @@ msgstr "Tiedostot lähetetään heti ilman esikatselua."
 msgid "Filipino"
 msgstr "filipino"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Fill in or remove the empty tasks."
+msgstr ""
+
 #. Short label in the authentication submit tooltip. Preserve {fieldList}; it is inserted by code. Keep the tone plain and specific.
 #: src/features/auth/flow/SubmitTooltip.tsx
 msgid "Fill out the following fields: {fieldList}"
@@ -18125,6 +18297,10 @@ msgstr "Suodata kielen mukaan"
 #: src/features/channel/components/guild_members_page/MembersTableHeaderRow.tsx
 msgid "Filter by member since"
 msgstr "Suodata jäsenyyden alkamisajan mukaan"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Filter by priority"
+msgstr ""
 
 #. Accessible label for the role filter chip on the community members page.
 #: src/features/channel/components/guild_members_page/MembersTableHeaderRow.tsx
@@ -18744,6 +18920,11 @@ msgstr ""
 
 #: src/features/forge/components/ForgePage.tsx
 msgid "Forge isn’t set up here"
+msgstr ""
+
+#. Accessible label of the list of Forge sections. Forge is a product name.
+#: src/features/forge/board/BoardText.ts
+msgid "Forge sections"
 msgstr ""
 
 #: src/features/forge/components/ForgePage.tsx
@@ -20448,6 +20629,7 @@ msgstr "Piilottaa hänen viestinsä ja estää häntä lähettämästä sinulle 
 
 #. Activity log value naming the high member verification level of a community.
 #. Member verification level option in the community moderation settings tab. Short standalone severity label.
+#: src/features/forge/board/BoardText.ts
 #: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogSharedMessages.ts
 msgid "High"
@@ -20656,6 +20838,10 @@ msgstr "Miten päätimme"
 msgid "How will people sign in?"
 msgstr "Miten ihmiset kirjautuvat sisään?"
 
+#: src/features/forge/board/BoardText.ts
+msgid "https://…"
+msgstr ""
+
 #. Accessible label in the language and locale names. Keep it concise.
 #: src/features/user/utils/LocaleUtils.ts
 msgid "Hungarian"
@@ -20776,6 +20962,10 @@ msgstr "Kuvaketiedosto on liian suuri"
 #: src/features/guild/components/modals/add_guild_modal/shared.ts
 msgid "Icon file is too large. Choose a file smaller than {imageMaxSizeLabel}."
 msgstr "Kuvaketiedosto on liian suuri. Valitse tiedosto, joka on pienempi kuin {imageMaxSizeLabel}."
+
+#: src/features/forge/board/BoardText.ts
+msgid "Ideas"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/MyProfileIndex.ts
@@ -21028,6 +21218,10 @@ msgstr "Ohita virtuaaliset"
 msgid "Image"
 msgstr "Kuva"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Image address (https://…)"
+msgstr ""
+
 #. Success toast confirming that an image was copied as a bitmap to the clipboard.
 #: src/features/ui/action_menu/items/MediaMenuData.tsx
 msgid "Image copied to clipboard"
@@ -21097,6 +21291,7 @@ msgstr "Kuvan lataus"
 #. Short label in the channel and chat memes picker header. Keep it concise.
 #: src/features/channel/components/pickers/memes/MemesPickerHeader.tsx
 #: src/features/favorites/components/FavoritesMessages.ts
+#: src/features/forge/board/BoardText.ts
 #: src/features/user/components/settings_utils/section_registry/ChatSettingsSections.ts
 msgid "Images"
 msgstr "Kuvat"
@@ -21292,6 +21487,14 @@ msgstr "Kanavalla"
 #: src/features/user/components/modals/tabs/chat_settings_tab/DisplayTab.tsx
 msgid "In channels I moderate"
 msgstr "Kanavilla, joita moderoin"
+
+#: src/features/forge/board/BoardText.ts
+msgid "In progress"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "In review"
+msgstr ""
 
 #. Green status in the voice panel at the bottom of the channel list while you are connected to a stage channel. Same idea as In voice chat.
 #: src/features/voice/utils/StageMessageDescriptors.ts
@@ -22563,6 +22766,11 @@ msgstr "Säilytä ikkunan koko ja sijainti uudelleenlatausten välillä"
 msgid "Key"
 msgstr "Näppäin"
 
+#: src/features/forge/board/BoardText.ts
+msgctxt "forge-mcp-key"
+msgid "Key"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/modals/tabs/keybinds_tab/CustomKeybindRow.tsx
 #: src/features/user/components/modals/tabs/UserVoiceTab.tsx
@@ -23237,6 +23445,10 @@ msgstr "Linkki käyttäjältä {name}"
 msgid "Link hidden while sharing"
 msgstr "Linkki piilotettu jakamisen ajaksi"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Link name"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/ChatSettingsSections.ts
 msgid "Link preview"
@@ -23341,6 +23553,7 @@ msgstr "Linkitetty tiedostoon"
 #. Filter that shows only link favorites.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/favorites/components/FavoritesMessages.ts
+#: src/features/forge/board/BoardText.ts
 #: src/features/user/utils/UserMessageDescriptors.ts
 msgid "Links"
 msgstr "Linkit"
@@ -23368,6 +23581,10 @@ msgstr "Linuxin tehtäväpalkit voivat näyttää vain numeron, joten lukemattom
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogForumPresentation.ts
 msgid "List"
 msgstr "Luettelo"
+
+#: src/features/forge/board/BoardText.ts
+msgid "List view"
+msgstr ""
 
 #: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
 msgid "List your community in Explore so others can find and join it."
@@ -23491,6 +23708,14 @@ msgstr "Ladataan reaktioita"
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabButtonsTab.tsx
 msgid "Loading states"
 msgstr "Lataustilat"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Loading the board…"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Loading the card…"
+msgstr ""
 
 #: src/features/theme/components/modals/ThemeAcceptModal.tsx
 msgid "Loading theme..."
@@ -23633,6 +23858,7 @@ msgstr "Äänenvoimakkuus"
 
 #. Activity log value naming the low member verification level of a community.
 #. Member verification level option in the community moderation settings tab. Short standalone severity label.
+#: src/features/forge/board/BoardText.ts
 #: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogSharedMessages.ts
 msgid "Low"
@@ -26086,10 +26312,18 @@ msgstr "Uusi"
 msgid "New accounts will wait for your approval in the admin panel."
 msgstr "Uudet tilit odottavat hyväksyntääsi hallintapaneelissa."
 
+#: src/features/forge/board/BoardText.ts
+msgid "New area"
+msgstr ""
+
 #. Body text in the authentication new device monitoring. Keep the tone plain and specific.
 #: src/features/auth/state/NewDeviceMonitoring.tsx
 msgid "New audio device detected!"
 msgstr "Uusi äänilaite havaittu!"
+
+#: src/features/forge/board/BoardText.ts
+msgid "New card"
+msgstr ""
 
 #. Placeholder or default name for a newly created favorites category.
 #. Short label in the category create modal. Keep it concise.
@@ -26422,6 +26656,10 @@ msgstr "Kameroita tai virtuaalilaitteita ei löytynyt"
 #: src/features/voice/components/modals/screen_share_picker_modal/useDeviceEmptyStateCopy.ts
 msgid "No capture devices found"
 msgstr "Kaappauslaitteita ei löydy"
+
+#: src/features/forge/board/BoardText.ts
+msgid "No cards"
+msgstr ""
 
 #. Empty-state text in the invite list item.
 #. Subtext under a channel name in the notification overrides list when the channel has no parent category. Short standalone label.
@@ -27090,6 +27328,10 @@ msgstr "Ei mitään"
 msgid "None (normal behavior)"
 msgstr "Ei mitään (normaali toiminta)"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Normal"
+msgstr ""
+
 #. Short label in the language and locale names. Keep it concise.
 #: src/features/user/utils/LocaleUtils.ts
 msgid "Norwegian"
@@ -27610,6 +27852,10 @@ msgstr ""
 msgid "One gift more"
 msgstr ""
 
+#: src/features/forge/board/BoardText.ts
+msgid "One of the images is too big. Attach it again."
+msgstr ""
+
 #. Error message in the message send failed modal.
 #: src/features/messaging/components/alerts/MessageSendFailedModal.tsx
 msgid "One or more attachments couldn't be read or uploaded. The file may have been moved or deleted. Add it again and retry."
@@ -27887,6 +28133,7 @@ msgstr "Peittävyys"
 #. Action in the Added to Favorites toast that opens the Favorites tab of the picker.
 #. Button label that opens the source settings section for an advanced setting.
 #: src/features/favorites/commands/FavoriteItemCommands.tsx
+#: src/features/forge/board/BoardText.ts
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 #: src/features/user/components/modals/tabs/advanced_settings_tab/AdvancedSettingRow.tsx
 msgid "Open"
@@ -28409,6 +28656,10 @@ msgstr "Avaa tilinvaihtaja"
 msgid "Open the admin panel"
 msgstr "Avaa hallintapaneeli"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Open the board"
+msgstr ""
+
 #. Keyboard shortcut action label shown in the shortcuts list and keybind editor. Keep short, sentence case.
 #: src/features/input/state/input_keybind/shared.ts
 msgid "Open the context menu"
@@ -28846,7 +29097,9 @@ msgstr "Ohitetaanko mainintojen asetukset?"
 msgid "Overrides"
 msgstr "Ohitukset"
 
+#. Forge section with the staff member’s access status. Also the board tab that shows every area at once.
 #. Short label in the user profile modal. Keep it concise.
+#: src/features/forge/board/BoardText.ts
 #: src/features/user/components/modals/user_profile_modal/ProfileBody.tsx
 msgid "Overview"
 msgstr "Yleiskatsaus"
@@ -28862,6 +29115,10 @@ msgstr "Yleiskatsaus"
 msgctxt "community-settings-tab"
 msgid "Overview"
 msgstr "Yleiskatsaus"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Owner"
+msgstr ""
 
 #: src/features/guild/components/alerts/GroupOwnershipTransferFailedModal.tsx
 msgid "Ownership could not be transferred to <0>{username}</0> at this time."
@@ -29854,6 +30111,10 @@ msgstr "Pelkkä teksti"
 msgid "Plan"
 msgstr "Tilaus"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Planned"
+msgstr ""
+
 #. Text on the card in settings that links to the Plutonium page.
 #: src/features/premium/components/plutonium_page/PlutoniumPageLinkCard.tsx
 msgid "Plans, perks, gifts and your subscription are all on one page."
@@ -30222,6 +30483,10 @@ msgstr "Premium voimassa tähän asti"
 msgid "Preparing"
 msgstr "Valmistellaan"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Preparing images…"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/AppearanceSections.ts
 msgid "Presence"
@@ -30475,6 +30740,10 @@ msgstr "Print Screen"
 #: src/features/ui/action_menu/items/voice_participant_menu_data/shared.ts
 msgid "Prioritize speakers"
 msgstr "Priorisoi puhujat"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Priority"
+msgstr ""
 
 #. Permission name: allows a voice participant to be heard over others.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
@@ -31664,6 +31933,10 @@ msgstr "Lataa {productName} uudelleen, jotta voit käyttää verkkopäivitystä 
 msgid "Reload app"
 msgstr "Lataa sovellus uudelleen"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Reload card"
+msgstr ""
+
 #: src/features/user/components/modals/tabs/LanguageTab.tsx
 msgid "Reload now"
 msgstr "Lataa uudelleen nyt"
@@ -31711,6 +31984,7 @@ msgstr "Muista ikkunan koko ja sijainti"
 #: src/features/app/components/shared/SavedMessageMissingCard.tsx
 #: src/features/channel/components/MessageReactionsSheet.tsx
 #: src/features/expressions/components/modals/AddFavoriteChannelModal.tsx
+#: src/features/forge/board/BoardText.ts
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/fields/GuildBannerUploadField.tsx
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/fields/GuildEmbedSplashUploadField.tsx
@@ -31899,6 +32173,10 @@ msgstr "Poista URL-osoitteena tallennetuista GIF-suosikeista"
 #: src/features/guild/components/modals/guild_tabs/guild_roles_tab/RoleIconField.tsx
 msgid "Remove icon"
 msgstr "Poista kuvake"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Remove key"
+msgstr ""
 
 #. Permission description in the role/permission editor for the Kick Members permission. Note that a kick is not permanent, unlike a ban.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
@@ -32298,6 +32576,10 @@ msgstr "Vaihda taustakuva"
 msgid "Replace background?"
 msgstr "Vaihdetaanko taustakuva?"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Replace key"
+msgstr ""
+
 #. Accessible label of the button that replaces a stored API key. key is the field name, such as Klipy API key.
 #: src/features/app/components/setup/SetupServicesStep.tsx
 msgid "Replace the {key}"
@@ -32307,6 +32589,10 @@ msgstr "Vaihda: {key}"
 #: src/features/theme/components/modals/BackgroundImageGalleryModal.tsx
 msgid "Replace with a GIF"
 msgstr "Vaihda GIF-kuvaan"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Replace YOUR_KEY with your key. Create one if you lost it."
+msgstr ""
 
 #. Announced by screen readers in the code editor of the quick CSS editor. Keep the $ sign, it is replaced with a number.
 #: src/features/theme_settings/editor/EditorPhrases.ts
@@ -33606,6 +33892,7 @@ msgstr "Kylläisyys"
 #: src/features/expressions/components/modals/AddFavoriteMemeModal.tsx
 #: src/features/expressions/components/modals/EditFavoriteMemeModal.tsx
 #: src/features/expressions/components/modals/EditGuildStickerModal.tsx
+#: src/features/forge/board/BoardText.ts
 #: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
 #: src/features/guild/components/modals/guild_tabs/GuildVanityURLTab.tsx
 #: src/features/guild/components/modals/GuildFolderSettingsModal.tsx
@@ -34072,6 +34359,10 @@ msgstr "Hae kuvalla"
 msgid "Search by username or ID"
 msgstr "Hae käyttäjänimellä tai tunnuksella"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Search cards"
+msgstr ""
+
 #. Placeholder text in the mobile channel filter sheet search input. Sentence case.
 #. Search input placeholder for filtering the channel list.
 #: src/features/expressions/components/modals/AddFavoriteChannelModal.tsx
@@ -34338,6 +34629,10 @@ msgstr "Hae ketjuja"
 #: src/features/user/components/modals/tabs/my_profile_tab/TimezoneProfileSettings.tsx
 msgid "Search time zones"
 msgstr "Hae aikavyöhykkeitä"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Search title, person or tag"
+msgstr ""
 
 #. Button or menu action label in the search user filter sheet. Keep it concise.
 #: src/features/search/components/search/UserFilterSheet.tsx
@@ -37205,6 +37500,10 @@ msgstr "Osa tämän osion rooleista on korkeimman roolisi yläpuolella. Et voi a
 msgid "Some users can't be added"
 msgstr "Joitakin käyttäjiä ei voi lisätä"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Someone changed this card while you were editing it. Reload it to see their version; your edits here will be lost."
+msgstr ""
+
 #. Plutonium page hero subtitle for gifted members. date is a formatted calendar date.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Someone gifted you {premiumProductName}. Your perks stay active until {date}."
@@ -37699,6 +37998,11 @@ msgstr "Henkilöstön toiminnot"
 #: src/features/channel/utils/ChannelCreateModalUtils.ts
 #: src/features/channel/utils/ChannelUtils.tsx
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
+msgid "Stage"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgctxt "forge-card-stage"
 msgid "Stage"
 msgstr ""
 
@@ -39087,6 +39391,10 @@ msgstr "Tunnisteet"
 msgid "Tags ({tagCount}/{tagLimit})"
 msgstr "Tunnisteet ({tagCount}/{tagLimit})"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Tags (comma separated)"
+msgstr ""
+
 #. Help text of the tags section in forum settings. count is the maximum number of tags.
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 msgid "Tags help people find posts. You can add up to {count} tags."
@@ -39138,6 +39446,10 @@ msgstr "Napauta Jaa ja sitten Lisää Koti-valikkoon."
 #: src/features/user/components/modals/NoteEditSheet.tsx
 msgid "Tap to add a note"
 msgstr "Lisää muistiinpano napauttamalla"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Task"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
@@ -39384,6 +39696,10 @@ msgstr "Tuo koodi ei ole kelvollinen osoitteessa {instanceHost}. Tarkista koodi 
 msgid "That date of birth doesn't look right. Check the year."
 msgstr ""
 
+#: src/features/forge/board/BoardText.ts
+msgid "That didn’t work. Try again in a moment."
+msgstr ""
+
 #. Body of the passkey page after the passkey prompt failed or was dismissed. Keep plain.
 #: src/features/auth/passkey_migration/PasskeyBridgePage.tsx
 msgid "That didn't work. Try again or cancel."
@@ -39416,6 +39732,10 @@ msgstr "Kaveripyyntö ei ole enää saatavilla. Päivitä sivu ja yritä uudelle
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "That image could not be used. Try a different file."
 msgstr "Kuvaa ei voitu käyttää. Kokeile toista tiedostoa."
+
+#: src/features/forge/board/BoardText.ts
+msgid "That image couldn’t be read."
+msgstr ""
 
 #. Generic image upload error shown when the selected file cannot be decoded or accepted.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
@@ -39524,6 +39844,10 @@ msgstr "Porttikiellon oli määrä päättyä {date}"
 msgid "The block ends on {date}."
 msgstr "Esto päättyy {date}."
 
+#: src/features/forge/board/BoardText.ts
+msgid "The board couldn’t load"
+msgstr ""
+
 #: src/features/auth/components/pages/oauth_authorize_page/OAuthSuccessState.tsx
 msgid "The bot has been added to <0>{destinationName}</0>."
 msgstr "Botti on lisätty kohteeseen <0>{destinationName}</0>."
@@ -39536,6 +39860,22 @@ msgstr "Botti lisätty."
 #: src/features/voice/components/modals/ScreenSharePickerModal.tsx
 msgid "The camera preview is still stopping. Try streaming again in a moment."
 msgstr "Kameran esikatselu on vielä pysähtymässä. Yritä striimata uudelleen hetken kuluttua."
+
+#: src/features/forge/board/BoardText.ts
+msgid "The card couldn’t be moved."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "The card couldn’t be opened."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "The card couldn’t be saved. Try again in a moment."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "The card is too big. Remove some images or link to them instead."
+msgstr ""
 
 #: src/features/channel/components/ChannelLayout.tsx
 msgid "The channel you're looking for may have been deleted or you may not have access to it."
@@ -39603,6 +39943,7 @@ msgstr "Fluxerin iOS- ja Android-sovellukset saavat ilmoitukset Fluxerin ylläpi
 msgid "The following people can't be added to this group DM:"
 msgstr "Seuraavia henkilöitä ei voi lisätä tähän ryhmäviestiin:"
 
+#: src/features/forge/board/BoardText.ts
 #: src/features/forge/components/ForgePage.tsx
 msgid "The Forge service didn’t answer. Try again in a moment."
 msgstr ""
@@ -40125,6 +40466,10 @@ msgstr "Ei ketjuja"
 #: src/features/channel/components/modals/channel_tabs/ChannelWebhooksTab.tsx
 msgid "There are no webhooks configured for this channel. Create a webhook to allow external applications to post messages."
 msgstr "Tälle kanavalle ei ole määritetty webhookeja. Luo webhook, jotta ulkoiset sovellukset voivat lähettää viestejä."
+
+#: src/features/forge/board/BoardText.ts
+msgid "There is already an area with this name."
+msgstr ""
 
 #. Destructive notice on the confirm step of the data-deletion carousel modal, on an instance with direct messages turned off, when no email can reach the account.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/data_request_modal/DataRequestModal.tsx
@@ -40968,6 +41313,10 @@ msgstr "Tämä on viimeinen pääsyavaimesi, ja pääsyavaimet ovat tilisi toine
 msgid "This is your last passkey. Once it's gone you won't be able to use a passkey as your second factor."
 msgstr "Tämä on viimeinen pääsyavaimesi. Kun se on poistettu, et voi enää käyttää pääsyavainta toisena vaiheena."
 
+#: src/features/forge/board/BoardText.ts
+msgid "This is your new key. Copy it now: it won’t be shown again."
+msgstr ""
+
 #. Setup wizard body for creating the administrator account.
 #: src/features/app/components/setup/SetupAccountStep.tsx
 msgid "This is your own account, and it can change every setting on this instance."
@@ -41697,6 +42046,10 @@ msgstr "Aikaleimat"
 msgid "Tip"
 msgstr "Vinkki"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Title"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Title bar"
@@ -42228,10 +42581,12 @@ msgstr "Kokeile toista hakua."
 #. Button in the Operator Pass checkout dialog to reload the price after a failed load.
 #. Button on the connection banner that retries a foreground gateway connection after bounded recovery fails.
 #. Button that retries loading the Forge page.
+#. Button that retries loading the Forge page.
 #. Generic action label for retrying a failed or interrupted operation.
 #: src/features/app/components/layout/app_layout/nagbars/ConnectionNagbar.tsx
 #: src/features/auth/flow/AuthRouteLoadError.tsx
 #: src/features/auth/flow/AuthRuntimeTargetBoundary.tsx
+#: src/features/forge/board/BoardText.ts
 #: src/features/forge/components/ForgePage.tsx
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 #: src/features/premium/components/modals/OperatorPassCheckoutModal.tsx
@@ -43857,6 +44212,10 @@ msgstr "Ladataan {count, plural, one {# tiedosto} other {# tiedostoa}}"
 msgid "Uploading emojis"
 msgstr "Ladataan emojeita"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Urgent"
+msgstr ""
+
 #. Channel overview settings tab label, control, or validation message (name, topic, slowmode, voice region, mature content gate).
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #. Short label in the channel create modal. Keep it concise.
@@ -44010,6 +44369,54 @@ msgstr "Käytä animoituja emojeita viesteissä"
 #: src/features/auth/components/accounts/account_switcher_modal/AccountPickerShared.ts
 msgid "Use another account"
 msgstr "Käytä toista tiliä"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} characters for the area."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} characters for the description."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} characters for the owner."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} characters for the title."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} characters per caption."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} characters per link name."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} characters per tag."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} characters per task."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} checklist tasks."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} images per card."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} links."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} tags."
+msgstr ""
 
 #. Settings search entry label. Names the settings search entry in the settings UI.
 #: src/features/user/utils/UserMessageDescriptors.ts
@@ -45403,6 +45810,10 @@ msgstr "Odota hetki ennen kuin poistat lisää viestejä."
 msgid "Wait between messages. Members with \"{bypassSlowmodePermissionLabel}\" can bypass this."
 msgstr "Viestien välinen odotusaika. Jäsenet, joilla on käyttöoikeus ”{bypassSlowmodePermissionLabel}”, voivat ohittaa sen."
 
+#: src/features/forge/board/BoardText.ts
+msgid "Wait for the images to finish."
+msgstr ""
+
 #. Status when favorites cannot be copied because the computer is offline.
 #: src/features/favorites/components/FavoritesCopiesStatus.ts
 msgid "Waiting for a connection"
@@ -46340,6 +46751,10 @@ msgstr "Keneltä sähköpostien pitäisi tulla?"
 msgid "Whoa, this is heavy"
 msgstr "Huh, onpa paljon"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Whole board"
+msgstr ""
+
 #. Text in the code editor of the quick CSS editor. Search option.
 #: src/features/theme_settings/editor/EditorPhrases.ts
 msgctxt "code-editor"
@@ -47184,6 +47599,10 @@ msgstr "Vaihdoit tunnisteesi {PREMIUM_PRODUCT_NAME}-tilauksen aikana. Tunniste a
 msgid "You do not have access to the channel where this message was sent."
 msgstr "Sinulla ei ole pääsyä kanavalle, jolle tämä viesti lähetettiin."
 
+#: src/features/forge/board/BoardText.ts
+msgid "You don’t have a key yet."
+msgstr ""
+
 #: src/features/user/components/modals/tabs/account_security_tab/RecoveryKitSettings.tsx
 msgid "You don't have a recovery kit yet"
 msgstr "Sinulla ei ole vielä palautussarjaa"
@@ -47257,6 +47676,10 @@ msgstr "Olet saavuttanut maksuttoman version ylärajan ({count, plural, one {# t
 #: src/features/app/components/alerts/MaxFavoriteMemesModal.tsx
 msgid "You have {count, plural, one {# saved media item} other {# saved media items}}, the most your instance admin allows."
 msgstr "Olet saavuttanut tallennetun median ylärajan ({count, plural, one {# mediatiedosto} other {# mediatiedostoa}}). Tämän rajan määrittää instanssisi ylläpitäjä."
+
+#: src/features/forge/board/BoardText.ts
+msgid "You have a key, created {date}."
+msgstr ""
 
 #. Body of the error modal shown when the user is banned from a community in Explore.
 #: src/features/discovery/commands/DiscoveryJoinCommands.tsx

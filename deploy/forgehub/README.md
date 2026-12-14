@@ -95,6 +95,16 @@ The panel side is in forge-platform `main` (PR #46): the `hub` service (migratio
     - In Forge HUB's admin panel, add a connection provider with the id `discord` and the settings in [forge_bridge/README.md](../../forge_bridge/README.md).
     - Then link Discord yourself under User Settings, then Privacy and safety, then Connections. The Forge tab then shows "Forge is ready", with your panel name.
 
+## Board
+
+The Forge page has a staff board (`/channels/@forge/board`), modelled on the Chronix team board ("Fluxer da Chronix"): areas, five stages (ideas, planned, in progress, review, done), and cards with an owner, a due date, a priority, tags, a checklist, links and images. Anyone the panel gives a role can use it, found through their linked Discord account; there are no separate invites. forge-bridge keeps it in `board.sqlite` in the `forge-bridge-data` volume (`FORGE_BOARD_DB` and `FORGE_PUBLIC_ORIGIN` in `compose.yaml`).
+
+- **Backups.** The board isn't in the panel's backups. Copy it while the bridge runs with `docker compose exec forge-bridge node -e "new (require('node:sqlite').DatabaseSync)('/var/lib/forge-bridge/board.sqlite').exec(\"VACUUM INTO '/var/lib/forge-bridge/board-backup.sqlite'\")"`, then copy `board-backup.sqlite` out of the volume (`docker compose cp forge-bridge:/var/lib/forge-bridge/board-backup.sqlite .`) and off the host.
+- **Notices in a channel.** In Forge HUB, make a webhook in a staff channel (the channel's settings, Integrations, Webhooks), put its address in `bridge.env` as `FORGE_BOARD_WEBHOOK_URL` (copy `bridge.env.example`, root, mode 0600), and run `docker compose up -d`. Every new or moved card is then posted there, in Portuguese.
+- **Claude or Codex.** Each staff member makes their own key on the board ("Connect Claude or Codex"), after confirming their password or second factor. The MCP address is `https://forgehub.rathforge.com/api/v1/forge/mcp`, and the key goes in the `X-Forge-Key` header. A key stops working when its owner loses their panel role, or makes a new one.
+- **Discord /cartao.** In the Discord developer portal, in the panel's or the team's application: put the application id, its public key and the team server's id in `bridge.env` (`FORGE_DISCORD_*`), and run `docker compose up -d`. Then set General Information, Interactions Endpoint URL to `https://forgehub.rathforge.com/api/v1/forge/discord/interactions` (Discord checks it when you save), and register the command once with the bot token, which isn't kept: `docker compose exec -e FORGE_DISCORD_BOT_TOKEN forge-bridge node main.mjs discord-register` with the token set in your shell only for that command. The application must be installed on the server with the `applications.commands` scope. Only staff with a panel role can add cards with it.
+- **Importing the Chronix board.** `node main.mjs board-import <fluxer.sqlite>` copies another board's areas and cards once (cards keep their ids, so a second run adds nothing). Copy the file into the volume first, then run it in the bridge container.
+
 ## Upgrade
 
 Run "forgehub images" again, set `FORGEHUB_VERSION` in `.env` to the new version, then run `docker compose pull && docker compose up -d`. When `extensions.json` changes, copy it over too. Fluxer reads it only when it starts, so `up -d` restarts it.

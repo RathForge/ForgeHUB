@@ -1,15 +1,23 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
+import {BOARD_TEXT} from '@app/features/forge/board/BoardText';
+import {ForgeBoard} from '@app/features/forge/board/ForgeBoard';
 import {type ForgeMe, openConnectionsSettings} from '@app/features/forge/commands/ForgeCommands';
 import styles from '@app/features/forge/components/ForgePage.module.css';
 import ForgeAccess from '@app/features/forge/state/ForgeAccess';
+import Navigation from '@app/features/navigation/state/Navigation';
+import {useParams} from '@app/features/platform/components/router/RouterReact';
 import {Button} from '@app/features/ui/button/Button';
 import {Spinner} from '@app/features/ui/components/Spinner';
+import {SegmentedTabs} from '@app/features/ui/segmented_tabs/SegmentedTabs';
+import MobileLayout from '@app/features/ui/state/MobileLayout';
 import type {MessageDescriptor} from '@lingui/core';
 import {msg} from '@lingui/core/macro';
 import {useLingui} from '@lingui/react/macro';
-import {HammerIcon} from '@phosphor-icons/react';
+import {HammerIcon, HouseIcon, KanbanIcon} from '@phosphor-icons/react';
+import {clsx} from 'clsx';
 import {observer} from 'mobx-react-lite';
+import type React from 'react';
 import {useEffect} from 'react';
 
 const NOTE =
@@ -95,7 +103,12 @@ function screenForMe(me: ForgeMe, retry: () => void): Screen {
 		case 'unavailable':
 			return {title: TEXT.panelDownTitle, body: TEXT.panelDownBody, action: {label: TEXT.retry, onClick: retry}};
 		case 'ok':
-			return {title: TEXT.readyTitle, body: TEXT.readyBody, values: {name: me.panel.access?.display ?? ''}};
+			return {
+				title: TEXT.readyTitle,
+				body: TEXT.readyBody,
+				values: {name: me.panel.access?.display ?? ''},
+				action: {label: BOARD_TEXT.openBoard, onClick: () => openSection('board')},
+			};
 	}
 }
 
@@ -113,36 +126,120 @@ function currentScreen(retry: () => void): Screen {
 	}
 }
 
+/** Forge's sections, by the route's optional :section (/channels/@forge/board). */
+type ForgeSection = 'overview' | 'board';
+
+function useForgeSection(): ForgeSection {
+	const {section} = useParams() as {section?: string};
+	return section === 'board' ? 'board' : 'overview';
+}
+
+function openSection(section: ForgeSection): void {
+	Navigation.navigateToForge('push', section === 'board' ? 'board' : undefined);
+}
+
+/** The board needs a staff role in the panel. */
+function boardAvailable(): boolean {
+	return ForgeAccess.state === 'ready' && ForgeAccess.me?.panel.status === 'ok';
+}
+
+const SectionSwitcher = observer(function SectionSwitcher({section}: {section: ForgeSection}) {
+	const {i18n} = useLingui();
+	return (
+		<SegmentedTabs<ForgeSection>
+			className={styles.switcher}
+			ariaLabel={i18n._(BOARD_TEXT.navLabel)}
+			selectedTab={section}
+			onTabChange={openSection}
+			tabs={[
+				{id: 'overview', label: i18n._(BOARD_TEXT.overview)},
+				{id: 'board', label: i18n._(BOARD_TEXT.board)},
+			]}
+			data-flx="forge.forge-page.section-switcher.switcher"
+		/>
+	);
+});
+
 export const ForgePage = observer(function ForgePage() {
 	const {i18n} = useLingui();
+	const section = useForgeSection();
 	useEffect(() => {
 		void ForgeAccess.load();
 	}, []);
+	const switcher =
+		MobileLayout.enabled && boardAvailable() ? (
+			<SectionSwitcher section={section} data-flx="forge.forge-page.section-switcher" />
+		) : null;
+	if (section === 'board' && boardAvailable()) {
+		return (
+			<div className={styles.column} data-flx="forge.forge-page.column">
+				{switcher}
+				<ForgeBoard data-flx="forge.forge-page.forge-board" />
+			</div>
+		);
+	}
 	const screen = currentScreen(ForgeAccess.load);
 	return (
-		<div className={styles.page} aria-busy={screen.busy ? true : undefined} data-flx="forge.forge-page.div">
-			{screen.busy ? (
-				<Spinner data-flx="forge.forge-page.spinner" />
-			) : (
-				<HammerIcon weight="duotone" className={styles.icon} data-flx="forge.forge-page.icon" />
-			)}
-			<h2 className={styles.title} data-flx="forge.forge-page.title">
-				{i18n._(screen.title)}
-			</h2>
-			{screen.body && (
-				<p className={styles.body} data-flx="forge.forge-page.body">
-					{i18n._(screen.body, screen.values)}
-				</p>
-			)}
-			{screen.action && (
-				<Button variant="primary" onClick={screen.action.onClick} data-flx="forge.forge-page.button.action">
-					{i18n._(screen.action.label)}
-				</Button>
-			)}
+		<div className={styles.column} data-flx="forge.forge-page.column--2">
+			{switcher}
+			<div className={styles.page} aria-busy={screen.busy ? true : undefined} data-flx="forge.forge-page.div">
+				{screen.busy ? (
+					<Spinner data-flx="forge.forge-page.spinner" />
+				) : (
+					<HammerIcon weight="duotone" className={styles.icon} data-flx="forge.forge-page.icon" />
+				)}
+				<h2 className={styles.title} data-flx="forge.forge-page.title">
+					{i18n._(screen.title)}
+				</h2>
+				{screen.body && (
+					<p className={styles.body} data-flx="forge.forge-page.body">
+						{i18n._(screen.body, screen.values)}
+					</p>
+				)}
+				{screen.action && (
+					<Button variant="primary" onClick={screen.action.onClick} data-flx="forge.forge-page.button.action">
+						{i18n._(screen.action.label)}
+					</Button>
+				)}
+			</div>
 		</div>
 	);
 });
 
-export function ForgeSidebar() {
-	return <div className={styles.sidebar} data-flx="forge.forge-sidebar.div" />;
-}
+export const ForgeSidebar = observer(function ForgeSidebar() {
+	const {i18n} = useLingui();
+	const section = useForgeSection();
+	const items: Array<{id: ForgeSection; label: MessageDescriptor; icon: React.ReactNode}> = [
+		{
+			id: 'overview',
+			label: BOARD_TEXT.overview,
+			icon: <HouseIcon size={20} weight="duotone" data-flx="forge.forge-page.forge-sidebar.house-icon" />,
+		},
+	];
+	if (boardAvailable())
+		items.push({
+			id: 'board',
+			label: BOARD_TEXT.board,
+			icon: <KanbanIcon size={20} weight="duotone" data-flx="forge.forge-page.forge-sidebar.kanban-icon" />,
+		});
+	return (
+		<nav className={styles.sidebar} aria-label={i18n._(BOARD_TEXT.navLabel)} data-flx="forge.forge-sidebar.div">
+			{items.map((item) => {
+				const selected = item.id === section;
+				return (
+					<button
+						key={item.id}
+						type="button"
+						className={clsx(styles.navItem, selected && styles.navItemSelected)}
+						aria-current={selected ? 'page' : undefined}
+						onClick={() => openSection(item.id)}
+						data-flx="forge.forge-page.forge-sidebar.nav-item.open-section.button"
+					>
+						{item.icon}
+						<span data-flx="forge.forge-page.forge-sidebar.span">{i18n._(item.label)}</span>
+					</button>
+				);
+			})}
+		</nav>
+	);
+});
