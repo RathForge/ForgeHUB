@@ -9,7 +9,7 @@ Forge HUB runs on sage-vps next to the panel, at `https://forgehub.rathforge.com
   - It forwards to the panel as the `forgehub` user, which forge-platform's `forge-panel-firewall.nft` allows.
 - `forgehub.caddy`: the site for the host's Caddy. The Caddyfile from forge-platform already imports `/etc/caddy/sites/*.caddy`.
 
-The panel side is in forge-platform: the `hub` service, the route, the firewall user and the Caddy rule are on the branch `feat/forgehub-service`. It needs a panel release before steps 5 and 6.
+The panel side is in forge-platform `main` (PR #46): the `hub` service (migration 1015), the route, the firewall user and the Caddy rule. sage-vps needs a panel release built from it before steps 5 and 6.
 
 | File | On sage-vps |
 | --- | --- |
@@ -19,6 +19,7 @@ The panel side is in forge-platform: the `hub` service, the route, the firewall 
 | `forgehub.caddy` | `/etc/caddy/sites/forgehub.caddy` |
 | `systemd/forgehub-panel-proxy.{socket,service}` | `/etc/systemd/system/` |
 | none | `/opt/forgehub/secrets/nats-token` and `panel-token`, made in steps 4 and 6 |
+| none | the system users `forgehub` (the panel proxy) and `forgehub-app` (uid 65532, the containers' user), made in step 5 |
 
 ## First install
 
@@ -41,11 +42,22 @@ The panel side is in forge-platform: the `hub` service, the route, the firewall 
 
    ```sh
    useradd --system --no-create-home --shell /usr/sbin/nologin forgehub
+   # systemd resolves SocketUser= through the host's users: without a user 65532 the socket fails with
+   # "Failed to resolve user 65532". It owns the socket and the secrets; it has no shell and no home.
+   groupadd --system --gid 65532 forgehub-app
+   useradd --system --uid 65532 --gid 65532 --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin forgehub-app
    systemctl daemon-reload
    systemctl enable --now forgehub-panel-proxy.socket
    ```
 
-   Then install the panel release that has `feat/forgehub-service`, which is migration 1015, and reload the panel's firewall with forge-platform's `install-linux.sh --step units --apply`. That step refuses to run until the `forgehub` user exists, which is why the user comes first.
+   Then install a panel release from forge-platform `main` (it has migration 1015), and reload the panel's firewall. That last step refuses to run until the `forgehub` user exists, which is why the user comes first. With the release folder copied to the host, and the SHA-256 of its `SHA256SUMS` that `npm run release` printed:
+
+   ```sh
+   systemctl start forge-panel-backup.service   # a dump from before the migration, the way back
+   bash <release>/install/panel/linux/install-linux.sh --release <release> --expected-sums-sha256 <hex> --step release --apply
+   forge-panel-ctl use <release id>             # migrates to 1015 and restarts the panel
+   bash /opt/forge-panel/current/install/panel/linux/install-linux.sh --step units --apply
+   ```
 6. **The panel token.**
 
    ```sh
@@ -67,8 +79,12 @@ The panel side is in forge-platform: the `hub` service, the route, the firewall 
    ```sh
    install -m 0644 forgehub.caddy /etc/caddy/sites/forgehub.caddy
    FORGE_AGENT_SOURCES=45.141.57.212/32 caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+   # caddy validate runs as root and creates the site's access log owned by root; Caddy runs as caddy and then can't start.
+   chown caddy:caddy /var/log/caddy/access-forgehub.log
    systemctl restart caddy
    ```
+
+   The panel's Caddyfile should also 404 `/api/hub` like `/api/bot` and `/api/portal` (the `@service` rule). The panel already refuses remote callers on its own, so this is the second wall. If the live `/etc/caddy/Caddyfile` doesn't have it yet, add it in the same restart, before `caddy validate`. Run `bash /opt/forge-panel/current/install/panel/linux/install-linux.sh --step caddyfile` (no `--apply`) to see how the live file differs from the release's. If the only difference is the Forge HUB rule and other release changes, run it again with `--apply` instead of `systemctl restart caddy`: it backs up the old Caddyfile, restarts Caddy and puts the old file back if Caddy doesn't stay up. If the live file has hand edits the release doesn't have, `--apply` would remove them. In that case, back up the file and add `/api/hub /api/hub/*` to the end of the `@service path` line by hand.
 
    Caddy then gets the certificate from Let's Encrypt within a minute.
 9. **Setup.** Run `docker compose exec forgehub fluxerd setup-token`, open `https://forgehub.rathforge.com` and paste the token. In the wizard:
