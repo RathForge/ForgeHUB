@@ -42,6 +42,7 @@ export const Routes = {
 	FORGE_SECTION: '/channels/@forge/:section?',
 	FORGE_TASKS: '/channels/@forge/tasks',
 	FORGE_PROJECT: '/channels/@forge/p/:slug',
+	FORGE_PROJECT_DOCS: '/channels/@forge/p/:slug/docs/:page?',
 	FORGE_PROJECT_SETTINGS: '/channels/@forge/p/:slug/settings/:tab?',
 	FORGE_JOIN: '/channels/@forge/join/:code',
 	BOOKMARKS: '/bookmarks',

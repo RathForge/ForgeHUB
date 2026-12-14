@@ -60,9 +60,25 @@ function ViewBody({view}: {view: ForgeView}) {
 		case 'tasks':
 			return <MyTasks data-flx="forge.forge-page.view-body.my-tasks" />;
 		case 'project':
-			return <ProjectPage slug={view.slug} tab={null} data-flx="forge.forge-page.view-body.project-page" />;
+			return (
+				<ProjectPage slug={view.slug} section={{kind: 'board'}} data-flx="forge.forge-page.view-body.project-page" />
+			);
+		case 'docs':
+			return (
+				<ProjectPage
+					slug={view.slug}
+					section={{kind: 'docs', page: view.page}}
+					data-flx="forge.forge-page.view-body.project-page--3"
+				/>
+			);
 		case 'settings':
-			return <ProjectPage slug={view.slug} tab={view.tab} data-flx="forge.forge-page.view-body.project-page--2" />;
+			return (
+				<ProjectPage
+					slug={view.slug}
+					section={{kind: 'settings', tab: view.tab}}
+					data-flx="forge.forge-page.view-body.project-page--2"
+				/>
+			);
 		case 'join':
 			return <JoinPage code={view.code} data-flx="forge.forge-page.view-body.join-page" />;
 		case 'staff':
@@ -79,7 +95,8 @@ export const ForgePage = observer(function ForgePage() {
 		void ForgeAccess.load();
 	}, []);
 	useEffect(() => ProjectsStore.watch(), []);
-	const showSwitcher = MobileLayout.enabled && view.kind !== 'project' && view.kind !== 'settings';
+	const showSwitcher =
+		MobileLayout.enabled && view.kind !== 'project' && view.kind !== 'settings' && view.kind !== 'docs';
 	return (
 		<div className={styles.column} data-flx="forge.forge-page.column">
 			{showSwitcher && <MobileSwitcher view={view} data-flx="forge.forge-page.mobile-switcher" />}

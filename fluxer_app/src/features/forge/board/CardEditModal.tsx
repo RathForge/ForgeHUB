@@ -20,6 +20,7 @@ import {
 	ChecklistSection,
 	ImagesSection,
 	LinksSection,
+	PagesSection,
 	PullRequestsSection,
 } from '@app/features/forge/board/CardSections';
 import {
@@ -289,6 +290,7 @@ export const CardEditModal = observer(function CardEditModal({slug, number, pres
 							processing={processingImages}
 							onFiles={(files) => void addFiles(files)}
 						/>
+						{card && <PagesSection slug={slug} card={card} data-flx="forge.board.card-edit-modal.pages-section" />}
 						{card && onOpenCard && (
 							<ChildrenSection
 								card={card}

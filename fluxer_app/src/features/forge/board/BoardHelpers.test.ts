@@ -93,6 +93,7 @@ function card(overrides: Partial<Card> = {}): Card {
 		pull_requests: [],
 		children: [],
 		comments: [],
+		pages: [],
 		created_at: '',
 		created_by: ANA,
 		updated_by: ANA,

@@ -203,17 +203,17 @@ export function isAcceptedImageFile(type: string, size: number): boolean {
 	return IMAGE_FILE_TYPES.includes(type) && size <= CARD_LIMITS.imageFileBytes;
 }
 
-/** The first scale an attached image is drawn at, so its longest side is at most 1280 px. */
-export function initialImageScale(width: number, height: number): number {
-	return Math.min(1, CARD_LIMITS.imageMaxSide / Math.max(width, height, 1));
+/** The first scale an attached image is drawn at, so its longest side is at most `maxSide` (1280 px for a card). */
+export function initialImageScale(width: number, height: number, maxSide: number = CARD_LIMITS.imageMaxSide): number {
+	return Math.min(1, maxSide / Math.max(width, height, 1));
 }
 
 export function scaledSize(width: number, height: number, scale: number): {width: number; height: number} {
 	return {width: Math.max(1, Math.round(width * scale)), height: Math.max(1, Math.round(height * scale))};
 }
 
-export function fitsImageTarget(dataUrl: string): boolean {
-	return dataUrl.length <= CARD_LIMITS.imageDataUrlTarget;
+export function fitsImageTarget(dataUrl: string, target: number = CARD_LIMITS.imageDataUrlTarget): boolean {
+	return dataUrl.length <= target;
 }
 
 export function checklistProgress(done: number, total: number): number {

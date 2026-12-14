@@ -197,6 +197,13 @@ describe('addresses', () => {
 			tab: 'roles',
 		});
 		assert.deepEqual(forgeViewOf('/channels/@forge/p/x/settings/nope'), {kind: 'settings', slug: 'x', tab: 'general'});
+		assert.deepEqual(forgeViewOf('/channels/@forge/p/chronix-br/docs'), {kind: 'docs', slug: 'chronix-br', page: null});
+		assert.deepEqual(forgeViewOf('/channels/@forge/p/chronix-br/docs/0b6a2c1e-5f1d-4c1a-9a62-6f3b2b1c9d10'), {
+			kind: 'docs',
+			slug: 'chronix-br',
+			page: '0b6a2c1e-5f1d-4c1a-9a62-6f3b2b1c9d10',
+		});
+		assert.deepEqual(forgeViewOf('/channels/@forge/p/chronix-br/docs/a/b'), {kind: 'home'});
 		assert.deepEqual(forgeViewOf('/channels/@forge/join/Ab_9-x'), {kind: 'join', code: 'Ab_9-x'});
 		assert.deepEqual(forgeViewOf('/channels/@forge/board'), {kind: 'home'});
 		assert.deepEqual(forgeViewOf('/channels/@forge/p'), {kind: 'home'});
@@ -210,11 +217,15 @@ describe('addresses', () => {
 			{kind: 'project', slug: 'chronix-br'},
 			{kind: 'settings', slug: 'chronix-br', tab: 'general'},
 			{kind: 'settings', slug: 'chronix-br', tab: 'invites'},
+			{kind: 'docs', slug: 'chronix-br', page: null},
+			{kind: 'docs', slug: 'chronix-br', page: 'a1b2'},
 			{kind: 'join', code: 'abc'},
 		] as const;
 		for (const view of views) assert.deepEqual(forgeViewOf(`/channels/@forge/${forgeSubpath(view)}`), view);
 		assert.equal(forgeSubpath({kind: 'home'}), undefined);
 		assert.equal(forgeSubpath({kind: 'settings', slug: 's', tab: 'general'}), 'p/s/settings');
+		assert.equal(forgeSubpath({kind: 'docs', slug: 's', page: null}), 'p/s/docs');
+		assert.equal(forgeSubpath({kind: 'docs', slug: 's', page: 'x'}), 'p/s/docs/x');
 	});
 
 	test('builds invite links', () => {

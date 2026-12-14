@@ -5,13 +5,16 @@ import {CARD_TEXT} from '@app/features/forge/board/BoardText';
 import {type Draft, keyed, type SetDraft} from '@app/features/forge/board/CardDraft';
 import styles from '@app/features/forge/board/CardEditModal.module.css';
 import {openImagePreview} from '@app/features/forge/board/ImagePreviewModal';
-import type {CardImage, CardLink, ChecklistItem} from '@app/features/forge/projects/ProjectTypes';
+import {openDocs, pageHref} from '@app/features/forge/docs/DocNavigation';
+import {CARD_PAGES_TEXT, DOCS_TEXT} from '@app/features/forge/docs/DocsText';
+import type {Card, CardImage, CardLink, ChecklistItem} from '@app/features/forge/projects/ProjectTypes';
 import {openExternalUrlWithWarning} from '@app/features/messaging/utils/ExternalLinkUtils';
 import {Button} from '@app/features/ui/button/Button';
 import {Checkbox} from '@app/features/ui/checkbox/Checkbox';
+import * as ModalCommands from '@app/features/ui/commands/ModalCommands';
 import {Input} from '@app/features/ui/components/form/FormInput';
 import {useLingui} from '@lingui/react/macro';
-import {ArrowSquareOutIcon, ImageIcon, PaperclipIcon, PlusIcon, TrashIcon} from '@phosphor-icons/react';
+import {ArrowSquareOutIcon, FileTextIcon, ImageIcon, PaperclipIcon, PlusIcon, TrashIcon} from '@phosphor-icons/react';
 import type React from 'react';
 import {useRef} from 'react';
 
@@ -350,6 +353,50 @@ export function ImagesSection({
 					/>
 				</div>
 			)}
+		</Section>
+	);
+}
+
+/** The pages of Docs linked to the card; one opens in Docs (the card's dialogs close). */
+export function PagesSection({slug, card}: {slug: string; card: Card}) {
+	const {i18n} = useLingui();
+	if (card.pages.length === 0) return null;
+	return (
+		<Section title={i18n._(CARD_PAGES_TEXT.title)} data-flx="forge.board.card-sections.pages-section.section">
+			<ul className={styles.pageLinks} data-flx="forge.board.card-sections.pages-section.page-links">
+				{card.pages.map((page) => {
+					const title = page.title || i18n._(DOCS_TEXT.untitled);
+					return (
+						<li key={page.id} data-flx="forge.board.card-sections.pages-section.li">
+							<a
+								href={pageHref(slug, page.id)}
+								className={styles.pageLink}
+								aria-label={i18n._(CARD_PAGES_TEXT.open, {title})}
+								onClick={(event) => {
+									if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+									event.preventDefault();
+									ModalCommands.popAll();
+									openDocs(slug, page.id);
+								}}
+								data-flx="forge.board.card-sections.pages-section.page-link.open-docs"
+							>
+								{page.icon ? (
+									<span aria-hidden data-flx="forge.board.card-sections.pages-section.span">
+										{page.icon}
+									</span>
+								) : (
+									<FileTextIcon
+										size={16}
+										aria-hidden
+										data-flx="forge.board.card-sections.pages-section.file-text-icon"
+									/>
+								)}
+								<bdi data-flx="forge.board.card-sections.pages-section.bdi">{title}</bdi>
+							</a>
+						</li>
+					);
+				})}
+			</ul>
 		</Section>
 	);
 }

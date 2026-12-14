@@ -253,6 +253,7 @@ export type ForgeView =
 	| {kind: 'staff'; section: StaffSection}
 	| {kind: 'tasks'}
 	| {kind: 'project'; slug: string}
+	| {kind: 'docs'; slug: string; page: string | null}
 	| {kind: 'settings'; slug: string; tab: SettingsTab}
 	| {kind: 'join'; code: string};
 
@@ -274,6 +275,7 @@ export function forgeViewOf(pathname: string): ForgeView {
 	if (first === 'join' && second && parts.length === 2) return {kind: 'join', code: second};
 	if (first === 'p' && second) {
 		if (parts.length === 2) return {kind: 'project', slug: second};
+		if (third === 'docs' && parts.length <= 4) return {kind: 'docs', slug: second, page: fourth ?? null};
 		if (third === 'settings' && parts.length <= 4) {
 			const tab = SETTINGS_TABS.find((candidate) => candidate === fourth) ?? 'general';
 			return {kind: 'settings', slug: second, tab};
@@ -295,6 +297,8 @@ export function forgeSubpath(view: ForgeView): string | undefined {
 			return 'tasks';
 		case 'project':
 			return `p/${encodeURIComponent(view.slug)}`;
+		case 'docs':
+			return `p/${encodeURIComponent(view.slug)}/docs${view.page ? `/${encodeURIComponent(view.page)}` : ''}`;
 		case 'settings':
 			return `p/${encodeURIComponent(view.slug)}/settings${view.tab === 'general' ? '' : `/${view.tab}`}`;
 		case 'join':

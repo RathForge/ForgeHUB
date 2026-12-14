@@ -192,6 +192,8 @@ export interface Card extends Omit<CardSummary, 'links' | 'images' | 'comments' 
 	images: Array<CardImage>;
 	pull_requests: Array<string>;
 	children: Array<CardRef & {stage: string}>;
+	/** Pages linked to the card that this person may read. */
+	pages: Array<{id: string; title: string; icon: string | null}>;
 	comments: Array<Comment>;
 	created_at: string;
 	created_by: Person;

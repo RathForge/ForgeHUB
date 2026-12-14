@@ -320,6 +320,13 @@ const forgeProjectRoute = createRoute({
 	onEnter: whenAuthenticated(() => undefined),
 	component: ForgeRouteComponent,
 });
+const forgeProjectDocsRoute = createRoute({
+	getParentRoute: () => guildsLayoutRoute,
+	id: 'forgeProjectDocs',
+	path: Routes.FORGE_PROJECT_DOCS,
+	onEnter: whenAuthenticated(() => undefined),
+	component: ForgeRouteComponent,
+});
 const forgeProjectSettingsRoute = createRoute({
 	getParentRoute: () => guildsLayoutRoute,
 	id: 'forgeProjectSettings',
@@ -512,6 +519,7 @@ export const appRouteTree = appLayoutRoute.addChildren([
 		forgeRoute,
 		forgeTasksRoute,
 		forgeProjectRoute,
+		forgeProjectDocsRoute,
 		forgeProjectSettingsRoute,
 		forgeJoinRoute,
 		plutoniumRoute,

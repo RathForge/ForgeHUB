@@ -2,12 +2,13 @@
 
 import {openForgeView, useForgeView} from '@app/features/forge/components/ForgeNavigation';
 import styles from '@app/features/forge/components/ForgePage.module.css';
+import {DOCS_TEXT} from '@app/features/forge/docs/DocsText';
 import {openMcpConnectModal} from '@app/features/forge/projects/McpConnectModal';
 import {openNewProjectModal} from '@app/features/forge/projects/NewProjectModal';
 import {type ForgeView, STAFF_SECTIONS, type StaffSection} from '@app/features/forge/projects/ProjectHelpers';
 import {ColorDot} from '@app/features/forge/projects/ProjectParts';
 import ProjectsStore from '@app/features/forge/projects/ProjectsStore';
-import {NAV_TEXT} from '@app/features/forge/projects/ProjectText';
+import {NAV_TEXT, PROJECT_TEXT} from '@app/features/forge/projects/ProjectText';
 import {staffViewAvailable} from '@app/features/forge/staff/StaffAccess';
 import {STAFF_TEXT} from '@app/features/forge/staff/StaffText';
 import {Tooltip} from '@app/features/ui/tooltip/Tooltip';
@@ -15,8 +16,10 @@ import type {MessageDescriptor} from '@lingui/core';
 import {useLingui} from '@lingui/react/macro';
 import {
 	CheckSquareIcon,
+	FilesIcon,
 	HardDrivesIcon,
 	HouseIcon,
+	KanbanIcon,
 	PlugsConnectedIcon,
 	PlusIcon,
 	TrayIcon,
@@ -25,6 +28,7 @@ import {
 import {clsx} from 'clsx';
 import {observer} from 'mobx-react-lite';
 import type React from 'react';
+import {Fragment} from 'react';
 
 export const STAFF_LABELS: Record<StaffSection, MessageDescriptor> = {
 	inbox: STAFF_TEXT.inbox,
@@ -47,16 +51,19 @@ function NavItem({
 	icon,
 	label,
 	onClick,
+	sub = false,
 }: {
 	selected: boolean;
 	icon: React.ReactNode;
 	label: React.ReactNode;
 	onClick: () => void;
+	/** One of the open project's views, under it. */
+	sub?: boolean;
 }) {
 	return (
 		<button
 			type="button"
-			className={clsx(styles.navItem, selected && styles.navItemSelected)}
+			className={clsx(styles.navItem, sub && styles.navSubItem, selected && styles.navItemSelected)}
 			aria-current={selected ? 'page' : undefined}
 			onClick={onClick}
 			data-flx="forge.forge-sidebar.nav-item.nav-item.click.button"
@@ -70,7 +77,7 @@ function NavItem({
 }
 
 function projectSelected(view: ForgeView, slug: string): boolean {
-	return (view.kind === 'project' || view.kind === 'settings') && view.slug === slug;
+	return (view.kind === 'project' || view.kind === 'settings' || view.kind === 'docs') && view.slug === slug;
 }
 
 /**
@@ -118,16 +125,40 @@ export const ForgeSidebar = observer(function ForgeSidebar() {
 					{i18n._(NAV_TEXT.noProjects)}
 				</p>
 			)}
-			{ProjectsStore.sorted.map((project) => (
-				<NavItem
-					key={project.id}
-					selected={projectSelected(view, project.slug)}
-					icon={<ColorDot color={project.color} className={styles.navDot} data-flx="forge.forge-sidebar.nav-dot" />}
-					label={<bdi data-flx="forge.forge-sidebar.bdi">{project.name}</bdi>}
-					onClick={() => openForgeView({kind: 'project', slug: project.slug})}
-					data-flx="forge.forge-sidebar.nav-item.open-forge-view--3"
-				/>
-			))}
+			{ProjectsStore.sorted.map((project) => {
+				const open = projectSelected(view, project.slug);
+				return (
+					<Fragment key={project.id}>
+						<NavItem
+							selected={open && view.kind === 'settings'}
+							icon={<ColorDot color={project.color} className={styles.navDot} data-flx="forge.forge-sidebar.nav-dot" />}
+							label={<bdi data-flx="forge.forge-sidebar.bdi">{project.name}</bdi>}
+							onClick={() => openForgeView({kind: 'project', slug: project.slug})}
+							data-flx="forge.forge-sidebar.nav-item.open-forge-view--3"
+						/>
+						{open && (
+							<>
+								<NavItem
+									sub
+									selected={view.kind === 'project'}
+									icon={<KanbanIcon size={18} data-flx="forge.forge-sidebar.kanban-icon" />}
+									label={i18n._(PROJECT_TEXT.board)}
+									onClick={() => openForgeView({kind: 'project', slug: project.slug})}
+									data-flx="forge.forge-sidebar.nav-item.open-forge-view--5"
+								/>
+								<NavItem
+									sub
+									selected={view.kind === 'docs'}
+									icon={<FilesIcon size={18} data-flx="forge.forge-sidebar.files-icon" />}
+									label={i18n._(DOCS_TEXT.tab)}
+									onClick={() => openForgeView({kind: 'docs', slug: project.slug, page: null})}
+									data-flx="forge.forge-sidebar.nav-item.open-forge-view--6"
+								/>
+							</>
+						)}
+					</Fragment>
+				);
+			})}
 			<NavItem
 				selected={false}
 				icon={<PlugsConnectedIcon size={20} weight="duotone" data-flx="forge.forge-sidebar.plugs-connected-icon" />}

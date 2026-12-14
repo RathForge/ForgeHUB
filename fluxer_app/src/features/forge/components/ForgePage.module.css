@@ -85,6 +85,12 @@
 	color: var(--text-primary);
 }
 
+.navSubItem {
+	padding-block: 0.375rem;
+	padding-inline-start: 2.25rem;
+	font-size: 0.875rem;
+}
+
 .navLabel {
 	min-width: 0;
 	overflow: hidden;
