@@ -1,6 +1,6 @@
 # forge-bridge
 
-forge-bridge is the service behind Forge HUB's Forge tabs. Fluxer's API checks the user's login, then forwards each Forge route over its internal message bus (NATS) to forge-bridge, which answers it. forge-bridge asks the Rath Forge staff panel who is staff, and keeps the staff board.
+forge-bridge is the service behind Forge HUB's Forge tabs. Fluxer's API checks the user's login, then forwards each Forge route over its internal message bus (NATS) to forge-bridge, which answers it. forge-bridge asks the Rath Forge staff panel who is staff, and keeps Forge's projects: their roles, members and boards.
 
 ## Routes
 
@@ -32,24 +32,37 @@ The panel's read views (`src/views/StaffViews.ts`), asked as the person's linked
 | `GET /forge/players` | A player search on one server or `all` (`server`, `q`, `limit`) | `/api/hub/players` | `players.view` |
 | `GET /forge/players/:server/:accountId` | One account: characters, bans and warnings, without personal data | `/api/hub/players/:server/:accountId` | `players.view` |
 
-### Board
+### Projects
 
-The staff board (`src/board/`) is kept by the bridge itself, in a SQLite file (`FORGE_BOARD_DB`); the panel only says who is staff. Its routes answer staff with a panel role (asked by Discord id, and kept for 30 seconds), and refuse others with `needs_discord`, `no_role` or `board_unavailable`.
+Projects (`src/projects/`) are kept by the bridge itself, in a SQLite file (`FORGE_BOARD_DB`); the design is [docs/forge/PROJECTS_DESIGN.md](../docs/forge/PROJECTS_DESIGN.md) and the shapes are in [`ProjectTypes.ts`](./src/projects/ProjectTypes.ts). They don't need Discord or a panel role: each project has its own roles, each a set of permissions (`project.view`, `cards.create`, `roles.manage`…), and the bridge checks them on every request, wherever it comes from (the app, MCP or Discord). Nobody can hand out a permission they don't hold, and a project always keeps someone who can manage its members and roles. Forge admins (`FORGE_ADMIN_USERS`) create projects and may act in all of them. Every change goes to the project's activity list.
 
-| Route | Answers |
-| --- | --- |
-| `GET /forge/board` | The stages, the areas and a summary of every card that isn't archived |
-| `GET /forge/board/cards/:id` | One card in full |
-| `POST /forge/board/areas` | Adds an area |
-| `POST /forge/board/cards` | Adds a card |
-| `PATCH /forge/board/cards/:id` | Changes a card; `revision` must be its current one, or it answers 409 `conflict` |
-| `POST /forge/board/cards/:id/move` | Moves a card to the end of another stage |
-| `DELETE /forge/board/cards/:id` | Archives a card |
-| `GET`, `POST`, `DELETE /forge/board/mcp-key` | The person's MCP key: whether there is one, a new one (a sudo route, shown once), or none |
-| `POST /forge/mcp` | The board as an MCP server, for the key in `X-Forge-Key` (no Fluxer login) |
-| `POST /forge/discord/interactions` | Discord's `/card` (`/cartao`) command, signed by Discord (no Fluxer login) |
+| Route | Answers | Needs |
+| --- | --- | --- |
+| `GET /forge/projects` | The person, whether they are a Forge admin, and the projects they can see with their permissions | |
+| `POST /forge/projects` | Creates a project; its creator becomes its Lead | Forge admin |
+| `GET`, `PATCH /forge/projects/:project` | The project with its stages, areas, game servers and roles; changes its name, address, key, colour, game servers | `project.view`; `project.settings` |
+| `PUT /forge/projects/:project/stages` | The board's stages, in order (a stage with cards can't be removed) | `board.configure` |
+| `POST`, `DELETE /forge/projects/:project/areas[/:area]` | Adds or removes an area (not one in use) | `board.configure` |
+| `POST`, `PATCH`, `DELETE /forge/projects/:project/roles[/:role]` | Creates, changes, reorders or deletes a role | `roles.manage` |
+| `GET /forge/projects/:project/members` | The members and their roles | `project.view` |
+| `PATCH`, `DELETE /forge/projects/:project/members/:user` | Changes a member's roles, or removes them (anyone can leave) | `members.manage` |
+| `GET`, `POST`, `DELETE /forge/projects/:project/invites[/:code]` | Invite links with roles, a number of uses and an expiry | `members.invite` |
+| `GET`, `POST /forge/invites/:code` | What an invite gives; accepts it | signed in |
+| `GET /forge/projects/:project/activity` | Who changed what, newest first, 50 at a time (`before`) | `project.settings` |
+| `GET /forge/projects/:project/board` | The stages, areas, game servers, members and a summary of every card | `cards.read` |
+| `POST /forge/projects/:project/cards` | Adds a card, numbered per project (`CRX-12`) | `cards.create` |
+| `GET`, `PATCH /forge/projects/:project/cards/:number` | One card with its comments and sub-cards; changes it (`revision` must be current, or 409 `conflict`) | `cards.read`; `cards.edit`, or `cards.edit_own` for your own or assigned cards, plus `cards.move` to change its stage |
+| `POST /forge/projects/:project/cards/:number/move` | Moves a card to a stage, above another card (`before`) or at the end | `cards.move` |
+| `DELETE /forge/projects/:project/cards/:number` | Archives a card | `cards.archive` |
+| `POST /forge/projects/:project/cards/:number/comments`, `DELETE /forge/projects/:project/comments/:id` | Adds a comment; deletes one (its author, or `members.manage`) | `cards.comment` |
+| `GET /forge/my-tasks` | The person's open cards across projects | `cards.read` in each |
+| `GET`, `POST`, `DELETE /forge/mcp-key` | The person's MCP key: whether there is one, a new one (a sudo route, shown once), or none | signed in |
+| `POST /forge/mcp` | Projects as an MCP server, for the key in `X-Forge-Key` (no Fluxer login), in projects where its owner holds `mcp.use` | `mcp.use` |
+| `POST /forge/discord/interactions` | Discord's `/card` (`/cartao`) command, signed by Discord (no Fluxer login), as the Forge HUB user who linked that Discord account | `cards.create` |
 
-New and moved cards are posted to a channel webhook when `FORGE_BOARD_WEBHOOK_URL` is set. The notices wait in the board's file and are tried again until the channel takes them.
+Refusals are `{code, message}`: `unauthorized`, `not_found` (also for a project you can't see), `not_allowed`, `invalid`, `conflict` or `projects_unavailable`. New and moved cards are posted to a channel webhook when `FORGE_BOARD_WEBHOOK_URL` is set; the notices wait in the file and are tried again until the channel takes them.
+
+The first staff board's file is moved into projects on start: if it had cards, they become the project **Chronix** (`chronix`, key `CRX`) with its areas, and the old tables stay as `legacy_cards` and `legacy_areas`. Its members are whoever a Forge admin invites.
 
 ## Set up on an instance
 
@@ -72,12 +85,13 @@ New and moved cards are posted to a channel webhook when `FORGE_BOARD_WEBHOOK_UR
 | `FORGE_PANEL_URL` | none | The panel's loopback URL, such as `http://127.0.0.1:27100`, in place of `FORGE_PANEL_SOCKET` |
 | `FORGE_PANEL_TOKEN` | none | The panel's `hub` service token (`forge-panel-cli service-token issue --service hub`) |
 | `FORGE_PANEL_TOKEN_FILE` | none | A file with that token, in place of `FORGE_PANEL_TOKEN` |
-| `FORGE_BOARD_DB` | none | The board's SQLite file; without it the board routes answer `board_unavailable` |
+| `FORGE_BOARD_DB` | none | The projects' SQLite file; without it the project routes answer `projects_unavailable` |
+| `FORGE_ADMIN_USERS` | none | Forge admins: Forge HUB user ids, separated by commas |
 | `FORGE_PUBLIC_ORIGIN` | none | Forge HUB's public origin, such as `https://forgehub.example.com` (needed with `FORGE_BOARD_DB`) |
-| `FORGE_BOARD_WEBHOOK_URL` | none | A channel webhook for board notices (or `FORGE_BOARD_WEBHOOK_URL_FILE`) |
+| `FORGE_BOARD_WEBHOOK_URL` | none | A channel webhook for card notices (or `FORGE_BOARD_WEBHOOK_URL_FILE`) |
 | `FORGE_DISCORD_APPLICATION_ID`, `FORGE_DISCORD_GUILD_ID`, `FORGE_DISCORD_PUBLIC_KEY` | none | Discord's `/card` command: the application, the team server and the application's public key (all three or none) |
 
-Two one-off commands run in the same image: `node main.mjs board-import <fluxer.sqlite>` copies the Chronix team board's areas and cards once, and `FORGE_DISCORD_BOT_TOKEN=… node main.mjs discord-register` registers the Discord command on the team server.
+A one-off command runs in the same image: `FORGE_DISCORD_BOT_TOKEN=… node main.mjs discord-register` registers the Discord command on the team server (again after an update that changes it).
 
 ## Image
 

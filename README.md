@@ -8,7 +8,7 @@ Live at https://forgehub.rathforge.com (runbook: [deploy/forgehub](./deploy/forg
 
 - Renamed from Fluxer to Forge HUB in the web app, API defaults and admin panel; its logo, colours and images are set in the admin panel.
 - A Forge tab under Explore in the server list (`/channels/@forge`). It asks forge-bridge who the user is and shows the matching screen: link Discord, no staff role, panel not connected, or ready, then the staff tools.
-- [forge-bridge](./forge_bridge/README.md), the service behind the Forge tabs: the staff panel's views (inbox, servers, players) as the person's own panel role, and the staff board.
+- [forge-bridge](./forge_bridge/README.md), the service behind the Forge tabs: the staff panel's views (inbox, servers, players) as the person's own panel role, and projects with their roles, members and boards.
 - Prompts for Fluxer's phone and desktop apps are hidden: Forge HUB is desktop and browser only.
 - Not yet: the desktop app's name, icons and update channel.
 

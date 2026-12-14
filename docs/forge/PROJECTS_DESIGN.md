@@ -27,7 +27,7 @@ Cyberpunk RP, KCD2 RP, and so on. Each has:
 - a board and a docs tree;
 - optionally, a linked Forge HUB server.
 
-**Who can create projects:** Forge admins, a company-level list kept by forge-bridge (seeded with the owner). Forge
+**Who can create projects:** Forge admins, a company-level list in forge-bridge's settings (`FORGE_ADMIN_USERS`). Forge
 admins also see and repair every project, and every change they make is logged like anyone else's.
 
 ## Permissions
@@ -40,7 +40,7 @@ which their leads can rename, change or delete:
 | Lead | everything |
 | Developer | read and edit docs and cards, move and archive cards |
 | Designer | as Developer |
-| QA | read docs, read cards, create cards and comment, move cards to and from Review |
+| QA | read docs and cards, create cards, edit their own, move cards, comment |
 | Viewer | read only |
 
 The permissions:

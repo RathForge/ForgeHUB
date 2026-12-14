@@ -107,6 +107,10 @@ async function forwardedUser(ctx: Context<HonoEnv>, extension: Extension, user: 
 	const connections = await loadExtensionUserConnections(extension, user.id);
 	return {
 		id: user.id.toString(),
+		// Forge HUB: so an extension can show who did what without asking the API back.
+		username: user.username,
+		global_name: user.globalName,
+		avatar: user.avatarHash,
 		flags: user.flags.toString(),
 		locale: user.locale,
 		...forwardedTokenType(ctx.get('authTokenType')),

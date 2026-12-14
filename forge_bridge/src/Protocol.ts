@@ -10,6 +10,10 @@ export interface ForwardedConnection {
 
 export interface ForwardedUser {
 	id: string;
+	/** Forge HUB forwards these (fluxer_api ExtensionRoutes forwardedUser); an older API leaves them out. */
+	username?: string;
+	global_name?: string | null;
+	avatar?: string | null;
 	flags: string;
 	locale: string | null;
 	token_type?: 'session' | 'bearer' | 'bot';
