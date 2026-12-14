@@ -45,6 +45,10 @@ export const Routes = {
 	FORGE_PROJECT_DOCS: '/channels/@forge/p/:slug/docs/:page?',
 	FORGE_PROJECT_SETTINGS: '/channels/@forge/p/:slug/settings/:tab?',
 	FORGE_JOIN: '/channels/@forge/join/:code',
+	// A Forge project's board and docs inside a server's layout. The literal 'projects' keeps them apart from
+	// /channels/:guildId/:channelId/:messageId (channel ids are numbers), and the router tries these first.
+	GUILD_PROJECT: '/channels/:guildId/projects/:slug',
+	GUILD_PROJECT_DOCS: '/channels/:guildId/projects/:slug/docs/:page?',
 	BOOKMARKS: '/bookmarks',
 	MENTIONS: '/mentions',
 	NOTIFICATIONS: '/notifications',

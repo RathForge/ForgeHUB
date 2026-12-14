@@ -184,3 +184,74 @@ export const ACTIVITY_TEXT = {
 	}),
 	loadMore: msg({message: 'Load more', comment: `Button that loads older activity. ${SETTINGS}`}),
 };
+
+const SERVER = `In a project's General settings, the section that links the project to a Forge HUB server (a chat community, not a game server): the server's sidebar then shows the project's Board and Docs. ${SETTINGS}`;
+
+export const SERVER_SETTINGS_TEXT = {
+	title: msg({message: 'Forge HUB server', comment: `Heading of the section. ${SERVER}`}),
+	intro: msg({
+		message:
+			'Link this project to a server: its sidebar then shows the project’s Board and Docs above the channels, to the server’s members who are also in this project. Being in the server doesn’t give access to the project, and the project’s roles don’t change the server’s.',
+		comment: `Intro of the section. ${SERVER}`,
+	}),
+	notLinked: msg({message: 'Not linked to a server.', comment: `Shown when the project has no server. ${SERVER}`}),
+	unknownServer: msg({
+		message: 'A server you aren’t in',
+		comment: `Shown instead of the linked server's name when the person isn't in that server. ${SERVER}`,
+	}),
+	open: msg({
+		message: 'Open',
+		context: 'forge-server',
+		comment: `Button that opens the linked server. ${SERVER}`,
+	}),
+	unlink: msg({
+		message: 'Unlink',
+		context: 'forge-server',
+		comment: `Button that unlinks the project from its server. ${SERVER}`,
+	}),
+	unlinkQuestion: msg({
+		message: 'Its sidebar stops showing this project. Unlink?',
+		comment: `Asked before unlinking the project from its server. ${SERVER}`,
+	}),
+	linkHeading: msg({
+		message: 'Link to a server',
+		comment: `Label of the server picker when the project has no server. ${SERVER}`,
+	}),
+	moveHeading: msg({
+		message: 'Link to another server instead',
+		comment: `Label of the server picker when the project already has a server (a project has at most one). ${SERVER}`,
+	}),
+	pick: msg({message: 'Choose a server', comment: `Placeholder of the server picker. ${SERVER}`}),
+	link: msg({message: 'Link', context: 'forge-server', comment: `Button that links the chosen server. ${SERVER}`}),
+	whoCanLink: msg({
+		message: 'You can link a server you own, or one where you have {manage} or {admin}.',
+		comment: `Help under the server picker. {manage} and {admin} are permission names (Manage Community, Administrator) as the app shows them. ${SERVER}`,
+	}),
+	noServers: msg({
+		message:
+			'You don’t manage any other server. You can link a server you own, or one where you have {manage} or {admin}.',
+		comment: `Shown instead of the picker when the person manages no server. {manage} and {admin} are permission names as the app shows them. ${SERVER}`,
+	}),
+	create: msg({
+		message: 'Create a server for this project',
+		comment: `Button that starts creating a new server for the project. ${SERVER}`,
+	}),
+	createExplain: msg({
+		message:
+			'This creates a new server named “{name}”, with you as its owner, and links this project to it. You can rename it and set up its channels and roles afterwards.',
+		comment: `Shown before the person confirms creating a server. {name} is the project's name, used as the server's name. ${SERVER}`,
+	}),
+	createConfirm: msg({
+		message: 'Create and link',
+		comment: `Button that creates the server and links the project to it. ${SERVER}`,
+	}),
+	createFailed: msg({
+		message: 'The server couldn’t be created.',
+		comment: `Error when creating the server failed without an explanation. ${SERVER}`,
+	}),
+	createdNotLinked: msg({
+		message:
+			'The server “{name}” was created, but the project couldn’t be linked to it: {reason} Choose it above to try again.',
+		comment: `Error when the server was created but linking failed. {name} is the server's name; {reason} is the explanation, a sentence. ${SERVER}`,
+	}),
+};

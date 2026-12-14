@@ -11,6 +11,7 @@ import {
 import {can, type ProjectFields, validateProjectFields} from '@app/features/forge/projects/ProjectHelpers';
 import ProjectStore from '@app/features/forge/projects/ProjectStore';
 import type {ProjectDetail} from '@app/features/forge/projects/ProjectTypes';
+import {ServerSection} from '@app/features/forge/projects/settings/ServerSection';
 import styles from '@app/features/forge/projects/settings/Settings.module.css';
 import {ErrorText, ReadOnlyNote, useAction} from '@app/features/forge/projects/settings/SettingsParts';
 import {SETTINGS_TEXT} from '@app/features/forge/projects/settings/SettingsText';
@@ -59,36 +60,39 @@ export const GeneralTab = observer(function GeneralTab({detail}: {detail: Projec
 		});
 	};
 	return (
-		<form className={styles.tab} onSubmit={save} noValidate data-flx="forge.projects.settings.general-tab.tab.save">
-			{readOnly && <ReadOnlyNote data-flx="forge.projects.settings.general-tab.read-only-note" />}
-			<ProjectFieldsForm
-				draft={draft}
-				onChange={(update) => {
-					setSaved(false);
-					setDraft(update);
-				}}
-				readOnly={readOnly}
-				slugNote={i18n._(SETTINGS_TEXT.slugNote)}
-				data-flx="forge.projects.settings.general-tab.project-fields-form.set-saved"
-			/>
-			<ErrorText error={error} data-flx="forge.projects.settings.general-tab.error-text" />
-			{!readOnly && (
-				<div className={styles.actions} data-flx="forge.projects.settings.general-tab.actions">
-					<Button
-						variant="primary"
-						type="submit"
-						submitting={busy === 'save'}
-						data-flx="forge.projects.settings.general-tab.button.submit"
-					>
-						{i18n._(SETTINGS_TEXT.save)}
-					</Button>
-					{saved && (
-						<span className={styles.muted} data-flx="forge.projects.settings.general-tab.muted">
-							{i18n._(SETTINGS_TEXT.saved)}
-						</span>
-					)}
-				</div>
-			)}
-		</form>
+		<div className={styles.tab} data-flx="forge.projects.settings.general-tab.tab">
+			<form className={styles.tab} onSubmit={save} noValidate data-flx="forge.projects.settings.general-tab.tab.save">
+				{readOnly && <ReadOnlyNote data-flx="forge.projects.settings.general-tab.read-only-note" />}
+				<ProjectFieldsForm
+					draft={draft}
+					onChange={(update) => {
+						setSaved(false);
+						setDraft(update);
+					}}
+					readOnly={readOnly}
+					slugNote={i18n._(SETTINGS_TEXT.slugNote)}
+					data-flx="forge.projects.settings.general-tab.project-fields-form.set-saved"
+				/>
+				<ErrorText error={error} data-flx="forge.projects.settings.general-tab.error-text" />
+				{!readOnly && (
+					<div className={styles.actions} data-flx="forge.projects.settings.general-tab.actions">
+						<Button
+							variant="primary"
+							type="submit"
+							submitting={busy === 'save'}
+							data-flx="forge.projects.settings.general-tab.button.submit"
+						>
+							{i18n._(SETTINGS_TEXT.save)}
+						</Button>
+						{saved && (
+							<span className={styles.muted} data-flx="forge.projects.settings.general-tab.muted">
+								{i18n._(SETTINGS_TEXT.saved)}
+							</span>
+						)}
+					</div>
+				)}
+			</form>
+			<ServerSection detail={detail} data-flx="forge.projects.settings.general-tab.server-section" />
+		</div>
 	);
 });

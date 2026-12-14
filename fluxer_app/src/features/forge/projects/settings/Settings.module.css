@@ -306,3 +306,40 @@
 		padding-inline: 0.875rem;
 	}
 }
+
+/* General: the Forge HUB server linked to the project. */
+
+.server {
+	display: inline-flex;
+	min-width: 0;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.serverName {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 600;
+}
+
+.picker {
+	flex: 1;
+	min-width: 14rem;
+	max-width: 24rem;
+}
+
+.createPanel {
+	display: flex;
+	flex-direction: column;
+	gap: 0.625rem;
+	border: 1px solid var(--background-modifier-accent);
+	border-radius: var(--radius-md, 6px);
+	padding: 0.75rem;
+}
+
+.panelText {
+	margin: 0;
+	font-size: 0.875rem;
+	color: var(--text-primary);
+}

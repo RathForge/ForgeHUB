@@ -23,6 +23,13 @@ import {DMLayout} from '@app/features/channel/components/direct_message/DirectMe
 import Channels from '@app/features/channel/state/Channels';
 import FavoritesRollout from '@app/features/favorites/state/FavoritesRollout';
 import {ForgeLayout} from '@app/features/forge/components/ForgeLayout';
+import {GuildProjectPage} from '@app/features/forge/components/GuildProjectPage';
+import {
+	FORGE_PLACE,
+	guildProjectRouteOf,
+	isSnowflake,
+	projectSectionPath,
+} from '@app/features/forge/projects/ProjectPlace';
 import GatewaySessions from '@app/features/gateway/transport/GatewaySessionPool';
 import * as InboxCommands from '@app/features/inbox/commands/InboxCommands';
 import type {InboxTab} from '@app/features/inbox/state/Inbox';
@@ -33,8 +40,8 @@ import * as RouterUtils from '@app/features/navigation/utils/RouterUtils';
 import {createNamedLoadableComponent} from '@app/features/platform/components/loadable/LoadableComponent';
 import {createRoute} from '@app/features/platform/components/router/RouterBuilder';
 import {notFound} from '@app/features/platform/components/router/RouterErrors';
-import {useParams} from '@app/features/platform/components/router/RouterReact';
-import {Redirect} from '@app/features/platform/components/router/RouterTypes';
+import {useLocation, useParams} from '@app/features/platform/components/router/RouterReact';
+import {type NotFound, Redirect, type RouteContext} from '@app/features/platform/components/router/RouterTypes';
 import SessionManager from '@app/features/platform/state/AuthSession';
 import ThreadGuilds from '@app/features/threads/state/ThreadGuilds';
 import MobileLayout from '@app/features/ui/state/MobileLayout';
@@ -478,6 +485,42 @@ const messageRoute = createRoute({
 		</ChannelLayout>
 	),
 });
+// A Forge project's board or docs in a server's layout. Only under a real guild id; on a phone, where a server's
+// layout shows only its channels, the same view opens on the Forge tab.
+function guildProjectEnter(ctx: RouteContext): Redirect | NotFound | undefined {
+	if (!isSnowflake(ctx.params.guildId ?? '')) return notFound();
+	const route = guildProjectRouteOf(ctx.url.pathname);
+	if (!route) return notFound();
+	if (MobileLayout.enabled) return new Redirect(projectSectionPath(FORGE_PLACE, route.slug, route.section));
+	return undefined;
+}
+const GuildProjectRoutePage = observer(() => {
+	const route = guildProjectRouteOf(useLocation().pathname);
+	if (!route) return <NotFoundPage data-flx="app.router.app-routes.guild-project-not-found-page" />;
+	return (
+		<GuildProjectPage
+			key={`${route.guildId}:${route.slug}`}
+			guildId={route.guildId}
+			slug={route.slug}
+			section={route.section}
+			data-flx="app.router.app-routes.guild-project-page"
+		/>
+	);
+});
+const guildProjectRoute = createRoute({
+	getParentRoute: () => channelsRoute,
+	id: 'guildProject',
+	path: Routes.GUILD_PROJECT,
+	onEnter: guildProjectEnter,
+	component: () => <GuildProjectRoutePage data-flx="app.router.app-routes.guild-project-route-page" />,
+});
+const guildProjectDocsRoute = createRoute({
+	getParentRoute: () => channelsRoute,
+	id: 'guildProjectDocs',
+	path: Routes.GUILD_PROJECT_DOCS,
+	onEnter: guildProjectEnter,
+	component: () => <GuildProjectRoutePage data-flx="app.router.app-routes.guild-project-route-page--docs" />,
+});
 const ThreadPanelRoutePage = observer(() => {
 	const {guildId} = useParams() as {guildId?: string};
 	if (GatewaySessions.foregroundConnection.isReady && !ThreadGuilds.isActive(guildId)) {
@@ -526,6 +569,12 @@ export const appRouteTree = appLayoutRoute.addChildren([
 		legacyPlutoniumRoute,
 		operatorPassRoute,
 		favoritesRoute.addChildren([favoritesChannelRoute]),
-		channelsRoute.addChildren([membersRoute, rolesRoute, channelRoute.addChildren([messageRoute, threadPanelRoute])]),
+		channelsRoute.addChildren([
+			membersRoute,
+			rolesRoute,
+			guildProjectRoute,
+			guildProjectDocsRoute,
+			channelRoute.addChildren([messageRoute, threadPanelRoute]),
+		]),
 	]),
 ]);

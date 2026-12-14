@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import {type ForgeFailure, fetchProjects, forgeFailureOf} from '@app/features/forge/projects/ProjectCommands';
+import {isProjectsUnavailable} from '@app/features/forge/projects/ProjectPlace';
 import type {Person, ProjectSummary} from '@app/features/forge/projects/ProjectTypes';
 import type {LoadState} from '@app/features/forge/staff/StaffHelpers';
 import {VisiblePoller} from '@app/features/forge/staff/StaffPolling';
@@ -11,7 +12,10 @@ const logger = new Logger('ForgeProjects');
 
 const POLL_MS = 60_000;
 
-/** The projects the signed-in person can see, for the Forge sidebar and every project view's permissions. */
+/**
+ * The projects the signed-in person can see, for the Forge sidebar, every project view's permissions and the
+ * projects a server's sidebar shows (by their guild_id).
+ */
 class ProjectsStore {
 	state: LoadState = 'idle';
 	me: Person | null = null;
@@ -19,11 +23,24 @@ class ProjectsStore {
 	projects: Array<ProjectSummary> = [];
 	failure: ForgeFailure | null = null;
 
-	private readonly poller = new VisiblePoller(() => void this.refresh(), POLL_MS);
+	private readonly poller = new VisiblePoller(() => this.poll(), POLL_MS);
 	private sequence = 0;
+	/** When the last answer (or failure) came, in ms; 0 before the first. */
+	private answeredAt = 0;
+	/** How many Forge tab views are watching (against a server's sidebar, which watches in the background). */
+	private foreground = 0;
 
 	constructor() {
-		makeAutoObservable<ProjectsStore, 'poller' | 'sequence'>(this, {poller: false, sequence: false}, {autoBind: true});
+		makeAutoObservable<ProjectsStore, 'poller' | 'sequence' | 'answeredAt' | 'foreground'>(
+			this,
+			{poller: false, sequence: false, answeredAt: false, foreground: false},
+			{autoBind: true},
+		);
+	}
+
+	/** This instance has no projects (the bridge isn't set up for them): nothing to show outside the Forge tab. */
+	get unavailable(): boolean {
+		return this.state !== 'ready' && isProjectsUnavailable(this.failure);
 	}
 
 	get meId(): string | null {
@@ -45,6 +62,7 @@ class ProjectsStore {
 			const response = await fetchProjects();
 			if (sequence !== this.sequence) return;
 			runInAction(() => {
+				this.answeredAt = Date.now();
 				this.me = response.me;
 				this.forgeAdmin = response.forge_admin;
 				this.projects = response.projects;
@@ -55,6 +73,7 @@ class ProjectsStore {
 			if (sequence !== this.sequence) return;
 			logger.warn('Projects refresh failed', error);
 			runInAction(() => {
+				this.answeredAt = Date.now();
 				this.failure = forgeFailureOf(error);
 				if (this.state !== 'ready') this.state = 'error';
 			});
@@ -73,9 +92,36 @@ class ProjectsStore {
 		this.projects = this.projects.filter((project) => project.slug !== slug);
 	}
 
-	/** Starts polling while the page is visible; returns the matching stop. */
+	/** For the Forge tab: refreshes now, then polls while the page is visible; returns the matching stop. */
 	watch(): () => void {
-		return this.poller.watch();
+		this.foreground++;
+		// Asked now even when a server's sidebar already keeps the timer running.
+		const stop = this.poller.watch(false);
+		if (this.foreground === 1) void this.refresh();
+		let stopped = false;
+		return () => {
+			if (stopped) return;
+			stopped = true;
+			this.foreground--;
+			stop();
+		};
+	}
+
+	/**
+	 * For a server's sidebar, mounted again on every server the person opens: loads the list the first time, or when
+	 * its last answer is older than a poll, then polls with the Forge tab's timer. Moving between servers asks nothing.
+	 */
+	watchInBackground(): () => void {
+		const stop = this.poller.watch(false);
+		const stale = Date.now() - this.answeredAt >= POLL_MS;
+		if (this.state === 'idle' || (this.state !== 'loading' && stale && !this.unavailable)) void this.refresh();
+		return stop;
+	}
+
+	/** A poll asks again, except outside the Forge tab on an instance without projects. */
+	private poll(): void {
+		if (this.foreground === 0 && this.unavailable) return;
+		void this.refresh();
 	}
 }
 

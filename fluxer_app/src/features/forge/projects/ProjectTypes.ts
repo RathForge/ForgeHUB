@@ -77,7 +77,7 @@ export interface ProjectSummary {
 	key: string;
 	/** #rrggbb */
 	color: string;
-	/** The Forge HUB server (guild id) it is linked to; used from phase 3. */
+	/** The Forge HUB server (guild id) whose sidebar shows its board and docs, or null. */
 	guild_id: string | null;
 	members: number;
 	/** What the person asking may do here. A Forge admin holds every permission. */

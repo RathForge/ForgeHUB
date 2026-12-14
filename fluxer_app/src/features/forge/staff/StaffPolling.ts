@@ -13,11 +13,11 @@ export class VisiblePoller {
 		private readonly intervalMs: number,
 	) {}
 
-	/** Starts polling; returns the matching stop. */
-	watch(): () => void {
+	/** Starts polling; returns the matching stop. With `refreshNow` false, the first watch waits for the timer. */
+	watch(refreshNow = true): () => void {
 		this.watchers++;
 		if (this.watchers === 1) {
-			this.refresh();
+			if (refreshNow) this.refresh();
 			this.timer = setInterval(this.pollIfVisible, this.intervalMs);
 			document.addEventListener('visibilitychange', this.pollIfVisible);
 		}

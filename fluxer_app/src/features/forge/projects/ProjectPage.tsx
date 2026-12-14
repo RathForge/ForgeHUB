@@ -1,11 +1,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import {ForgeBoard} from '@app/features/forge/board/ForgeBoard';
-import {openForgeView} from '@app/features/forge/components/ForgeNavigation';
+import {openForgeView, openProjectSection, useProjectPlace} from '@app/features/forge/components/ForgeNavigation';
 import {DocsPage} from '@app/features/forge/docs/DocsPage';
 import {DOCS_TEXT} from '@app/features/forge/docs/DocsText';
-import type {ForgeView, SettingsTab} from '@app/features/forge/projects/ProjectHelpers';
 import {ColorDot, ForgeError, ForgeLoading} from '@app/features/forge/projects/ProjectParts';
+import {FORGE_PLACE, type ProjectSection} from '@app/features/forge/projects/ProjectPlace';
 import ProjectStore from '@app/features/forge/projects/ProjectStore';
 import styles from '@app/features/forge/projects/Projects.module.css';
 import ProjectsStore from '@app/features/forge/projects/ProjectsStore';
@@ -20,11 +20,7 @@ import {observer} from 'mobx-react-lite';
 import type React from 'react';
 import {useEffect} from 'react';
 
-/** What a project's page shows under its header: the board, its docs (and the open page), or its settings. */
-export type ProjectSection =
-	| {kind: 'board'}
-	| {kind: 'docs'; page: string | null}
-	| {kind: 'settings'; tab: SettingsTab};
+export type {ProjectSection} from '@app/features/forge/projects/ProjectPlace';
 
 const ProjectHeader = observer(function ProjectHeader({
 	slug,
@@ -34,31 +30,33 @@ const ProjectHeader = observer(function ProjectHeader({
 	section: ProjectSection['kind'];
 }) {
 	const {i18n} = useLingui();
+	// In a server's sidebar, Board and Docs stay in the server; Settings always open on the Forge tab.
+	const place = useProjectPlace();
 	const project = ProjectStore.detail?.project ?? ProjectsStore.summary(slug);
 	if (!project) return null;
-	const tabs: Array<{id: ProjectSection['kind']; label: string; icon: React.ReactNode; view: ForgeView}> = [
+	const tabs: Array<{id: ProjectSection['kind']; label: string; icon: React.ReactNode; target: ProjectSection}> = [
 		{
 			id: 'board',
 			label: i18n._(PROJECT_TEXT.board),
 			icon: <KanbanIcon size={16} data-flx="forge.projects.project-page.project-header.kanban-icon" />,
-			view: {kind: 'project', slug},
+			target: {kind: 'board'},
 		},
 		{
 			id: 'docs',
 			label: i18n._(DOCS_TEXT.tab),
 			icon: <FilesIcon size={16} data-flx="forge.projects.project-page.project-header.files-icon" />,
-			view: {kind: 'docs', slug, page: null},
+			target: {kind: 'docs', page: null},
 		},
 		{
 			id: 'settings',
 			label: i18n._(PROJECT_TEXT.settings),
 			icon: <GearIcon size={16} data-flx="forge.projects.project-page.project-header.gear-icon" />,
-			view: {kind: 'settings', slug, tab: 'general'},
+			target: {kind: 'settings', tab: 'general'},
 		},
 	];
 	return (
 		<header className={styles.projectHeader} data-flx="forge.projects.project-page.project-header.project-header">
-			{MobileLayout.enabled && (
+			{MobileLayout.enabled && place.kind === 'forge' && (
 				<Button
 					variant="ghost"
 					small
@@ -87,7 +85,7 @@ const ProjectHeader = observer(function ProjectHeader({
 						type="button"
 						className={clsx(styles.viewTab, tab.id === section && styles.viewTabSelected)}
 						aria-current={tab.id === section ? 'page' : undefined}
-						onClick={() => openForgeView(tab.view)}
+						onClick={() => openProjectSection(slug, tab.target, 'push', tab.id === 'settings' ? FORGE_PLACE : place)}
 						data-flx="forge.projects.project-page.project-header.view-tab.open-forge-view.button"
 					>
 						{tab.icon}
@@ -99,7 +97,10 @@ const ProjectHeader = observer(function ProjectHeader({
 	);
 });
 
-/** /channels/@forge/p/:slug (the board), /channels/@forge/p/:slug/docs[/:page] and /channels/@forge/p/:slug/settings/:tab. */
+/**
+ * /channels/@forge/p/:slug (the board), /channels/@forge/p/:slug/docs[/:page] and /channels/@forge/p/:slug/settings/:tab;
+ * also the board and docs in a server's layout, /channels/:guildId/projects/:slug[/docs[/:page]] (GuildProjectPage).
+ */
 export const ProjectPage = observer(function ProjectPage({slug, section}: {slug: string; section: ProjectSection}) {
 	useEffect(() => ProjectStore.watch(slug), [slug]);
 	const ready = ProjectStore.slug === slug && ProjectStore.detail != null;

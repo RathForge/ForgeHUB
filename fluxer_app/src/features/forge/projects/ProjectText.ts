@@ -321,3 +321,37 @@ export const PERMISSION_TEXT: Record<Permission, {name: MessageDescriptor; descr
 		}),
 	},
 };
+
+const SERVER_SIDEBAR = `In a Forge HUB server's channel sidebar, above the channels: the projects linked to the server, each with its Board and Docs. A server is a chat community. ${PROJECTS}`;
+
+export const GUILD_PROJECT_TEXT = {
+	heading: msg({
+		message: 'Projects',
+		context: 'forge-server-sidebar',
+		comment: `Accessible label of the block that lists the server's projects. ${SERVER_SIDEBAR}`,
+	}),
+	project: msg({
+		message: '{name}, project',
+		comment: `Accessible label of a project's row, which shows or hides its Board and Docs. {name} is the project's name. ${SERVER_SIDEBAR}`,
+	}),
+	board: msg({
+		message: '{name} board',
+		comment: `Accessible label of the row that opens a project's Kanban board. {name} is the project's name. ${SERVER_SIDEBAR}`,
+	}),
+	docs: msg({
+		message: '{name} docs',
+		comment: `Accessible label of the row that opens a project's docs (its pages). {name} is the project's name. ${SERVER_SIDEBAR}`,
+	}),
+	unavailableTitle: msg({
+		message: 'This project isn’t available here',
+		comment: `Title shown when a server's address leads to a project that isn't linked to that server, or that the person can't see. ${SERVER_SIDEBAR}`,
+	}),
+	unavailableBody: msg({
+		message: 'It isn’t linked to this server any more, or you don’t have access to it.',
+		comment: `Body under "This project isn't available here". ${SERVER_SIDEBAR}`,
+	}),
+	backToServer: msg({
+		message: 'Back to the server',
+		comment: `Button under "This project isn't available here" that opens the server's channels. ${SERVER_SIDEBAR}`,
+	}),
+};

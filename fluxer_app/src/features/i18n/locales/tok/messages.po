@@ -2338,9 +2338,17 @@ msgstr ""
 msgid "{name} and {count, plural, one {# other} other {# others}} are waiting"
 msgstr ""
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "{name} board"
+msgstr ""
+
 #. Default name for a role created by duplicating another role in the community roles settings tab. {name} is the source role name; translate the whole label so "copy" can move or inflect as the language needs.
 #: src/features/guild/components/modals/guild_tabs/GuildRolesTab.tsx
 msgid "{name} copy"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "{name} docs"
 msgstr ""
 
 #. Shown under the channel name before joining a live stage when one person is on stage.
@@ -2390,6 +2398,10 @@ msgstr ""
 #. Accessible label of the tile of someone on stage whose mic is off. The placeholder is the display name.
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "{name}, on stage, muted"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "{name}, project"
 msgstr ""
 
 #. Time window preset label for a single-hour interval. The number is interpolated.
@@ -3790,6 +3802,10 @@ msgstr ""
 #. Plutonium page list item for per-community profiles.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "A separate profile for each community"
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "A server you aren’t in"
 msgstr ""
 
 #. Where the symbol branding image appears and the recommended format, in the setup wizard. size is a file size such as 10 MB.
@@ -7334,6 +7350,10 @@ msgstr ""
 msgid "Back to the results"
 msgstr ""
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Back to the server"
+msgstr ""
+
 #. Tooltip / aria label on the back button that returns from the call view to the voice channel view.
 #: src/features/voice/components/VoiceCallView.tsx
 msgid "Back to voice channel"
@@ -9874,6 +9894,10 @@ msgstr ""
 
 #: src/features/forge/board/BoardText.ts
 msgid "Choose a PNG, JPEG or WebP image of up to 12 MB."
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Choose a server"
 msgstr ""
 
 #: src/features/forge/board/BoardText.ts
@@ -13441,6 +13465,10 @@ msgstr ""
 msgid "Create a recovery kit to reset a forgotten password"
 msgstr ""
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Create a server for this project"
+msgstr ""
+
 #. Button that creates the administrator account in the setup wizard.
 #. Generic authentication action label for starting or submitting account creation.
 #: src/features/app/components/setup/SetupAccountStep.tsx
@@ -13464,6 +13492,10 @@ msgstr ""
 
 #: src/features/auth/flow/GiftHeader.tsx
 msgid "Create an account to claim your gift"
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Create and link"
 msgstr ""
 
 #. Settings search entry description. One-line summary of what the settings search entry controls.
@@ -19659,6 +19691,10 @@ msgstr ""
 msgid "Forge couldn’t reach the staff panel. Try again in a moment."
 msgstr ""
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Forge HUB server"
+msgstr ""
+
 #: src/features/forge/components/StaffStatus.tsx
 msgid "Forge isn’t connected to the staff panel yet"
 msgstr ""
@@ -23114,6 +23150,10 @@ msgstr ""
 msgid "It goes in last, with every page inside it."
 msgstr ""
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "It isn’t linked to this server any more, or you don’t have access to it."
+msgstr ""
+
 #. Body of the error modal shown when a custom emoji was already deleted.
 #: src/features/emoji/components/emojis/EmojiListItem.tsx
 msgid "It looks like it was already deleted."
@@ -23161,6 +23201,10 @@ msgstr ""
 #. Country name. EU member state in the illegal-content report country dropdown.
 #: src/features/moderation/components/report/OptionDescriptors.ts
 msgid "Italy"
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Its sidebar stops showing this project. Unlink?"
 msgstr ""
 
 #. Short label in the language and locale names. Keep it concise.
@@ -24251,6 +24295,11 @@ msgctxt "forge-card"
 msgid "Link"
 msgstr ""
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgctxt "forge-server"
+msgid "Link"
+msgstr ""
+
 #. Channel type chip label for a mature-content linked external channel.
 #: src/features/channel/utils/ChannelUtils.tsx
 msgid "Link (mature)"
@@ -24370,6 +24419,18 @@ msgstr ""
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/AccessibilityIndex.ts
 msgid "Link styling"
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Link this project to a server: its sidebar then shows the project’s Board and Docs above the channels, to the server’s members who are also in this project. Being in the server doesn’t give access to the project, and the project’s roles don’t change the server’s."
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Link to a server"
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Link to another server instead"
 msgstr ""
 
 #. Title of the alert shown when clicking an internal link that is not available to the current account.
@@ -28606,6 +28667,10 @@ msgstr ""
 msgid "Not found"
 msgstr ""
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Not linked to a server."
+msgstr ""
+
 #. Status in the Operators' wall settings when the account chose not to be listed or has not chosen a name.
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassWallSettings.tsx
 msgid "Not listed."
@@ -29367,6 +29432,11 @@ msgstr ""
 #: src/features/forge/board/BoardText.ts
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 #: src/features/user/components/modals/tabs/advanced_settings_tab/AdvancedSettingRow.tsx
+msgid "Open"
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgctxt "forge-server"
 msgid "Open"
 msgstr ""
 
@@ -32338,6 +32408,11 @@ msgstr ""
 
 #: src/features/forge/projects/ProjectText.ts
 msgctxt "forge-home"
+msgid "Projects"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgctxt "forge-server-sidebar"
 msgid "Projects"
 msgstr ""
 
@@ -42045,6 +42120,14 @@ msgstr ""
 msgid "The seller is Fluxer Platform AB (reg. no. 559537-3993), a Swedish company with its registered seat in Haninge. Write to us at {OPERATOR_PASS_SELLER_ADDRESS}, call {sellerPhone} or email {SUPPORT_EMAIL}."
 msgstr "jan esun li kulupu Fluxer Platform AB (nanpa 559537-3993). kulupu ni li tan ma Swensa li jo e tomo lawa lon ma Haninge. o sitelen tawa mi lon {OPERATOR_PASS_SELLER_ADDRESS}, o toki tawa mi kepeken nanpa {sellerPhone}, anu o pana e lipu kon tawa {SUPPORT_EMAIL}."
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "The server “{name}” was created, but the project couldn’t be linked to it: {reason} Choose it above to try again."
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "The server couldn’t be created."
+msgstr ""
+
 #: src/features/forge/staff/StaffText.ts
 msgid "The servers couldn’t load"
 msgstr ""
@@ -42840,6 +42923,10 @@ msgstr ""
 msgid "This conversation is no longer available."
 msgstr ""
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "This creates a new server named “{name}”, with you as its owner, and links this project to it. You can rename it and set up its channels and roles afterwards."
+msgstr ""
+
 #. Problem shown in the quick CSS editor on a line with a CSS syntax error.
 #: src/features/theme_settings/editor/CssLint.ts
 msgid "This CSS can't be parsed."
@@ -43431,6 +43518,10 @@ msgstr ""
 #. Toast shown when someone picks more than one answer on a poll that allows one.
 #: src/features/messaging/commands/PollCommands.tsx
 msgid "This poll only allows one answer."
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "This project isn’t available here"
 msgstr ""
 
 #: src/features/app/components/dialogs/components/plutonium/RefundsSection.tsx
@@ -45457,6 +45548,11 @@ msgstr ""
 #: src/features/theme_settings/components/QuickCssFiles.tsx
 #: src/features/theme_settings/components/ThemeDetailsModal.tsx
 #: src/features/theme_settings/components/YourThemesSection.tsx
+msgid "Unlink"
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgctxt "forge-server"
 msgid "Unlink"
 msgstr ""
 
@@ -49291,6 +49387,10 @@ msgstr ""
 msgid "You can join now and wait."
 msgstr ""
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "You can link a server you own, or one where you have {manage} or {admin}."
+msgstr ""
+
 #: src/features/premium/components/pages/PremiumCallbackPage.tsx
 msgid "You can now close this tab and return to the app."
 msgstr ""
@@ -49710,6 +49810,10 @@ msgstr ""
 
 #: src/features/forge/projects/settings/SettingsText.ts
 msgid "You don’t hold this permission, so you can’t grant or take it away."
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "You don’t manage any other server. You can link a server you own, or one where you have {manage} or {admin}."
 msgstr ""
 
 #. Sentence in the dialog that withdraws from one Operator Pass. The certificate page is the page for this pass in the Operator certificate PDF. "Withdraw" means using the consumer right of withdrawal on an Operator Pass purchase for a full refund, before the certificate is delivered or, where the law keeps the right after delivery such as in Brazil, within the days it gives. Never a word for taking money out.

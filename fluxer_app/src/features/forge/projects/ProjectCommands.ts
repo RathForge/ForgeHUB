@@ -39,6 +39,19 @@ export async function updateProject(slug: string, changes: Partial<ProjectFields
 	return (await http.patch<ProjectDetail>(projectPath(slug), {body: changes})).body;
 }
 
+/**
+ * Links the project to a Forge HUB server (replacing any other link): its sidebar then shows the project's board and
+ * docs. Needs project.settings here, and owning the server or holding Manage Server or Administrator there.
+ */
+export async function linkProjectServer(slug: string, guildId: string): Promise<ProjectDetail> {
+	return (await http.put<ProjectDetail>(`${projectPath(slug)}/server/${encodeURIComponent(guildId)}`, {body: {}})).body;
+}
+
+/** Unlinks the project from its server (project.settings). */
+export async function unlinkProjectServer(slug: string): Promise<ProjectDetail> {
+	return (await http.delete<ProjectDetail>(`${projectPath(slug)}/server`)).body;
+}
+
 /** The whole list: a stage without id is new, a stage left out is deleted. */
 export async function saveStages(
 	slug: string,

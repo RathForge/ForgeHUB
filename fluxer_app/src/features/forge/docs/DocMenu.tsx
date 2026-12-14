@@ -7,7 +7,7 @@ import {
 	openNewPageModal,
 	openRenameModal,
 } from '@app/features/forge/docs/DocDialogs';
-import {pageHref} from '@app/features/forge/docs/DocNavigation';
+import {sharedPageHref} from '@app/features/forge/docs/DocNavigation';
 import DocsStore from '@app/features/forge/docs/DocsStore';
 import {PAGE_TEXT} from '@app/features/forge/docs/DocsText';
 import type {PageAccess, PageNode} from '@app/features/forge/docs/DocTypes';
@@ -104,7 +104,9 @@ export function openPageMenu(
 					)}
 					<MenuItem
 						icon={icon(LinkIcon)}
-						onClick={run(() => void TextCopyCommands.copy(i18n, `${window.location.origin}${pageHref(slug, page.id)}`))}
+						onClick={run(
+							() => void TextCopyCommands.copy(i18n, `${window.location.origin}${sharedPageHref(slug, page.id)}`),
+						)}
 						data-flx="forge.docs.doc-menu.open-page-menu.menu-item.copy-link"
 					>
 						{i18n._(PAGE_TEXT.copyLink)}
