@@ -12,38 +12,20 @@
 	color: var(--text-primary);
 }
 
-.status {
+.bar {
 	display: flex;
-	flex: 1;
-	flex-direction: column;
+	flex-wrap: wrap;
 	align-items: center;
-	justify-content: center;
+	justify-content: space-between;
 	gap: 0.75rem;
-	padding: 2rem;
-	text-align: center;
-	color: var(--text-secondary);
-}
-
-.statusTitle {
-	margin: 0;
-	font-size: 1.125rem;
-	font-weight: 700;
-	color: var(--text-primary);
-}
-
-.statusBody {
-	margin: 0;
-	max-width: 28rem;
-	font-size: 0.9375rem;
 }
 
 .areas {
 	display: flex;
+	flex: 1 1 auto;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.375rem;
-	padding-bottom: 0.75rem;
-	border-bottom: 1px solid var(--background-modifier-accent);
 }
 
 .areaTab {
@@ -69,31 +51,6 @@
 	color: var(--brand-primary-fill, #fff);
 }
 
-.areaAdd {
-	border-style: dashed;
-}
-
-.bar {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 0.75rem;
-}
-
-.barTitle {
-	margin: 0;
-	font-size: 1.375rem;
-	font-weight: 700;
-	overflow-wrap: anywhere;
-}
-
-.barActions {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.5rem;
-}
-
 .controls {
 	display: flex;
 	flex-wrap: wrap;
@@ -106,8 +63,8 @@
 	max-width: 24rem;
 }
 
-.priorityFilter {
-	flex: 0 1 12rem;
+.filter {
+	flex: 0 1 11rem;
 	min-width: 9rem;
 }
 
@@ -125,7 +82,7 @@
 
 .lanes {
 	display: grid;
-	grid-template-columns: repeat(5, minmax(13rem, 1fr));
+	grid-template-columns: repeat(var(--lane-count, 5), minmax(15rem, 1fr));
 	gap: 0.75rem;
 	align-items: start;
 	overflow-x: auto;
@@ -156,8 +113,6 @@
 
 .laneDropTarget {
 	background: var(--background-modifier-hover);
-	outline: 2px dashed var(--lane-color);
-	outline-offset: -2px;
 }
 
 .laneHeading {
@@ -168,6 +123,7 @@
 	margin: 0;
 	font-size: 0.9375rem;
 	font-weight: 600;
+	overflow-wrap: anywhere;
 }
 
 .laneCount {
@@ -186,6 +142,20 @@
 	display: flex;
 	flex-direction: column;
 	gap: 0.5rem;
+	min-height: 2rem;
+}
+
+.tileSlot {
+	display: flex;
+	flex-direction: column;
+	gap: 0.375rem;
+}
+
+.dropLine {
+	display: block;
+	height: 3px;
+	border-radius: 2px;
+	background: var(--lane-color);
 }
 
 .laneAdd {
@@ -206,7 +176,7 @@
 .tile {
 	display: flex;
 	flex-direction: column;
-	gap: 0.25rem;
+	gap: 0.375rem;
 	border: 1px solid var(--background-modifier-accent);
 	border-radius: var(--radius-md, 6px);
 	background: var(--background-primary);
@@ -229,14 +199,43 @@
 	opacity: 0.5;
 }
 
-.lanesList .tile {
-	padding: 0.5rem 0.75rem;
+.tileBlocked {
+	border-inline-start: 3px solid var(--status-danger);
 }
 
-.tileArea {
+.tileTop {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.375rem;
 	font-size: 0.75rem;
+}
+
+.typeIcon {
+	flex: none;
+	color: var(--text-secondary);
+}
+
+.typeIcon[data-type='bug'] {
+	color: var(--status-danger);
+}
+
+.typeIcon[data-type='feature'] {
+	color: var(--brand-primary);
+}
+
+.tileRef {
+	font-family: var(--font-mono, monospace);
 	font-weight: 600;
-	color: var(--lane-color);
+	color: var(--text-secondary);
+}
+
+.areaChip {
+	border-radius: var(--radius-full, 999px);
+	background: color-mix(in srgb, var(--lane-color) 22%, transparent);
+	padding: 0 0.5rem;
+	font-weight: 600;
+	color: var(--text-primary);
 }
 
 .tileTitle {
@@ -245,23 +244,46 @@
 	color: var(--text-primary);
 }
 
-.tileMeta {
-	font-size: 0.8125rem;
+.tileFoot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.375rem;
+	font-size: 0.75rem;
 	color: var(--text-secondary);
 }
 
-.badges {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 0.25rem;
-	margin-top: 0.125rem;
+.serverCode {
+	border: 1px solid var(--background-modifier-accent);
+	border-radius: var(--radius-sm, 4px);
+	padding: 0 0.3125rem;
+	font-family: var(--font-mono, monospace);
+	font-weight: 600;
+}
+
+.meta {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.1875rem;
+}
+
+.metaOverdue {
+	color: var(--status-danger);
+	font-weight: 600;
+}
+
+.tileAssignee {
+	display: inline-flex;
+	margin-inline-start: auto;
 }
 
 .badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.1875rem;
 	border-radius: var(--radius-sm, 4px);
 	background: var(--background-modifier-hover);
 	padding: 0.0625rem 0.375rem;
-	font-size: 0.75rem;
 	color: var(--text-secondary);
 }
 
@@ -275,15 +297,20 @@
 	color: #1f1300;
 }
 
+.badgeBlocked {
+	color: var(--status-danger);
+	font-weight: 600;
+}
+
 .progress {
 	height: 4px;
-	margin-top: 0.25rem;
 	overflow: hidden;
 	border-radius: 2px;
 	background: var(--background-modifier-accent);
 }
 
 .progressFill {
+	display: block;
 	height: 100%;
 	background: var(--lane-color);
 }
@@ -294,7 +321,7 @@
 	}
 
 	.lanes {
-		grid-template-columns: repeat(5, 78vw);
+		grid-template-columns: repeat(var(--lane-count, 5), 78vw);
 	}
 
 	.lanesList {
@@ -304,4 +331,16 @@
 	.search {
 		max-width: none;
 	}
+}
+
+.srOnly {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
 }

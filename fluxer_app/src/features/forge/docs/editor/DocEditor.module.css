@@ -1,0 +1,253 @@
+/* SPDX-License-Identifier: AGPL-3.0-or-later */
+
+/* The page editor in the app's faces and colours. Every rule hangs off .frame (the editor's own box) or a class
+   of a reference, so nothing here reaches the rest of the app; BlockNote's own sheet is scoped to .bn-* and Mantine's
+   per-component classes. Loaded with the editor's chunk only. */
+
+.frame {
+	min-width: 0;
+}
+
+.frame :global(.bn-container) {
+	/* BlockNote's own font (Inter) is not loaded; the theme object points it at the app's. */
+	--bn-font-family: var(--font-sans);
+}
+
+.editor :global(.bn-editor) {
+	min-height: 16rem;
+	padding-inline: 0;
+	outline: none;
+	font-family: var(--font-sans);
+	font-size: 1rem;
+	line-height: 1.65;
+	color: var(--text-primary);
+}
+
+/* Room on the left for the block handle (+ and drag) beside the block under the pointer; none on a phone. */
+@media (min-width: 768px) {
+	.editor :global(.bn-editor) {
+		padding-inline: 3rem 0;
+	}
+}
+
+.editor :global(.bn-editor):focus-visible {
+	box-shadow: -2px 0 0 0 var(--brand-primary);
+}
+
+/* Headings: steps closer to the app's own than the editor's 3em. */
+.editor :global([data-content-type='heading']) {
+	--level: 1.75em;
+	line-height: 1.25;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+.editor :global([data-content-type='heading'][data-level='2']) {
+	--level: 1.375em;
+}
+
+.editor :global([data-content-type='heading'][data-level='3']) {
+	--level: 1.125em;
+}
+
+.editor :global([data-content-type='heading'][data-level='4']),
+.editor :global([data-content-type='heading'][data-level='5']),
+.editor :global([data-content-type='heading'][data-level='6']) {
+	--level: 1em;
+}
+
+.editor :global([data-prev-level='1']) {
+	--prev-level: 1.75em;
+}
+
+.editor :global([data-prev-level='2']) {
+	--prev-level: 1.375em;
+}
+
+.editor :global([data-prev-level='3']) {
+	--prev-level: 1.125em;
+}
+
+.editor :global(.bn-editor) a:not([data-reference]) {
+	color: var(--text-link, var(--brand-primary));
+	text-underline-offset: 3px;
+}
+
+.editor :global(.bn-editor) code,
+.editor :global(.bn-editor) pre {
+	font-family: var(--font-mono);
+}
+
+.editor :global(.bn-inline-content) code {
+	border: 1px solid var(--background-modifier-accent);
+	border-radius: 4px;
+	background: var(--background-secondary);
+	padding: 0.1em 0.35em;
+	font-size: 0.875em;
+}
+
+.editor :global([data-content-type='codeBlock']) {
+	border: 1px solid var(--background-modifier-accent);
+	border-radius: 6px;
+	background-color: var(--background-secondary);
+	color: var(--text-primary);
+}
+
+.editor :global([data-content-type='codeBlock']) > pre {
+	padding: 1.25rem 1rem 1rem;
+	font-size: 0.875rem;
+	line-height: 1.6;
+}
+
+.editor :global([data-content-type='quote']) blockquote {
+	border-inline-start: 3px solid var(--background-modifier-accent);
+	color: var(--text-secondary);
+}
+
+.editor :global(.bn-editor) table th,
+.editor :global(.bn-editor) table td {
+	border-color: var(--background-modifier-accent);
+}
+
+.editor :global(.bn-editor) table th {
+	background: var(--background-secondary);
+}
+
+/* The app's reset draws images as blocks at most as wide as their box; the editor sizes its own. */
+.editor :global(.bn-visual-media) {
+	max-width: 100%;
+}
+
+.editor :global([data-content-type='pageLink']) {
+	width: 100%;
+}
+
+.editor :global(.node-pageLink.ProseMirror-selectednode) .row {
+	outline: 2px solid var(--brand-primary);
+	outline-offset: -2px;
+}
+
+/* --- references --------------------------------------------------------------------------------------------------- */
+
+.glyph {
+	flex: none;
+	font-size: 1em;
+	line-height: 1;
+}
+
+.glyphIcon {
+	flex: none;
+	width: 1em;
+	height: 1em;
+	color: var(--text-secondary);
+}
+
+/* A page on a line of its own. */
+.row {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	width: 100%;
+	border-radius: 6px;
+	padding: 0.25rem 0.5rem;
+	color: var(--text-primary);
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.row:hover {
+	background: var(--background-modifier-hover);
+}
+
+.rowTitle {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 500;
+	text-decoration: underline;
+	text-decoration-color: var(--background-modifier-accent);
+	text-underline-offset: 3px;
+}
+
+.rowUnavailable {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.25rem 0.5rem;
+	color: var(--text-secondary);
+	font-style: italic;
+}
+
+/* What a mention is drawn inside: no box of its own (see DocReferences.tsx). */
+.holder {
+	display: contents;
+}
+
+.mention,
+.card {
+	display: inline-flex;
+	max-width: 100%;
+	align-items: baseline;
+	gap: 0.25em;
+	vertical-align: baseline;
+	border: 0;
+	border-radius: 4px;
+	background: var(--background-modifier-hover);
+	padding: 0 0.3em;
+	color: var(--text-primary);
+	font: inherit;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.mention:hover,
+.card:hover {
+	background: var(--background-modifier-selected);
+}
+
+.mention:focus-visible,
+.card:focus-visible {
+	outline: 2px solid var(--brand-primary);
+	outline-offset: 1px;
+}
+
+.mentionTitle {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 500;
+}
+
+.mentionUnavailable {
+	display: inline-flex;
+	align-items: baseline;
+	gap: 0.25em;
+	border-radius: 4px;
+	background: var(--background-modifier-hover);
+	padding: 0 0.3em;
+	color: var(--text-secondary);
+	font-style: italic;
+}
+
+.cardRef {
+	font-family: var(--font-mono);
+	font-size: 0.8125em;
+	color: var(--text-secondary);
+}
+
+.cardBlocked .cardRef {
+	color: var(--status-danger);
+}
+
+.cardTitle {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 500;
+}
+
+.cardStage {
+	font-size: 0.8125em;
+	color: var(--text-secondary);
+}

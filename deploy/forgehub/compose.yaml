@@ -39,7 +39,7 @@ services:
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
-    # The board's channel webhook and Discord command (bridge.env.example); the board works without them.
+    # Forge admins, the card notices' channel webhook and the Discord command (bridge.env.example).
     env_file:
       - path: bridge.env
         required: false
@@ -51,7 +51,7 @@ services:
       # The panel through forgehub-panel-proxy.socket on the host (systemd/), with the panel's hub service token.
       FORGE_PANEL_SOCKET: /run/forgehub-panel/panel.sock
       FORGE_PANEL_TOKEN_FILE: /run/forgehub/panel-token
-      # The staff board on the Forge page, in its own volume.
+      # Projects and their boards, in their own volume.
       FORGE_BOARD_DB: /var/lib/forge-bridge/board.sqlite
       FORGE_PUBLIC_ORIGIN: https://forgehub.rathforge.com
     volumes:

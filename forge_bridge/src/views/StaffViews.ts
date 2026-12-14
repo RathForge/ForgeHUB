@@ -63,7 +63,8 @@ export function panelRefusal(status: number, body: unknown): Reply {
 	if (status === 403 || status === 428) {
 		return errorReply(403, 'not_allowed', "Your panel role doesn't include this.", {panel_key: key});
 	}
-	if (status === 404) return errorReply(404, 'not_found', "That isn't there, or your role can't see it.", {panel_key: key});
+	if (status === 404)
+		return errorReply(404, 'not_found', "That isn't there, or your role can't see it.", {panel_key: key});
 	if (status === 400) return errorReply(400, 'invalid', 'The panel refused this search.', {panel_key: key});
 	if (status === 429) return errorReply(429, 'rate_limited', 'Too many searches. Wait a minute and try again.');
 	if (status === 503 && key === 'feature.disabled') {

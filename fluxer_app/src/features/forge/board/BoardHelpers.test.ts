@@ -5,15 +5,19 @@
 import assert from 'node:assert/strict';
 import {describe, test} from 'node:test';
 import {
+	applyMove,
+	CARD_LIMITS,
+	type CardFields,
 	type CardFilter,
+	cardByteSize,
+	cardChanges,
 	cardMatches,
 	cardsByStage,
 	checklistProgress,
-	claudeCodeCommand,
 	cleanFields,
-	codexConfig,
-	detailsByteSize,
-	emptyDetails,
+	dropBefore,
+	EMPTY_FILTER,
+	fieldsOfCard,
 	fitsImageTarget,
 	formatDue,
 	httpAddress,
@@ -21,87 +25,167 @@ import {
 	initialImageScale,
 	isAcceptedImageFile,
 	isDataImage,
+	isOverdue,
+	moveRequest,
+	newCardFields,
+	parentChoices,
 	parseTags,
-	readErrorBody,
 	scaledSize,
 	validateCard,
 } from '@app/features/forge/board/BoardHelpers';
-import {BOARD_LIMITS, type CardFields, type CardSummary, STAGES} from '@app/features/forge/board/BoardTypes';
+import type {Card, CardSummary, Person} from '@app/features/forge/projects/ProjectTypes';
+
+const ANA: Person = {id: 'u1', username: 'ana', global_name: 'Ana Souza', avatar: null, discord: null};
+const CAIO: Person = {id: 'u2', username: 'caio', global_name: null, avatar: null, discord: null};
 
 function summary(overrides: Partial<CardSummary>): CardSummary {
 	return {
-		id: 'c1',
+		id: `c${overrides.number ?? 1}`,
+		number: 1,
+		ref: `CHX-${overrides.number ?? 1}`,
 		title: 'Card',
-		area: 'Eventos',
-		stage: 'ideas',
-		owner: '',
-		due: '',
-		notes: '',
-		revision: 1,
+		type: 'task',
+		stage: 'backlog',
+		area: '',
 		priority: 'normal',
+		assignee: null,
+		due: '',
 		tags: [],
+		servers: [],
+		blocked: false,
+		parent: null,
+		notes: '',
 		links: 0,
 		images: 0,
 		checklist_total: 0,
 		checklist_done: 0,
+		comments: 0,
+		pull_requests: 0,
+		revision: 1,
 		updated_at: '',
-		updated_by: '',
+		...overrides,
+	};
+}
+
+function card(overrides: Partial<Card> = {}): Card {
+	return {
+		id: 'c1',
+		number: 1,
+		ref: 'CHX-1',
+		title: 'Festa de lançamento',
+		type: 'feature',
+		stage: 'todo',
+		area: 'Eventos',
+		priority: 'high',
+		assignee: ANA,
+		due: '2026-12-31',
+		tags: ['evento'],
+		servers: ['BR'],
+		parent: null,
+		notes: 'Detalhes',
+		revision: 4,
+		updated_at: '',
+		project: {slug: 'chronix', key: 'CHX'},
+		blocked_reason: null,
+		links: [{label: 'Doc', url: 'https://example.com/doc'}],
+		checklist: [{text: 'Passo', done: false}],
+		images: [],
+		pull_requests: [],
+		children: [],
+		comments: [],
+		pages: [],
+		created_at: '',
+		created_by: ANA,
+		updated_by: ANA,
+		checklist_total: 1,
+		checklist_done: 0,
 		...overrides,
 	};
 }
 
 function fields(overrides: Partial<CardFields> = {}): CardFields {
-	return {
-		title: 'Festa de lançamento',
-		area: 'Eventos',
-		stage: 'planned',
-		owner: 'Ana',
-		due: '2026-12-31',
-		notes: '',
-		details: emptyDetails(),
-		...overrides,
-	};
+	return {...fieldsOfCard(card()), ...overrides};
 }
-
-const ALL: CardFilter = {area: '', query: '', priority: ''};
 
 describe('filtering', () => {
 	const cards = [
-		summary({id: 'a', title: 'Revisão do mapa', owner: 'Bruna', stage: 'review', priority: 'urgent'}),
-		summary({id: 'b', title: 'Trailer', area: 'Arte', notes: 'versão curta', tags: ['vídeo']}),
-		summary({id: 'c', title: 'Torneio', owner: 'Caio', stage: 'done', tags: ['pvp']}),
+		summary({number: 1, title: 'Revisão do mapa', assignee: ANA, stage: 'review', type: 'bug', servers: ['BR']}),
+		summary({number: 2, title: 'Trailer', area: 'Arte', notes: 'versão curta', tags: ['vídeo']}),
+		summary({number: 3, title: 'Torneio', assignee: CAIO, stage: 'done', tags: ['pvp'], servers: ['ESP']}),
 	];
+	const numbers = (filter: Partial<CardFilter>, meId: string | null = 'u1') =>
+		cards.filter((c) => cardMatches(c, {...EMPTY_FILTER, ...filter}, meId)).map((c) => c.number);
 
-	test('matches title, owner, notes and tags, ignoring case and accents', () => {
-		const ids = (query: string) => cards.filter((c) => cardMatches(c, {...ALL, query})).map((c) => c.id);
-		assert.deepEqual(ids('revisao'), ['a']);
-		assert.deepEqual(ids('BRUNA'), ['a']);
-		assert.deepEqual(ids('versao'), ['b']);
-		assert.deepEqual(ids('video'), ['b']);
-		assert.deepEqual(ids('pvp'), ['c']);
-		assert.deepEqual(ids('  '), ['a', 'b', 'c']);
-		assert.deepEqual(ids('nada'), []);
+	test('search matches ref, title, assignee, notes and tags, ignoring case and accents', () => {
+		assert.deepEqual(numbers({query: 'revisao'}), [1]);
+		assert.deepEqual(numbers({query: 'ana souza'}), [1]);
+		assert.deepEqual(numbers({query: 'caio'}), [3]);
+		assert.deepEqual(numbers({query: 'versao'}), [2]);
+		assert.deepEqual(numbers({query: 'VIDEO'}), [2]);
+		assert.deepEqual(numbers({query: 'chx-3'}), [3]);
+		assert.deepEqual(numbers({query: '  '}), [1, 2, 3]);
 	});
 
-	test('filters by area and priority', () => {
-		assert.deepEqual(
-			cards.filter((c) => cardMatches(c, {...ALL, area: 'Arte'})).map((c) => c.id),
-			['b'],
-		);
-		assert.deepEqual(
-			cards.filter((c) => cardMatches(c, {...ALL, priority: 'urgent'})).map((c) => c.id),
-			['a'],
-		);
+	test('filters by area, type and game server', () => {
+		assert.deepEqual(numbers({area: 'Arte'}), [2]);
+		assert.deepEqual(numbers({type: 'bug'}), [1]);
+		assert.deepEqual(numbers({server: 'ESP'}), [3]);
 	});
 
-	test('groups cards into every stage, keeping board order', () => {
-		const lanes = cardsByStage([...cards, summary({id: 'd', stage: 'review'})], STAGES, ALL);
-		assert.deepEqual([...lanes.keys()], [...STAGES]);
-		assert.deepEqual(
-			lanes.get('review')?.map((c) => c.id),
-			['a', 'd'],
+	test('filters by assignee: me, nobody or one member', () => {
+		assert.deepEqual(numbers({assignee: ':me'}), [1]);
+		assert.deepEqual(numbers({assignee: ':me'}, null), []);
+		assert.deepEqual(numbers({assignee: ':nobody'}), [2]);
+		assert.deepEqual(numbers({assignee: 'u2'}), [3]);
+	});
+
+	test('groups cards into every stage, keeping board order and dropping unknown stages', () => {
+		const lanes = cardsByStage(
+			[summary({number: 1, stage: 'todo'}), summary({number: 2, stage: 'gone'}), summary({number: 3, stage: 'todo'})],
+			['backlog', 'todo'],
+			EMPTY_FILTER,
+			null,
 		);
-		assert.deepEqual(lanes.get('planned'), []);
+		assert.deepEqual([...lanes.keys()], ['backlog', 'todo']);
+		assert.deepEqual(lanes.get('backlog'), []);
+		assert.deepEqual(
+			lanes.get('todo')?.map((c) => c.number),
+			[1, 3],
+		);
+	});
+});
+
+describe('moving cards', () => {
+	const board = [
+		summary({number: 1, stage: 'todo'}),
+		summary({number: 2, stage: 'todo'}),
+		summary({number: 3, stage: 'todo'}),
+		summary({number: 4, stage: 'done'}),
+	];
+	const todo = board.filter((c) => c.stage === 'todo');
+
+	test('a drop lands above the card in its top half, below it otherwise', () => {
+		assert.equal(dropBefore(todo, 2, true), 2);
+		assert.equal(dropBefore(todo, 2, false), 3);
+		assert.equal(dropBefore(todo, 3, false), null);
+		assert.equal(dropBefore(todo, 99, false), null);
+	});
+
+	test('a move to the same place is no move', () => {
+		assert.equal(moveRequest(board, 2, 'todo', 3), null);
+		assert.equal(moveRequest(board, 2, 'todo', 2), null);
+		assert.equal(moveRequest(board, 3, 'todo', null), null);
+		assert.equal(moveRequest(board, 99, 'todo', null), null);
+		assert.deepEqual(moveRequest(board, 3, 'todo', 1), {stage: 'todo', before: 1});
+		assert.deepEqual(moveRequest(board, 1, 'done', null), {stage: 'done', before: null});
+	});
+
+	test('applyMove puts the card above `before`, or at the end of its stage', () => {
+		const order = (cards: Array<CardSummary>) => cards.map((c) => `${c.number}${c.stage[0]}`);
+		assert.deepEqual(order(applyMove(board, 3, 'todo', 1)), ['3t', '1t', '2t', '4d']);
+		assert.deepEqual(order(applyMove(board, 1, 'done', null)), ['2t', '3t', '4d', '1d']);
+		assert.deepEqual(order(applyMove(board, 4, 'todo', null)), ['1t', '2t', '3t', '4t']);
+		assert.deepEqual(order(applyMove(board, 2, 'backlog', null)), ['1t', '3t', '4d', '2b']);
 	});
 });
 
@@ -110,6 +194,12 @@ describe('formatting', () => {
 		assert.equal(formatDue('2026-03-09'), '09/03/2026');
 		assert.equal(formatDue(''), '');
 		assert.equal(formatDue('soon'), 'soon');
+	});
+
+	test('a due date before today is overdue', () => {
+		assert.ok(isOverdue('2026-01-01', '2026-01-02'));
+		assert.ok(!isOverdue('2026-01-02', '2026-01-02'));
+		assert.ok(!isOverdue('', '2026-01-02'));
 	});
 
 	test('parses comma separated tags', () => {
@@ -121,17 +211,6 @@ describe('formatting', () => {
 		assert.equal(checklistProgress(1, 4), 0.25);
 		assert.equal(checklistProgress(0, 0), 0);
 		assert.equal(checklistProgress(5, 4), 1);
-	});
-
-	test('builds the MCP config snippets', () => {
-		assert.equal(
-			claudeCodeCommand('https://hub.example/mcp', 'k1'),
-			'claude mcp add --transport http forge-board https://hub.example/mcp --header "X-Forge-Key: k1"',
-		);
-		assert.equal(
-			codexConfig('https://hub.example/mcp', 'k1'),
-			'[mcp_servers.forge-board]\nurl = "https://hub.example/mcp"\nhttp_headers = { "X-Forge-Key" = "k1" }',
-		);
 	});
 });
 
@@ -155,8 +234,8 @@ describe('addresses and images', () => {
 
 	test('accepts PNG, JPEG and WebP files up to 12 MB', () => {
 		assert.ok(isAcceptedImageFile('image/png', 1000));
-		assert.ok(isAcceptedImageFile('image/jpeg', BOARD_LIMITS.imageFileBytes));
-		assert.ok(!isAcceptedImageFile('image/webp', BOARD_LIMITS.imageFileBytes + 1));
+		assert.ok(isAcceptedImageFile('image/jpeg', CARD_LIMITS.imageFileBytes));
+		assert.ok(!isAcceptedImageFile('image/webp', CARD_LIMITS.imageFileBytes + 1));
 		assert.ok(!isAcceptedImageFile('image/gif', 1000));
 	});
 
@@ -175,24 +254,29 @@ describe('addresses and images', () => {
 });
 
 describe('validation', () => {
-	test('a normal card passes', () => {
+	test('a normal card and a new empty-area card pass', () => {
 		assert.equal(validateCard(cleanFields(fields())), null);
+		assert.equal(validateCard(cleanFields({...newCardFields('backlog', ''), title: 'Novo'})), null);
 	});
 
-	test('needs a title and an area', () => {
+	test('needs a title', () => {
 		assert.deepEqual(validateCard(cleanFields(fields({title: '   '}))), {code: 'title_missing'});
-		assert.deepEqual(validateCard(cleanFields(fields({area: ''}))), {code: 'area_missing'});
 	});
 
 	test('checks text lengths', () => {
 		assert.deepEqual(validateCard(fields({title: 'x'.repeat(161)})), {code: 'too_long', field: 'title', max: 160});
-		assert.deepEqual(validateCard(fields({notes: 'x'.repeat(4001)})), {code: 'too_long', field: 'notes', max: 4000});
-		assert.equal(validateCard(fields({notes: 'x'.repeat(4000)})), null);
+		assert.deepEqual(validateCard(fields({notes: 'x'.repeat(20_001)})), {
+			code: 'too_long',
+			field: 'notes',
+			max: 20_000,
+		});
+		assert.equal(validateCard(fields({notes: 'x'.repeat(20_000)})), null);
+		assert.equal(validateCard(fields({blocked_reason: 'x'.repeat(501)}))?.code, 'too_long');
+		assert.equal(validateCard(fields({due: '31/12/2026'}))?.code, 'due_invalid');
 	});
 
-	test('checks tags, links, tasks and images', () => {
-		const details = emptyDetails();
-		const check = (change: Partial<typeof details>) => validateCard(fields({details: {...details, ...change}}))?.code;
+	test('checks tags, links, tasks, images and pull requests', () => {
+		const check = (change: Partial<CardFields>) => validateCard(fields(change))?.code;
 		assert.equal(check({tags: Array.from({length: 21}, (_, i) => `t${i}`)}), 'too_many_tags');
 		assert.equal(check({tags: ['x'.repeat(49)]}), 'tag_too_long');
 		assert.equal(check({links: [{label: 'Doc', url: 'javascript:alert(1)'}]}), 'link_invalid');
@@ -201,52 +285,81 @@ describe('validation', () => {
 		assert.equal(check({checklist: [{text: 'x'.repeat(251), done: false}]}), 'task_too_long');
 		assert.equal(check({images: [{caption: '', src: 'ftp://x'}]}), 'image_invalid');
 		assert.equal(
-			check({images: [{caption: '', src: `data:image/webp;base64,${'A'.repeat(BOARD_LIMITS.imageDataUrl)}`}]}),
+			check({images: [{caption: '', src: `data:image/webp;base64,${'A'.repeat(CARD_LIMITS.imageDataUrl)}`}]}),
 			'image_too_big',
 		);
 		assert.equal(
 			check({images: Array.from({length: 9}, () => ({caption: '', src: 'https://example.com/a.png'}))}),
 			'too_many_images',
 		);
+		assert.equal(check({pull_requests: ['not a link']}), 'pull_request_invalid');
+		assert.equal(check({pull_requests: ['https://github.com/o/r/pull/1']}), undefined);
 	});
 
-	test('limits the whole details object to 700,000 bytes', () => {
+	test('limits images, links and checklist together to 700,000 bytes', () => {
 		const image = {caption: '', src: `data:image/webp;base64,${'A'.repeat(199_000)}`};
-		const details = {...emptyDetails(), images: [image, image, image, image]};
-		assert.ok(detailsByteSize(details) > BOARD_LIMITS.detailsBytes);
-		assert.equal(validateCard(fields({details}))?.code, 'details_too_big');
+		const big = fields({images: [image, image, image, image]});
+		assert.ok(cardByteSize(big) > CARD_LIMITS.cardBytes);
+		assert.equal(validateCard(big)?.code, 'card_too_big');
 	});
 
-	test('cleanFields trims and drops empty link and image rows', () => {
+	test('cleanFields trims and drops empty link, image and pull request rows', () => {
 		const cleaned = cleanFields(
 			fields({
 				title: '  Título  ',
-				details: {
-					...emptyDetails(),
-					tags: [' a ', ''],
-					links: [
-						{label: ' ', url: ' '},
-						{label: ' Doc ', url: ' https://x.example '},
-					],
-					images: [{caption: 'only a caption', src: ''}],
-					checklist: [{text: ' passo ', done: true}],
-				},
+				tags: [' a ', ''],
+				links: [
+					{label: ' ', url: ' '},
+					{label: ' Doc ', url: ' https://x.example '},
+				],
+				images: [{caption: 'only a caption', src: ''}],
+				checklist: [{text: ' passo ', done: true}],
+				pull_requests: [' ', ' https://github.com/o/r/pull/2 '],
+				blocked_reason: '  waiting  ',
 			}),
 		);
 		assert.equal(cleaned.title, 'Título');
-		assert.deepEqual(cleaned.details.tags, ['a']);
-		assert.deepEqual(cleaned.details.links, [{label: 'Doc', url: 'https://x.example'}]);
-		assert.deepEqual(cleaned.details.images, []);
-		assert.deepEqual(cleaned.details.checklist, [{text: 'passo', done: true}]);
+		assert.deepEqual(cleaned.tags, ['a']);
+		assert.deepEqual(cleaned.links, [{label: 'Doc', url: 'https://x.example'}]);
+		assert.deepEqual(cleaned.images, []);
+		assert.deepEqual(cleaned.checklist, [{text: 'passo', done: true}]);
+		assert.deepEqual(cleaned.pull_requests, ['https://github.com/o/r/pull/2']);
+		assert.equal(cleaned.blocked_reason, 'waiting');
 	});
 });
 
-describe('errors', () => {
-	test('reads the bridge error body', () => {
-		assert.deepEqual(readErrorBody({code: 'conflict', message: 'Changed.'}), {code: 'conflict', message: 'Changed.'});
-		assert.deepEqual(readErrorBody({code: 'invalid'}), {code: 'invalid', message: ''});
-		assert.equal(readErrorBody('oops'), null);
-		assert.equal(readErrorBody(null), null);
-		assert.equal(readErrorBody({message: 'no code'}), null);
+describe('saving', () => {
+	test('cardChanges sends only what changed', () => {
+		const loaded = card();
+		assert.deepEqual(cardChanges(loaded, fieldsOfCard(loaded)), {});
+		assert.deepEqual(cardChanges(loaded, {...fieldsOfCard(loaded), title: 'Outro', assignee: null}), {
+			title: 'Outro',
+			assignee: null,
+		});
+		assert.deepEqual(cardChanges(loaded, {...fieldsOfCard(loaded), checklist: [{text: 'Passo', done: true}]}), {
+			checklist: [{text: 'Passo', done: true}],
+		});
+	});
+
+	test('a card cannot take itself or one of its sub-cards as parent', () => {
+		const ref = (number: number) => ({number, ref: `CHX-${number}`, title: ''});
+		const cards = [
+			summary({number: 1}),
+			summary({number: 2, parent: ref(1)}),
+			summary({number: 3, parent: ref(2)}),
+			summary({number: 4}),
+		];
+		assert.deepEqual(
+			parentChoices(cards, 1).map((c) => c.number),
+			[4],
+		);
+		assert.deepEqual(
+			parentChoices(cards, 3).map((c) => c.number),
+			[1, 2, 4],
+		);
+		assert.deepEqual(
+			parentChoices(cards, null).map((c) => c.number),
+			[1, 2, 3, 4],
+		);
 	});
 });

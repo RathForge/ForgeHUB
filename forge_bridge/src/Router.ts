@@ -1,16 +1,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import {answerBoard, type BoardDeps} from './board/BoardRoutes';
 import type {PanelClient, StaffAccess} from './Panel';
 import {errorReply, type HttpRequest, type Reply} from './Protocol';
+import {answerProjects, type ProjectDeps} from './projects/ProjectRoutes';
 import {answerView} from './views/StaffViews';
 
 export interface RouterDeps {
 	panel: PanelClient;
 	/** The id of the Fluxer connection provider set up for Discord. */
 	discordProvider: string;
-	/** The staff board, or null when FORGE_BOARD_DB isn't set. */
-	board?: BoardDeps | null;
+	/** Projects and their boards, or null when FORGE_BOARD_DB isn't set. */
+	projects?: ProjectDeps | null;
 	log?: (message: string, details?: Record<string, unknown>) => void;
 }
 
@@ -52,8 +52,8 @@ export async function handleRequest(request: HttpRequest, deps: RouterDeps): Pro
 	if (!handler) {
 		const view = await answerView(request, deps);
 		if (view) return view;
-		const board = await answerBoard(request, deps.board ?? null, deps.discordProvider);
-		if (board) return board;
+		const projects = await answerProjects(request, deps.projects ?? null, deps.discordProvider);
+		if (projects) return projects;
 		return errorReply(404, 'not_found', `forge-bridge has no route ${request.route}.`);
 	}
 	return handler(request, deps);

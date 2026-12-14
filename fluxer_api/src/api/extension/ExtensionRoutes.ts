@@ -2,6 +2,7 @@
 
 import {recordAdminWrite} from '@app/api/admin/AdminAuditRecorder';
 import {requireSudoMode} from '@app/api/auth/services/SudoVerificationService';
+import {createGuildID} from '@app/api/BrandedTypes';
 import {Config} from '@app/api/Config';
 import {applyExtensionEffects, parseExtensionEffects} from '@app/api/extension/ExtensionEffects';
 import {type Extension, type ExtensionRoute, getExtensions, requestExtension} from '@app/api/extension/Extensions';
@@ -20,6 +21,7 @@ import {stripApiPrefix} from '@app/api/utils/RequestPathUtils';
 import {ValidationErrorCodes} from '@fluxer/constants/src/ValidationErrorCodes';
 import {InputValidationError} from '@fluxer/errors/src/domains/core/InputValidationError';
 import {ServiceUnavailableError} from '@fluxer/errors/src/domains/core/ServiceUnavailableError';
+import {UnknownGuildError} from '@fluxer/errors/src/domains/guild/UnknownGuildError';
 import {SudoVerificationSchema} from '@fluxer/schema/src/domains/auth/AuthSchemas';
 import type {Context, MiddlewareHandler} from 'hono';
 import type {ContentfulStatusCode, StatusCode} from 'hono/utils/http-status';
@@ -107,12 +109,41 @@ async function forwardedUser(ctx: Context<HonoEnv>, extension: Extension, user: 
 	const connections = await loadExtensionUserConnections(extension, user.id);
 	return {
 		id: user.id.toString(),
+		// Forge HUB: so an extension can show who did what without asking the API back.
+		username: user.username,
+		global_name: user.globalName,
+		avatar: user.avatarHash,
 		flags: user.flags.toString(),
 		locale: user.locale,
 		...forwardedTokenType(ctx.get('authTokenType')),
 		purchase_blocked: eligibility.allowed ? null : eligibility.blocked,
 		capabilities: [...tierContextFrom(ctx).capabilities],
 		...(connections ? {connections} : {}),
+	};
+}
+
+const SNOWFLAKE = /^\d{1,20}$/;
+
+/**
+ * Forge HUB: the guild a route names (ExtensionRoute.guildParam), as the caller sees it, with their permissions in
+ * it (a decimal string of permission bits, as the API sends them). Someone who isn't a member is refused here, the
+ * same way the guild's own routes refuse them, and the extension is never asked.
+ */
+async function forwardedGuild(ctx: Context<HonoEnv>, route: ExtensionRoute, user: User | undefined) {
+	if (!route.guildParam) return undefined;
+	const raw = ctx.req.param(route.guildParam) ?? '';
+	if (!user || !SNOWFLAKE.test(raw)) throw new UnknownGuildError();
+	const guildId = createGuildID(BigInt(raw));
+	const gateway = ctx.get('gatewayService');
+	const guild = await gateway.getGuildData({guildId, userId: user.id});
+	if (!guild) throw new UnknownGuildError();
+	const permissions = await gateway.getUserPermissions({guildId, userId: user.id});
+	return {
+		id: guild.id,
+		name: guild.name,
+		icon: guild.icon ?? null,
+		owner_id: guild.owner_id,
+		permissions: permissions.toString(),
 	};
 }
 
@@ -159,6 +190,7 @@ function forwardHandler(extension: Extension, route: ExtensionRoute): Middleware
 		const read = await readForwardedBody(ctx, route);
 		const body = route.sudo ? await verifySudo(ctx, user, read.body) : read.body;
 		const rawBody = read.rawBody;
+		const guild = await forwardedGuild(ctx, route, user);
 		const raw = await requestExtension(extension, {
 			v: 1,
 			op: 'http',
@@ -171,6 +203,7 @@ function forwardHandler(extension: Extension, route: ExtensionRoute): Middleware
 			headers: readForwardedHeaders(ctx, route),
 			user: route.auth === 'none' ? null : await forwardedUser(ctx, extension, user),
 			admin: forwardedAdmin(ctx, route),
+			...(guild ? {guild} : {}),
 			ctx: await buildRequestContext(ctx),
 		});
 		const parsed = ReplySchema.safeParse(raw);

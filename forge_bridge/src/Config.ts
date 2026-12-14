@@ -11,13 +11,15 @@ export interface BridgeConfig {
 	discordProvider: string;
 	/** The staff panel, or null when no address or no token is set (the panel is then "not configured"). */
 	panel: {address: PanelAddress; token: string} | null;
-	/** The staff board, or null when FORGE_BOARD_DB isn't set. */
+	/** Projects and their boards, or null when FORGE_BOARD_DB isn't set. */
 	board: BoardConfig | null;
 }
 
 export interface BoardConfig {
-	/** The board's SQLite file. */
+	/** The SQLite file of projects and boards. */
 	database: string;
+	/** Forge admins (FORGE_ADMIN_USERS, Forge HUB user ids): create projects and act in every project. */
+	admins: Array<string>;
 	/** Forge HUB's public origin, such as https://forgehub.rathforge.com: the board's link and the MCP address. */
 	publicOrigin: string;
 	/** A staff channel's webhook for "card added" and "card moved", or null for none. */
@@ -32,7 +34,8 @@ function boardConfig(env: NodeJS.ProcessEnv, readFile: ReadFile): BoardConfig | 
 	const database = env.FORGE_BOARD_DB || undefined;
 	if (database === undefined) return null;
 	const origin = env.FORGE_PUBLIC_ORIGIN || undefined;
-	if (origin === undefined) throw new Error('FORGE_BOARD_DB needs FORGE_PUBLIC_ORIGIN, such as https://forgehub.example.com');
+	if (origin === undefined)
+		throw new Error('FORGE_BOARD_DB needs FORGE_PUBLIC_ORIGIN, such as https://forgehub.example.com');
 	const parsed = new URL(origin);
 	if (parsed.protocol !== 'https:' && parsed.hostname !== 'localhost') {
 		throw new Error(`FORGE_PUBLIC_ORIGIN must be an https:// origin, not ${origin}`);
@@ -52,8 +55,15 @@ function boardConfig(env: NodeJS.ProcessEnv, readFile: ReadFile): BoardConfig | 
 	if (publicKey !== undefined && !/^[a-f\d]{64}$/i.test(publicKey)) {
 		throw new Error('FORGE_DISCORD_PUBLIC_KEY must be the application’s 64-character public key');
 	}
+	const admins = (env.FORGE_ADMIN_USERS ?? '')
+		.split(',')
+		.map((id) => id.trim())
+		.filter(Boolean);
+	const badAdmin = admins.find((id) => !SNOWFLAKE.test(id));
+	if (badAdmin !== undefined) throw new Error(`FORGE_ADMIN_USERS takes Forge HUB user ids (digits), not ${badAdmin}`);
 	return {
 		database,
+		admins,
 		publicOrigin: parsed.origin,
 		webhookUrl: setting(env, 'FORGE_BOARD_WEBHOOK_URL', readFile) ?? null,
 		discord:

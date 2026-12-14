@@ -50,6 +50,7 @@ import {
 } from '@app/features/app/hooks/useSkeletonLayoutMemoryCapture';
 import type {Channel} from '@app/features/channel/models/Channel';
 import Channels from '@app/features/channel/state/Channels';
+import {GuildProjectsBlock} from '@app/features/forge/components/GuildProjectsBlock';
 import {hasForumUnread} from '@app/features/forum/state/ForumReadState';
 import * as GuildCommands from '@app/features/guild/commands/GuildCommands';
 import {openSelfAssignableRolesPage} from '@app/features/guild/commands/SelfAssignableRoleCommands';
@@ -310,7 +311,8 @@ export const ChannelListContent = observer(({guild, scrollY, banner}: ChannelLis
 			isMembersSelected = true;
 		} else if (segment === 'roles') {
 			isRolesSelected = !isMobile;
-		} else if (segment.length > 0) {
+		} else if (segment.length > 0 && segment !== 'projects') {
+			// 'projects': a Forge project's board or docs in this server; GuildProjectsBlock marks its own row.
 			selectedChannelInGuildId = segment;
 		}
 	}
@@ -706,6 +708,7 @@ export const ChannelListContent = observer(({guild, scrollY, banner}: ChannelLis
 							{(canViewMembers || canViewRoles) && (
 								<div className={styles.membersSeparator} data-flx="app.channel-list-content.members-separator" />
 							)}
+							<GuildProjectsBlock guildId={guild.id} data-flx="app.channel-list-content.guild-projects-block" />
 							<div
 								ref={channelGroupsContainerRef}
 								className={styles.channelGroupsContainer}

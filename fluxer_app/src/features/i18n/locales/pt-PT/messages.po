@@ -36,6 +36,7 @@ msgstr "\"Comunidade 18+\" está ativada no separador Moderação. As comunidade
 #. Suffix after the message text in the forward modal preview when the forwarded message was edited.
 #: src/features/channel/components/MessageAttachments.tsx
 #: src/features/channel/components/UserMessage.tsx
+#: src/features/forge/board/BoardText.ts
 #: src/features/messaging/components/modals/ForwardMessagePreview.tsx
 msgid "(edited)"
 msgstr "(editada)"
@@ -51,6 +52,7 @@ msgid "(unassigned)"
 msgstr "(não atribuído)"
 
 #: src/features/channel/components/bottomsheets/channel_details_bottom_sheet/DMMembersList.tsx
+#: src/features/forge/projects/settings/SettingsText.ts
 msgid "(you)"
 msgstr "(tu)"
 
@@ -1254,6 +1256,10 @@ msgstr "{count, plural, =0 {Não corresponde a nada na aplicação neste momento
 msgid "{count, plural, =0 {Nobody is listening yet} one {# listening} other {# listening}}"
 msgstr "{count, plural, =0 {Ainda ninguém está a ouvir} one {# a ouvir} many {# a ouvir} other {# a ouvir}}"
 
+#: src/features/forge/docs/DocsText.ts
+msgid "{count, plural, =0 {The page leaves the tree.} one {The page and the page inside it leave the tree.} other {The page and the # pages inside it leave the tree.}} Someone who can archive pages can restore them from Archived pages."
+msgstr ""
+
 #. Row in the list of Operator Passes for passes the account bought in one purchase. {count} is how many passes of that purchase are in the row, {date} the purchase date without a time, such as Nov 20, 2026.
 #: src/features/premium/components/operator_pass/OperatorPassHoldingsSection.tsx
 msgid "{count, plural, =1 {Bought {date}} other {# passes, bought {date}}}"
@@ -1363,6 +1369,10 @@ msgstr "{count, plural, one {# carácter selecionado} many {# caracteres selecio
 msgid "{count, plural, one {# character} other {# characters}}"
 msgstr ""
 
+#: src/features/forge/board/BoardText.ts
+msgid "{count, plural, one {# comment} other {# comments}}"
+msgstr ""
+
 #. Screen-reader status text in Explore. {count} is the total number of matching communities.
 #: src/features/discovery/discovery/DiscoveryPage.tsx
 msgid "{count, plural, one {# community found} other {# communities found}}"
@@ -1429,7 +1439,6 @@ msgid "{count, plural, one {# hour} other {# hours}}"
 msgstr "{count, plural, one {# hora} other {# horas}}"
 
 #. Attachment summary in the forward modal message preview when the message has images and no videos. count is the number of images.
-#: src/features/forge/board/BoardText.ts
 #: src/features/messaging/components/modals/ForwardMessagePreview.tsx
 msgid "{count, plural, one {# image} other {# images}}"
 msgstr "{count, plural, one {# imagem} many {# imagens} other {# imagens}}"
@@ -1449,10 +1458,6 @@ msgstr ""
 msgid "{count, plural, one {# link ready} other {# links ready}}"
 msgstr ""
 
-#: src/features/forge/board/BoardText.ts
-msgid "{count, plural, one {# link} other {# links}}"
-msgstr ""
-
 #. Status under the forum search box once results are in.
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 msgid "{count, plural, one {# matching post} other {# matching posts}}"
@@ -1460,6 +1465,8 @@ msgstr "{count, plural, one {# publicação correspondente} many {# publicaçõe
 
 #: src/features/channel/components/ChannelSourcePreview.tsx
 #: src/features/channel/components/direct_message/DMListItem.tsx
+#: src/features/forge/projects/ProjectText.ts
+#: src/features/forge/projects/settings/SettingsText.ts
 #: src/features/guild/components/bottomsheets/GuildHeaderBottomSheet.tsx
 #: src/features/user/components/modals/MutualItemsSheet.tsx
 #: src/features/user/components/modals/user_profile_modal/MutualGroupItem.tsx
@@ -2331,10 +2338,18 @@ msgstr ""
 msgid "{name} and {count, plural, one {# other} other {# others}} are waiting"
 msgstr "{name} e {count, plural, one {mais # pessoa} many {mais # pessoas} other {mais # pessoas}} estão à espera"
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "{name} board"
+msgstr ""
+
 #. Default name for a role created by duplicating another role in the community roles settings tab. {name} is the source role name; translate the whole label so "copy" can move or inflect as the language needs.
 #: src/features/guild/components/modals/guild_tabs/GuildRolesTab.tsx
 msgid "{name} copy"
 msgstr "Cópia de {name}"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "{name} docs"
+msgstr ""
 
 #. Shown under the channel name before joining a live stage when one person is on stage.
 #: src/features/voice/utils/StageMessageDescriptors.ts
@@ -2355,6 +2370,10 @@ msgstr "{name} é grande demais para restaurar. O limite é {limit}."
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "{name} is waiting"
 msgstr "{name} está à espera"
+
+#: src/features/forge/docs/DocsText.ts
+msgid "{name} saved this page after you opened it. Your changes aren’t saved yet."
+msgstr ""
 
 #. Accessible label of a listener in a stage whom a moderator asked to come on stage and who has not answered. The placeholder is the display name.
 #: src/features/voice/utils/StageMessageDescriptors.ts
@@ -2380,6 +2399,10 @@ msgstr "{name}, no palco"
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "{name}, on stage, muted"
 msgstr "{name}, no palco, microfone silenciado"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "{name}, project"
+msgstr ""
 
 #. Time window preset label for a single-hour interval. The number is interpolated.
 #: src/features/app/config/TimeWindowPresets.ts
@@ -3125,6 +3148,14 @@ msgstr "{username} iniciou o palco."
 msgid "{username}'s poll {question} has closed."
 msgstr "A sondagem {question} de {username} terminou."
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "{uses, plural, one {# use} other {# uses}}"
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "{uses} of {max} uses"
+msgstr ""
+
 #. Download speed in kilobytes per second in the desktop update window. {value} is an already formatted number. Use the local abbreviation.
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "{value} KB/s"
@@ -3193,16 +3224,24 @@ msgstr "#operators"
 msgid "#operators in Fluxer Labs"
 msgstr "#operators no Fluxer Labs"
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "+ Add game server"
+msgstr ""
+
 #: src/features/forge/board/BoardText.ts
 msgid "+ Add link"
 msgstr ""
 
 #: src/features/forge/board/BoardText.ts
-msgid "+ Add task"
+msgid "+ Add pull request"
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "+ Add stage"
 msgstr ""
 
 #: src/features/forge/board/BoardText.ts
-msgid "+ Area"
+msgid "+ Add task"
 msgstr ""
 
 #: src/features/forge/board/BoardText.ts
@@ -3444,6 +3483,10 @@ msgstr "2 membros (a escrever)"
 msgid "2 to 32 characters, using only letters, numbers, and underscores."
 msgstr "Entre 2 e 32 caracteres, só com letras, números e underscores."
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "2 to 8 capital letters or digits, starting with a letter. Cards read {example}."
+msgstr ""
+
 #. Ban duration option in the destructive ban-member modal for a two-week temporary ban.
 #: src/features/moderation/components/modals/BanMemberModal.tsx
 msgid "2 weeks"
@@ -3640,6 +3683,10 @@ msgstr "uma extensão de ficheiro, p. ex. png"
 msgid "a forwarded message"
 msgstr "uma mensagem reencaminhada"
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "A game server code is 1 to 8 capital letters or digits (BR)."
+msgstr ""
+
 #. Description text in the bot profile section.
 #: src/features/user/components/modals/tabs/applications_tab/application_detail/BotProfileSection.tsx
 msgid "A helpful bot that does amazing things!"
@@ -3695,7 +3742,7 @@ msgstr "Um moderador vai iniciá-lo em breve."
 msgid "A new desktop version is available. Download the installer, then run it to update {productName}."
 msgstr "Há uma nova versão para computador disponível. Transfere o instalador e executa-o para atualizar o {productName}."
 
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/ProjectText.ts
 msgid "A new key replaces the old one; anything still using the old key stops working."
 msgstr ""
 
@@ -3721,6 +3768,14 @@ msgstr "É adicionado um número a seguir ao teu nome de utilizador, como {examp
 msgid "A one-time purchase that comes with a numbered certificate."
 msgstr "Uma compra única que inclui um certificado numerado."
 
+#: src/features/forge/docs/DocsText.ts
+msgid "A page needs a title."
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "A page of this project, on a line of its own"
+msgstr ""
+
 #. Description for has:poll. Sentence case, no trailing punctuation.
 #: src/features/search/utils/SearchUtils.ts
 msgid "a poll"
@@ -3730,6 +3785,10 @@ msgstr "uma sondagem"
 #: src/features/auth/components/pages/oauth_authorize_page/state/useAuthorizeFlow.ts
 msgid "A redirect_uri is required when the bot scope is not the only scope."
 msgstr "É necessário um redirect_uri quando o âmbito bot não é o único âmbito."
+
+#: src/features/forge/docs/DocsText.ts
+msgid "A restriction narrows what roles allow, never widens it, and covers the pages inside this one. Whoever can restrict pages always sees it."
+msgstr ""
 
 #: src/features/user/components/modals/tabs/component_gallery_tab/index.tsx
 msgid "A reusable component for empty states, errors, and status messages."
@@ -3744,6 +3803,10 @@ msgstr "uma pré-visualização rica ou de ligação (não um ficheiro carregado
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "A separate profile for each community"
 msgstr "Um perfil diferente para cada comunidade"
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "A server you aren’t in"
+msgstr ""
 
 #. Where the symbol branding image appears and the recommended format, in the setup wizard. size is a file size such as 10 MB.
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
@@ -4048,6 +4111,10 @@ msgstr "Barra de ações"
 msgid "Action with both icons."
 msgstr "Ação com os dois ícones."
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Actions for {title}"
+msgstr ""
+
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #. Tab in the thread browser that lists active threads.
@@ -4087,6 +4154,10 @@ msgstr "Substituições ativas do volume de sons personalizados: {overrideCount}
 msgid "Active here"
 msgstr "Ativo aqui"
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Active invites"
+msgstr ""
+
 #. Developer premium-state scenario label.
 #: src/features/devtools/components/PremiumScenarioOptions.ts
 msgid "Active monthly subscriber"
@@ -4120,6 +4191,7 @@ msgid "Activities"
 msgstr "Atividades"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
+#: src/features/forge/projects/settings/SettingsText.ts
 #: src/features/user/components/settings_utils/section_registry/AppearanceSections.ts
 msgid "Activity"
 msgstr "Atividade"
@@ -4224,6 +4296,14 @@ msgstr "Adicionar um atalho de teclado"
 msgid "Add a label"
 msgstr "Adicionar uma etiqueta"
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Add a page inside"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Add a page inside {title}"
+msgstr ""
+
 #. Body of the optional, dismissible offer to add a passkey.
 #: src/features/auth/components/modals/AuthenticatorOfferModal.tsx
 msgid "Add a passkey to sign in with your fingerprint, face or screen lock. You can also do this later in settings."
@@ -4248,6 +4328,14 @@ msgstr "Adiciona uma palavra-passe ou uma chave de acesso, ou confirma o teu end
 #: src/features/user/components/modals/tabs/account_security_tab/SsoDisconnectRow.tsx
 msgid "Add a password or passkey, or confirm your email address to sign in with emailed codes, before you disconnect single sign-on."
 msgstr "Adiciona uma palavra-passe ou uma chave de acesso, ou confirma o teu endereço de e-mail para iniciares sessão com códigos enviados por e-mail, antes de desligares o início de sessão único."
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Add a person"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Add a role"
+msgstr ""
 
 #. Empty state of the Roles page for community managers when no self-assignable role sections exist.
 #: src/features/guild/components/self_assignable_roles/SelfAssignableRolesView.tsx
@@ -4582,7 +4670,7 @@ msgstr "Adicionar outra reação"
 msgid "Add answer"
 msgstr "Adicionar resposta"
 
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/settings/SettingsText.ts
 msgid "Add area"
 msgstr ""
 
@@ -4600,6 +4688,10 @@ msgstr "Adiciona pelo menos um cargo."
 #: src/features/auth/components/pages/oauth_authorize_page/OAuthCommunityStep.tsx
 msgid "Add bot to a destination"
 msgstr "Adicionar o bot a um destino"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Add cards to the board."
+msgstr ""
 
 #. Generic action label that opens the create-channel flow from inside a category or sidebar.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
@@ -4995,6 +5087,10 @@ msgstr "Adicionado aos multimédia guardados"
 msgid "Address"
 msgstr "Endereço"
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Address name"
+msgstr ""
+
 #. Description for the custom profile option in the voice tab.
 #: src/features/user/components/modals/tabs/UserVoiceTab.tsx
 msgid "Adjust noise suppression, echo cancellation, and gain yourself."
@@ -5184,6 +5280,10 @@ msgstr "Todas as <0/>, para sempre. Sem faturação nem renovações."
 msgid "All actions"
 msgstr "Todas as ações"
 
+#: src/features/forge/board/BoardText.ts
+msgid "All areas"
+msgstr ""
+
 #. Message search scope menu item. Searches across every joined community.
 #. Short label in the entrance sound section. Keep it concise.
 #: src/features/channel/components/SearchScopeOptions.ts
@@ -5258,7 +5358,8 @@ msgid "All messages"
 msgstr "Todas as mensagens"
 
 #: src/features/forge/board/BoardText.ts
-msgid "All priorities"
+msgctxt "forge-board"
+msgid "All servers"
 msgstr ""
 
 #: src/features/forge/staff/StaffText.ts
@@ -5277,6 +5378,7 @@ msgstr "Desde sempre"
 
 #. Type filter in Favorites settings that shows everything.
 #: src/features/favorites/components/FavoritesLibrary.tsx
+#: src/features/forge/board/BoardText.ts
 msgid "All types"
 msgstr "Todos os tipos"
 
@@ -5714,6 +5816,10 @@ msgstr "Montante"
 msgid "An animated icon and banner"
 msgstr "Um ícone e uma faixa animados"
 
+#: src/features/forge/docs/DocsText.ts
+msgid "An empty page."
+msgstr ""
+
 #. Plutonium page list item for the voice channel entrance sound perk.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "An entrance sound that plays when you join a voice channel"
@@ -5739,8 +5845,8 @@ msgstr "Ainda está a decorrer uma exportação ou importação. Tenta novamente
 msgid "An invalid status was provided. You can now close this tab and return to the app."
 msgstr "Foi indicado um estado inválido. Já podes fechar este separador e voltar à aplicação."
 
-#: src/features/forge/board/BoardText.ts
-msgid "An MCP key lets Claude Code, Codex or another MCP client read and change the board as you. Anyone with the key can do what you can on the board, so keep it private."
+#: src/features/forge/projects/ProjectText.ts
+msgid "An MCP key lets Claude Code, Codex or another MCP client work in your projects as you, wherever your roles allow it. Anyone with the key can do what you can, so keep it private."
 msgstr ""
 
 #. Short label in the authentication auth form. Keep the tone plain and specific.
@@ -6070,6 +6176,7 @@ msgstr "Qualquer valor entre 0 e {maxInviteUses}. 0 significa sem limite."
 
 #. Registration mode option where anyone can sign up.
 #: src/features/app/components/setup/SetupWizardSteps.tsx
+#: src/features/forge/board/BoardText.ts
 msgid "Anyone"
 msgstr "Qualquer pessoa"
 
@@ -6105,6 +6212,10 @@ msgstr "Qualquer pessoa que te encontre pode enviar um pedido. Desativa isto par
 #. One-line note in the gift send dialog when anyone with the link can claim the gift. A script is a program some people run to claim gifts automatically.
 #: src/features/gift/components/GiftSendModal.tsx
 msgid "Anyone who sees the link can claim it, even with a script."
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Anyone with a Forge HUB account who opens an invite link joins with the invite’s roles."
 msgstr ""
 
 #. Line in the gift list that says anyone who has the gift link can claim it.
@@ -6328,12 +6439,51 @@ msgstr "Árabe"
 msgid "Archive"
 msgstr "Arquivar"
 
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-dialog"
+msgid "Archive"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-page"
+msgid "Archive"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Archive {title}?"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Archive and move pages."
+msgstr ""
+
 #: src/features/forge/board/BoardText.ts
 msgid "Archive card"
 msgstr ""
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Archive cards"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Archive docs"
+msgstr ""
+
 #: src/features/forge/board/BoardText.ts
 msgid "Archive this card? It leaves the board."
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Archived by {name}, {date}"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Archived pages"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-dialog"
+msgid "Archived pages"
 msgstr ""
 
 #. Confirm dialog body before deleting a channel.
@@ -6431,11 +6581,16 @@ msgid "Area"
 msgstr ""
 
 #: src/features/forge/board/BoardText.ts
-msgid "Area name"
+msgid "Areas"
 msgstr ""
 
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/settings/SettingsText.ts
+msgctxt "forge-settings"
 msgid "Areas"
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Areas group cards by team or topic. An area that cards still use can’t be deleted."
 msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
@@ -6507,6 +6662,18 @@ msgstr "Recurso"
 #: src/features/user/components/settings_utils/section_registry/ThemesSections.ts
 msgid "Assets"
 msgstr "Recursos"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Assigned to {name}"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Assigned to me"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Assignee"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/AccessibilityIndex.ts
@@ -7183,6 +7350,10 @@ msgstr ""
 msgid "Back to the results"
 msgstr ""
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Back to the server"
+msgstr ""
+
 #. Tooltip / aria label on the back button that returns from the call view to the voice channel view.
 #: src/features/voice/components/VoiceCallView.tsx
 msgid "Back to voice channel"
@@ -7541,6 +7712,10 @@ msgstr "Taxa de bits"
 msgid "Black"
 msgstr "Preto"
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Blank page"
+msgstr ""
+
 #. Generic destructive action label that blocks a user.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/moderation/utils/ModerationMessageDescriptors.ts
@@ -7614,6 +7789,21 @@ msgstr "Bloquear utilizador"
 msgid "Blocked"
 msgstr "Bloqueados"
 
+#: src/features/forge/board/BoardText.ts
+msgctxt "forge-card-field"
+msgid "Blocked"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgctxt "forge-card-marker"
+msgid "Blocked"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-page"
+msgid "Blocked"
+msgstr ""
+
 #. Report flow: disabled button label shown after the reporter blocked the one reported user. A state of that single person, not a list of blocked users. Use the singular or an impersonal past participle.
 #: src/features/moderation/components/report_flow/ReportFlowCopy.ts
 msgctxt "report-flow-blocked-button"
@@ -7642,6 +7832,10 @@ msgstr "Utilizadores bloqueados"
 msgid "Blockquotes"
 msgstr "Citações em bloco"
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Blocks to insert"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/LinkedAccountsIndex.ts
 msgid "Bluesky"
@@ -7665,7 +7859,17 @@ msgstr "Desfocar"
 msgid "Blur strength"
 msgstr "Intensidade da desfocagem"
 
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/ProjectText.ts
+msgid "Board"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgctxt "forge-permissions"
+msgid "Board"
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgctxt "forge-settings"
 msgid "Board"
 msgstr ""
 
@@ -7965,6 +8169,10 @@ msgstr "Os navegadores só permitem isto em sites que usam HTTPS, e esta instân
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "Browsers set to a dark theme show this instead of the favicon. Add one when your favicon is too dark to see on a dark tab. Use a square PNG, at least 64 by 64 pixels and up to {size}."
 msgstr "Os navegadores com tema escuro mostram isto em vez do favicon. Adiciona um quando o teu favicon for demasiado escuro para se ver num separador escuro. Usa um PNG quadrado com pelo menos 64 por 64 píxeis e até {size}."
+
+#: src/features/forge/board/BoardText.ts
+msgid "Bug"
+msgstr ""
 
 #: src/features/forge/staff/StaffText.ts
 msgctxt "forge-ticket-category"
@@ -8287,6 +8495,10 @@ msgstr "As câmaras e os dispositivos de captura virtuais escolhem-se aqui no {p
 msgid "Cameras are off above {voiceChannelCameraUserLimit} participants"
 msgstr "As câmaras ficam desligadas acima de {voiceChannelCameraUserLimit} participantes"
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Can edit"
+msgstr ""
+
 #. Shown next to a community in the privacy setup modal. Its members can send the user direct messages.
 #: src/features/user/components/modals/PrivacySetupModal.tsx
 msgid "Can message you"
@@ -8296,6 +8508,10 @@ msgstr "Pode enviar-te mensagens"
 #: src/features/app/components/setup/SetupPolicySteps.tsx
 msgid "Can people send each other direct messages?"
 msgstr "As pessoas podem enviar mensagens diretas umas às outras?"
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Can read"
+msgstr ""
 
 #. Setup wizard title for choosing whether usernames are unique on an email sign-in instance.
 #: src/features/app/components/setup/SetupIdentitySteps.tsx
@@ -8530,6 +8746,14 @@ msgstr "Os dispositivos de captura usam a predefinição Jogos."
 msgid "Capture entire system audio"
 msgstr "Capturar todo o áudio do sistema"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Card"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Card · {stage}"
+msgstr ""
+
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/fields/GuildInviteSplashSettingsField.tsx
 msgid "Card alignment"
 msgstr "Alinhamento do cartão"
@@ -8538,6 +8762,31 @@ msgstr "Alinhamento do cartão"
 #: src/features/ui/card_alignment_controls/CardAlignmentControls.tsx
 msgid "Card alignment controls"
 msgstr "Controlos de alinhamento do cartão"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Card key"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Card number, like {example}"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Card to link"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-editor"
+msgid "Cards"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Cards can be tagged with these codes, like BR."
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Cards to mention"
+msgstr ""
 
 #. Screen reader role description for the slideshow in the Operator Pass checkout dialog. Screen readers announce it after the slideshow name. Use the usual accessibility term for a rotating set of slides, in lowercase where the language allows.
 #: src/features/premium/components/operator_pass/checkout/OperatorPassShowcase.tsx
@@ -8647,6 +8896,10 @@ msgstr "Alterar"
 msgid "Change {row}"
 msgstr "Alterar {row}"
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Change a card’s stage and its place in a column."
+msgstr ""
+
 #. Title of the modal where the user picks an avatar source (file upload or GIF provider). Keep it concise.
 #: src/features/user/components/modals/tabs/my_profile_tab/AvatarUploader.tsx
 msgid "Change avatar"
@@ -8662,6 +8915,10 @@ msgstr "Alterar fundo"
 #: src/features/user/components/modals/tabs/my_profile_tab/BannerUploader.tsx
 msgid "Change banner"
 msgstr "Alterar banner"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Change cards they created or are assigned to."
+msgstr ""
 
 #. Title of the modal where the user picks a community chat embed background source. Keep it concise. Keep the tone plain and specific.
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/fields/GuildEmbedSplashUploadField.tsx
@@ -8681,6 +8938,10 @@ msgstr "Alterar e-mail"
 #: src/features/user/utils/UserMessageDescriptors.ts
 msgid "Change emoji"
 msgstr "Alterar emoji"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Change every card on the board."
+msgstr ""
 
 #. Completion in the quick CSS editor that inserts a :root rule, where theme variables are set.
 #: src/features/theme_settings/editor/CssCompletions.ts
@@ -8731,6 +8992,10 @@ msgstr "Alterar fundo do convite"
 msgid "Change language"
 msgstr "Alterar idioma"
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Change members’ roles, remove members and delete any comment."
+msgstr ""
+
 #. Group DM action that lets the current user change their own nickname in the group.
 #: src/features/ui/action_menu/GroupDMContextMenu.tsx
 msgid "Change my group nickname"
@@ -8773,6 +9038,10 @@ msgstr "Alterar palavra-passe"
 msgid "Change password form"
 msgstr "Formulário de alteração de palavra-passe"
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Change roles"
+msgstr ""
+
 #. Description of the "Colors and fonts" section in Settings > Themes. Quick CSS is custom CSS the user writes.
 #: src/features/theme_settings/components/ColorsAndFontsSection.tsx
 msgid "Change single colors and fonts of the base theme. Your changes are saved in the quick CSS of the theme you're editing."
@@ -8789,6 +9058,14 @@ msgstr "Alterar transmissão"
 #: src/features/voice/components/modals/ScreenSharePickerModal.tsx
 msgid "Change stream source"
 msgstr "Alterar origem da transmissão"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Change the board’s stages and areas."
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Change the icon"
+msgstr ""
 
 #. Settings search entry description. One-line summary of what the settings search entry controls.
 #: src/features/user/components/settings_utils/search_index/MyProfileIndex.ts
@@ -9097,6 +9374,10 @@ msgstr "As alterações aparecem na aplicação enquanto escreves. Seleciona «G
 #: src/features/theme_settings/components/QuickCssFiles.tsx
 msgid "Changes show in the app when you select \"Apply changes\"."
 msgstr "As alterações aparecem na aplicação quando selecionas «Aplicar alterações»."
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Changing the address name changes the project’s links; old links stop working."
+msgstr ""
 
 #. Fallback channel-name placeholder used inside the textarea message hint when no name is available. Lowercase.
 #. Lowercase generic channel type label used inside channel-list accessible text.
@@ -9488,7 +9769,7 @@ msgstr "A verificar a permissão de gravação do ecrã..."
 msgid "Checking the sign-in request…"
 msgstr "A verificar o pedido de início de sessão…"
 
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/ProjectText.ts
 msgid "Checking your key…"
 msgstr ""
 
@@ -9602,6 +9883,10 @@ msgstr "Escolhe uma nova palavra-passe."
 msgid "Choose a new password. You get a new recovery kit and this one stops working."
 msgstr "Escolhe uma nova palavra-passe. Recebes um novo kit de recuperação e este deixa de funcionar."
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Choose a page from the list, or search for one."
+msgstr ""
+
 #. Placeholder of the person picker in the gift send dialog.
 #: src/features/gift/components/GiftRecipientField.tsx
 msgid "Choose a person"
@@ -9609,6 +9894,10 @@ msgstr ""
 
 #: src/features/forge/board/BoardText.ts
 msgid "Choose a PNG, JPEG or WebP image of up to 12 MB."
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Choose a server"
 msgstr ""
 
 #: src/features/forge/board/BoardText.ts
@@ -9660,10 +9949,6 @@ msgstr "Escolher uma conta…"
 msgid "Choose an action."
 msgstr "Escolhe uma ação."
 
-#: src/features/forge/board/BoardText.ts
-msgid "Choose an area. Add one with + Area first if there are none."
-msgstr ""
-
 #. Button or menu action label in the custom status bottom sheet. Keep it concise.
 #: src/features/user/utils/UserMessageDescriptors.ts
 msgid "Choose an emoji"
@@ -9678,6 +9963,10 @@ msgstr "Escolhe uma imagem ou larga-a aqui"
 #: src/features/user/components/modals/tabs/component_gallery_tab/SelectionsTab.tsx
 msgid "Choose an option"
 msgstr "Escolher uma opção"
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Choose at least one role."
+msgstr ""
 
 #. Button or menu action label in the background image gallery modal. Keep it concise.
 #: src/features/theme/components/modals/BackgroundImageGalleryModal.tsx
@@ -9997,7 +10286,7 @@ msgstr ""
 msgid "Claimed on {date}"
 msgstr ""
 
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/ProjectText.ts
 msgid "Claude Code: run this in a terminal"
 msgstr ""
 
@@ -10072,6 +10361,10 @@ msgstr "Limpar estado personalizado"
 #: src/features/channel/components/MessageActionUtils.tsx
 msgid "Clear every reaction from this message?"
 msgstr "Limpar todas as reações desta mensagem?"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Clear filters"
+msgstr ""
 
 #. Accessible label for the clear button in the friends-tab search input of the quick switcher.
 #: src/features/search/components/bottomsheets/QuickSwitcherBottomSheet.tsx
@@ -10409,6 +10702,10 @@ msgstr "Privados fechados"
 msgid "Closed the thread"
 msgstr "Fechou o tópico"
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Closing"
+msgstr ""
+
 #. Label of a text field in the checkout dialogs, shown only to buyers in Brazil after they tick "I'm buying for a business". CNPJ is the Brazilian company registration number, keep the abbreviation CNPJ as is in every language.
 #: src/features/premium/components/BusinessPurchaseField.tsx
 msgid "CNPJ (optional)"
@@ -10425,6 +10722,7 @@ msgid "Coal theme"
 msgstr "Tema Carvão"
 
 #. Generic field label for a short verification or backup code the user types in.
+#: src/features/forge/projects/ProjectText.ts
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 #: src/features/invite/components/InviteListItem.tsx
 #: src/features/moderation/components/report/ReportBreadcrumbs.tsx
@@ -10480,7 +10778,7 @@ msgstr "Códigos"
 msgid "Codes from your authenticator app are your second step when you sign in."
 msgstr "Os códigos da tua aplicação de autenticação são o segundo passo quando inicias sessão."
 
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/ProjectText.ts
 msgid "Codex: add this to ~/.codex/config.toml"
 msgstr ""
 
@@ -10593,6 +10891,16 @@ msgstr "Cores"
 msgid "Colors and fonts"
 msgstr "Cores e tipos de letra"
 
+#: src/features/forge/projects/ProjectText.ts
+msgctxt "forge-project"
+msgid "Colour"
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgctxt "forge-role"
+msgid "Colour"
+msgstr ""
+
 #: src/features/user/components/modals/tabs/component_gallery_tab/SelectionsTab.tsx
 msgid "Combobox"
 msgstr "Caixa de combinação"
@@ -10622,6 +10930,24 @@ msgstr "separadas, por vírgulas"
 msgid "Commands"
 msgstr "Comandos"
 
+#: src/features/forge/board/BoardText.ts
+msgctxt "forge-comment-send"
+msgid "Comment"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgctxt "forge-permission"
+msgid "Comment"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Comment on cards."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Comments"
+msgstr ""
+
 #. Helper text in the forward modal explaining why the optional comment field is disabled when at least one selected target has slowmode active.
 #: src/features/messaging/components/modals/ForwardModal.tsx
 msgid "Comments are disabled because one or more selected channels have slowmode on. The comment would be blocked by slowmode right after the forward."
@@ -10636,6 +10962,10 @@ msgstr "Os comentários estão desativados porque o modo lento está ativo em {f
 #: src/features/messaging/components/modals/ForwardModal.tsx
 msgid "Comments are unavailable while slowmode is on."
 msgstr "Os comentários não estão disponíveis enquanto o modo lento estiver ativo."
+
+#: src/features/forge/board/BoardText.ts
+msgid "Comments open once the card is created."
+msgstr ""
 
 #. Short label in the privacy dashboard. Keep it concise.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/PrivacySafetyTabInline.tsx
@@ -11035,6 +11365,10 @@ msgstr "Configura os motores de pesquisa usados a partir do texto selecionado"
 msgid "Configure spellcheck, dictionaries, and personal words"
 msgstr "Configura a verificação ortográfica, os dicionários e as palavras pessoais"
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Configure the board"
+msgstr ""
+
 #. Settings search entry description. One-line summary of what the settings search entry controls.
 #: src/features/user/components/settings_utils/search_index/ChatSettingsIndex.ts
 msgid "Configure translator providers used from selected text"
@@ -11359,7 +11693,11 @@ msgstr "Liga um ecrã e tenta novamente."
 msgid "Connect a microphone and try again."
 msgstr "Liga um microfone e tenta novamente."
 
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/ProjectText.ts
+msgid "Connect an AI assistant to this project. It never does more than its owner can."
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
 msgid "Connect Claude or Codex"
 msgstr ""
 
@@ -11809,7 +12147,7 @@ msgstr "Cópias pausadas"
 #: src/features/auth/components/modals/BackupCodesModal.tsx
 #: src/features/auth/components/modals/RecoveryKitModal.tsx
 #: src/features/channel/components/textarea/TextareaContextMenu.tsx
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/ProjectText.ts
 #: src/features/gift/components/GiftSendModal.tsx
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 #: src/features/theme_settings/components/QuickCssFiles.tsx
@@ -12011,12 +12349,18 @@ msgstr "Copiar linhas para hyprland.lua"
 #. Generic action label that copies a URL to the clipboard.
 #. Menu item that copies the link of a favorite.
 #: src/features/favorites/components/FavoritesMessages.ts
+#: src/features/forge/projects/settings/SettingsText.ts
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabButtonsTab.tsx
 #: src/features/user/components/modals/tabs/component_gallery_tab/index.tsx
 #: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
 msgid "Copy link"
 msgstr "Copiar ligação"
+
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-page"
+msgid "Copy link"
+msgstr ""
 
 #. Tooltip and aria label for a settings page header action that copies a deep link to that page.
 #: src/features/app/components/dialogs/shared/SettingsHeadingLinkButton.tsx
@@ -12804,6 +13148,10 @@ msgstr "Não foi possível guardar a etiqueta: {detail}"
 msgid "Couldn't save your changes. Try again."
 msgstr "Não foi possível guardar as alterações. Tenta novamente."
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Couldn’t save: {reason}"
+msgstr ""
+
 #. Toast when saving the Operators' wall settings or the welcome in #operators failed.
 #: src/features/premium/utils/PremiumMessageDescriptors.ts
 msgid "Couldn't save. Try again."
@@ -13117,6 +13465,10 @@ msgstr "Criar uma sondagem"
 msgid "Create a recovery kit to reset a forgotten password"
 msgstr "Cria um kit de recuperação para repor uma palavra-passe esquecida"
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Create a server for this project"
+msgstr ""
+
 #. Button that creates the administrator account in the setup wizard.
 #. Generic authentication action label for starting or submitting account creation.
 #: src/features/app/components/setup/SetupAccountStep.tsx
@@ -13142,6 +13494,10 @@ msgstr "Criar uma conta"
 msgid "Create an account to claim your gift"
 msgstr "Cria uma conta para resgatar a tua oferta"
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Create and link"
+msgstr ""
+
 #. Settings search entry description. One-line summary of what the settings search entry controls.
 #: src/features/user/components/settings_utils/search_index/ApplicationsIndex.ts
 msgid "Create and manage applications and bots for your account"
@@ -13152,6 +13508,10 @@ msgstr "Cria e gere aplicações e bots para a tua conta"
 #: src/features/user/utils/UserMessageDescriptors.ts
 msgid "Create application"
 msgstr "Criar aplicação"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Create cards"
+msgstr ""
 
 #. Generic action label that creates a new channel category or favorites category.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
@@ -13180,6 +13540,10 @@ msgstr "Formulário de criação de comunidade"
 msgid "Create DM"
 msgstr "Criar mensagem direta"
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Create docs"
+msgstr ""
+
 #. Permission name: allows uploading custom emoji and stickers.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Create emoji & stickers"
@@ -13203,6 +13567,7 @@ msgid "Create group DM"
 msgstr "Criar grupo"
 
 #: src/features/channel/components/modals/channel_tabs/ChannelInvitesTab.tsx
+#: src/features/forge/projects/settings/SettingsText.ts
 msgid "Create invite"
 msgstr "Criar convite"
 
@@ -13211,7 +13576,11 @@ msgstr "Criar convite"
 msgid "Create invite links"
 msgstr "Criar ligações de convite"
 
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/ProjectText.ts
+msgid "Create invite links with roles no higher than their own."
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
 msgid "Create key"
 msgstr ""
 
@@ -13235,6 +13604,14 @@ msgstr "Criar nova ligação"
 msgid "Create or join a community"
 msgstr "Criar ou entrar numa comunidade"
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Create page"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Create pages."
+msgstr ""
+
 #. Menu item that opens the form for creating a poll in the current channel.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Create poll"
@@ -13254,6 +13631,10 @@ msgstr "Criar publicações"
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Create private threads"
 msgstr "Criar tópicos privados"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Create project"
+msgstr ""
 
 #. Permission name. Lets members start threads everyone in the channel can see.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
@@ -13277,6 +13658,10 @@ msgstr "Criar cargo"
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 msgid "Create tag"
 msgstr "Criar etiqueta"
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Create the first page"
+msgstr ""
 
 #: src/features/channel/components/modals/UnaddableRecipientsConfirmModal.tsx
 msgid "Create the group DM with the remaining {addableCount, plural, one {# recipient} other {# recipients}} and skip the others?"
@@ -13307,6 +13692,10 @@ msgstr "Cria a tua conta"
 #: src/features/user/components/modals/tabs/applications_tab/ApplicationsList.tsx
 msgid "Create your first application to get started with the {apiName}."
 msgstr "Cria a tua primeira aplicação para começares a usar a {apiName}."
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Create, change and delete roles."
+msgstr ""
 
 #. Permission description in the role/permission editor for the Manage Channels permission. Covers channel and category lifecycle operations.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
@@ -13347,6 +13736,14 @@ msgstr "Criado {createdAt}"
 #: src/features/webhook/components/WebhookListItem.tsx
 msgid "Created by {creatorDisplayName} on {createdAt}"
 msgstr "Criado por {creatorDisplayName} em {createdAt}"
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Created by {name}"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Created by {name}, {date}"
+msgstr ""
 
 #: src/features/invite/components/InviteListItem.tsx
 msgid "Created:"
@@ -14262,6 +14659,11 @@ msgstr "Por predefinição, está desativado no telemóvel para poupar bateria e
 msgid "Delete"
 msgstr "Eliminar"
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgctxt "forge-role"
+msgid "Delete"
+msgstr ""
+
 #: src/features/input/utils/KeybindUtils.ts
 msgctxt "keyboard-key-name"
 msgid "Delete"
@@ -14321,6 +14723,10 @@ msgstr "Eliminar todas as mensagens"
 msgid "Delete application"
 msgstr "Eliminar aplicação"
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Delete area {name}"
+msgstr ""
+
 #. Generic action label that removes an attachment from the upload tray / message.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Delete attachment"
@@ -14341,6 +14747,10 @@ msgstr "Eliminar categoria"
 #: src/features/channel/utils/ChannelMessageDescriptors.ts
 msgid "Delete channel"
 msgstr "Eliminar canal"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Delete comment"
+msgstr ""
 
 #. Button or menu action label in the guild delete modal. Keep it concise. Keep the tone plain and specific.
 #. Destructive footer button in community settings. Opens the delete-community confirmation.
@@ -14465,6 +14875,10 @@ msgstr "Eliminar multimédia guardada"
 msgid "Delete section {sectionNumber}"
 msgstr "Eliminar secção {sectionNumber}"
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Delete stage"
+msgstr ""
+
 #. Destructive action that deletes the selected sticker.
 #: src/features/emoji/components/stickers/StickerGridItem.tsx
 msgid "Delete sticker"
@@ -14484,6 +14898,10 @@ msgstr "Eliminar etiqueta"
 #: src/features/ui/action_menu/items/CategoryMenuData.tsx
 msgid "Delete the category \"{categoryName}\"? Can't be undone."
 msgstr "Eliminar a categoria «{categoryName}»? Esta ação não pode ser anulada."
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Delete the role {name}? Its members keep their other roles."
+msgstr ""
 
 #. Menu item and confirm button in Settings > Themes that deletes a theme from this device.
 #: src/features/theme_settings/components/YourThemesSection.tsx
@@ -14549,6 +14967,10 @@ msgstr "Eliminar as tuas mensagens neste tópico?"
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogMemberMessages.ts
 msgid "Deleted {duration} of the member's recent message history"
 msgstr "Eliminou o histórico de mensagens do membro de um período de {duration} antes do banimento"
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Deleted page"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
@@ -15380,6 +15802,11 @@ msgstr "Discriminador"
 msgid "Dismiss"
 msgstr "Dispensar"
 
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-docs"
+msgid "Dismiss"
+msgstr ""
+
 #. Button that dismisses the failed voice connection status banner.
 #: src/features/voice/components/voice_connection_status/VoiceConnectionStatusInner.tsx
 msgctxt "voice-connection-status"
@@ -15599,6 +16026,15 @@ msgstr "Acoplar à direita"
 #: src/features/theme_settings/components/DesktopWindowSection.tsx
 msgid "Docked DevTools and windows partially off-screen can render a gray background instead of staying transparent."
 msgstr "As DevTools acopladas e as janelas parcialmente fora do ecrã podem mostrar um fundo cinzento em vez de ficarem transparentes."
+
+#: src/features/forge/docs/DocsText.ts
+#: src/features/forge/projects/ProjectText.ts
+msgid "Docs"
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Docs arrive in the next update; these permissions take effect then."
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/ApplicationsIndex.ts
@@ -15987,6 +16423,10 @@ msgid "Drop to upload background"
 msgstr "Larga para carregar o fundo"
 
 #: src/features/forge/board/BoardText.ts
+msgid "Due {date}"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
 msgid "Due date"
 msgstr ""
 
@@ -16106,6 +16546,11 @@ msgstr "Cancelamento de eco"
 msgid "Edit"
 msgstr "Editar"
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgctxt "forge-role"
+msgid "Edit"
+msgstr ""
+
 #. placeholder {0}: selectedRoleWithUpdates.name
 #: src/features/guild/components/modals/guild_tabs/guild_roles_tab/RoleEditor.tsx
 msgid "Edit \"{0}\""
@@ -16137,6 +16582,14 @@ msgstr "Editar texto alternativo"
 #: src/features/messaging/components/modals/EditAltTextModal.tsx
 msgid "Edit alt text form"
 msgstr "Formulário de edição do texto alternativo"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Edit any card"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Edit any page."
+msgstr ""
 
 #. Settings search entry description. One-line summary of what the settings search entry controls.
 #: src/features/user/components/settings_utils/search_index/ApplicationsIndex.ts
@@ -16203,6 +16656,10 @@ msgstr "Editar CSS"
 #: src/features/theme_settings/components/YourThemesSection.tsx
 msgid "Edit details"
 msgstr "Editar detalhes"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Edit docs"
+msgstr ""
 
 #. Title of the dialog that changes who can claim a gift that was already sent.
 #: src/features/gift/components/GiftSendModal.tsx
@@ -16271,6 +16728,10 @@ msgstr "Editar ou eliminar emojis e autocolantes criados por outros membros."
 msgid "Edit overwrites for roles and members in this channel."
 msgstr "Editar substituições para cargos e membros neste canal."
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Edit own cards"
+msgstr ""
+
 #: src/features/app/components/floating/UserAreaPopout.tsx
 #: src/features/app/components/pages/YouPage.tsx
 #: src/features/user/components/modals/UserProfileMobileSheet.tsx
@@ -16293,6 +16754,10 @@ msgstr "Editar mensagem publicada?"
 #: src/features/user/components/modals/tabs/chat_settings_tab/AddCustomSearchEngineModal.tsx
 msgid "Edit reverse image search engine"
 msgstr "Editar motor de pesquisa inversa de imagens"
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Edit role"
+msgstr ""
 
 #. Accessible label for the edit button on a saved media tile in the picker.
 #. Action that opens the editor for a saved media (favorite meme) entry.
@@ -16694,6 +17159,14 @@ msgstr "Edição vazia"
 msgid "Empty favorites"
 msgstr "Favoritos vazios"
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Empty: never expires."
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Empty: no limit."
+msgstr ""
+
 #. Button or menu action label in the invites disable invites button. Keep it concise.
 #. Primary button label in the enable-invites confirmation modal.
 #: src/features/app/components/layout/GuildLayout.tsx
@@ -17029,7 +17502,7 @@ msgid "End-to-end encryption is unavailable because an unsupported participant i
 msgstr "A encriptação ponto a ponto não está disponível porque está neste canal de voz um participante não suportado."
 
 #. Voice stats field label (mobile voice lobby). Shows the voice server endpoint hostname.
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/ProjectText.ts
 #: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
 msgid "Endpoint"
 msgstr "Endpoint"
@@ -17105,7 +17578,8 @@ msgstr "Introduz um nome com 1 a 80 caracteres."
 msgid "Enter a name, or turn off \"Show me on the Operators' wall\"."
 msgstr "Introduz um nome ou desativa «Mostrar-me no mural dos Operators»."
 
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/ProjectText.ts
+#: src/features/forge/projects/settings/SettingsText.ts
 msgid "Enter a name."
 msgstr ""
 
@@ -17171,6 +17645,10 @@ msgstr "Introduz um nome de utilizador válido ({exampleFluxerTagFull})."
 #: src/features/channel/components/direct_message/AddFriendForm.tsx
 msgid "Enter a valid username."
 msgstr "Introduz um nome de utilizador válido."
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Enter a whole number from 1 to {max}, or leave it empty."
+msgstr ""
 
 #. Error under the from address field in the setup wizard.
 #: src/features/app/components/setup/SetupEmailSteps.tsx
@@ -17505,6 +17983,10 @@ msgstr "Todas as contas que usam o tema da aplicação para computador recebem e
 msgid "Every account you add to this desktop app uses the same theme, on any instance. Turn this off to use this account's own theme. Its own theme stays saved either way."
 msgstr "Todas as contas que adicionas a esta aplicação para computador usam o mesmo tema, em qualquer instância. Desativa isto para usares o tema desta conta. O tema da conta fica guardado em qualquer caso."
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Every change in the project, newest first."
+msgstr ""
+
 #. Short label in the text to speech. Keep it concise.
 #: src/features/user/components/modals/tabs/notifications_tab/TextToSpeech.tsx
 msgid "Every channel"
@@ -17538,6 +18020,14 @@ msgstr ""
 msgid "Every pass from this order that is still on your account ends now, and our records show their certificate pages as canceled."
 msgstr "Todos os passes desta encomenda que ainda estão na tua conta terminam agora, e os nossos registos mostram as respetivas páginas de certificado como canceladas."
 
+#: src/features/forge/board/BoardText.ts
+msgid "Every pull request needs a valid http or https address."
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Every stage needs a name."
+msgstr ""
+
 #. Profile timezone privacy option label. Allows anyone who can view the full profile to see local time.
 #: src/features/connection/components/modals/EditConnectionModal.tsx
 #: src/features/user/components/modals/tabs/my_profile_tab/TimezoneProfileSettings.tsx
@@ -17569,6 +18059,10 @@ msgstr "Todos em {channel} vão poder ouvir-te."
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
 msgid "Everyone in the call gets {premiumProductName} stream quality for free, with up to 4K source resolution and 60 fps."
 msgstr "Todos na chamada recebem gratuitamente a qualidade de transmissão do {premiumProductName}, com resolução de origem até 4K e 60 fps."
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Everyone in the project who can read docs can open this page."
+msgstr ""
 
 #. Body of the confirmation dialog before a moderator ends a live stage, when ending it disconnects everyone.
 #: src/features/voice/utils/StageMessageDescriptors.ts
@@ -17769,8 +18263,16 @@ msgstr "Expirou a <0>{expiredDate}</0>. <1/> já não estão ativas. Podes volta
 msgid "Expires"
 msgstr "Expira"
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Expires {date}"
+msgstr ""
+
 #: src/features/forge/staff/StaffText.ts
 msgid "Expires {time}"
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Expires after (days)"
 msgstr ""
 
 #. Label in the channel and chat attachment mosaic. Preserve {earliest}, {latest}; they are inserted by code.
@@ -18372,6 +18874,18 @@ msgstr "Opções dos Favoritos"
 msgid "Favorites settings"
 msgstr "Definições dos Favoritos"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Feature"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Feature page"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Feature page sections"
+msgstr ""
+
 #. Short label in the feature temporarily disabled modal.
 #: src/features/app/components/alerts/FeatureTemporarilyDisabledModal.tsx
 msgid "Feature temporarily disabled"
@@ -18514,6 +19028,10 @@ msgstr "Filtrar por data de criação da conta"
 msgid "Filter by action"
 msgstr "Filtrar por ação"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Filter by assignee"
+msgstr ""
+
 #: src/features/forge/staff/StaffText.ts
 msgid "Filter by category"
 msgstr ""
@@ -18527,6 +19045,10 @@ msgstr "Filtrar por canal"
 #: src/features/search/components/search/HasFilterSheet.tsx
 msgid "Filter by content"
 msgstr "Filtrar por conteúdo"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Filter by game server"
+msgstr ""
 
 #. Accessible label for the join-source filter chip on the community members page.
 #: src/features/channel/components/guild_members_page/MembersTableHeaderRow.tsx
@@ -18545,10 +19067,6 @@ msgstr "Filtrar por idioma"
 msgid "Filter by member since"
 msgstr "Filtrar por data de entrada"
 
-#: src/features/forge/board/BoardText.ts
-msgid "Filter by priority"
-msgstr ""
-
 #. Accessible label for the role filter chip on the community members page.
 #: src/features/channel/components/guild_members_page/MembersTableHeaderRow.tsx
 msgid "Filter by roles"
@@ -18556,6 +19074,10 @@ msgstr "Filtrar por cargos"
 
 #: src/features/forge/staff/StaffText.ts
 msgid "Filter by status"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Filter by type"
 msgstr ""
 
 #. Label of the user filter dropdown in the activity log tab.
@@ -19161,38 +19683,34 @@ msgstr "Forçado desligado"
 msgid "Forge"
 msgstr "Forge"
 
-#: src/features/forge/components/ForgePage.tsx
+#: src/features/forge/components/StaffStatus.tsx
 msgid "Forge couldn’t load"
 msgstr "Não foi possível carregar o Forge"
 
-#: src/features/forge/components/ForgePage.tsx
+#: src/features/forge/components/StaffStatus.tsx
 msgid "Forge couldn’t reach the staff panel. Try again in a moment."
 msgstr "O Forge não conseguiu aceder ao painel da equipa. Tenta novamente daqui a pouco."
 
-#: src/features/forge/components/ForgePage.tsx
-msgid "Forge is ready"
-msgstr "O Forge está pronto"
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Forge HUB server"
+msgstr ""
 
-#: src/features/forge/components/ForgePage.tsx
+#: src/features/forge/components/StaffStatus.tsx
 msgid "Forge isn’t connected to the staff panel yet"
 msgstr "O Forge ainda não está ligado ao painel da equipa"
 
-#: src/features/forge/components/ForgePage.tsx
+#: src/features/forge/components/StaffStatus.tsx
 msgid "Forge isn’t set up here"
 msgstr "O Forge não está configurado aqui"
 
 #. Accessible label of the list of Forge sections. Forge is a product name.
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/ProjectText.ts
 msgid "Forge sections"
 msgstr ""
 
 #: src/features/forge/staff/StaffText.ts
 msgid "Forge shows tickets read only for now. Reply, claim or close this ticket on the staff panel."
 msgstr ""
-
-#: src/features/forge/components/ForgePage.tsx
-msgid "Forge uses your Discord account to find your staff role. Link it in Settings under Connections."
-msgstr "O Forge usa a tua conta do Discord para encontrar o teu cargo na equipa. Liga-a em Definições > Contas ligadas."
 
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/channel/components/channel_header_components/developer_tools/ToolsMenu.tsx
@@ -19610,6 +20128,15 @@ msgstr ""
 msgid "Game server"
 msgstr ""
 
+#: src/features/forge/board/BoardText.ts
+msgid "Game servers"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgctxt "forge-project"
+msgid "Game servers"
+msgstr ""
+
 #: src/features/input/utils/KeybindUtils.ts
 msgctxt "gamepad-button-name"
 msgid "Gamepad A / Cross"
@@ -19728,6 +20255,11 @@ msgstr "RGPD"
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "General"
 msgstr "Geral"
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgctxt "forge-settings"
+msgid "General"
+msgstr ""
 
 #: src/features/forge/staff/StaffText.ts
 msgid "General help"
@@ -20883,6 +21415,10 @@ msgstr "Ocultar a miniatura de pré-visualização"
 msgid "Hide requests"
 msgstr ""
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Hide the pages inside {title}"
+msgstr ""
+
 #. Settings search entry description. One-line summary of what the settings search entry controls.
 #: src/features/user/components/settings_utils/search_index/DesktopSettingsIndex.ts
 msgid "Hide the window when minimized and reopen from the tray"
@@ -21260,10 +21796,6 @@ msgstr "O ficheiro do ícone é demasiado grande. Escolhe um ficheiro com menos 
 
 #: src/features/forge/staff/StaffText.ts
 msgid "id {id} · uuid {uuid}"
-msgstr ""
-
-#: src/features/forge/board/BoardText.ts
-msgid "Ideas"
 msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
@@ -21746,6 +22278,10 @@ msgstr "Em"
 msgid "In \"Operating system\" mode, dictionaries listed above are advisory. {PRODUCT_NAME} will pass these language tags to your OS spellchecker when supported. Tags it doesn't recognize are ignored."
 msgstr "No modo «Sistema operativo», os dicionários listados acima são indicativos. O {PRODUCT_NAME} passa estas etiquetas de idioma ao corretor ortográfico do sistema operativo quando é suportado. As etiquetas que não reconhecer são ignoradas."
 
+#: src/features/forge/docs/DocsText.ts
+msgid "In {path}"
+msgstr ""
+
 #: src/features/user/components/modals/tabs/UserVoiceTab.tsx
 msgid "In a browser, push-to-talk only works while the {PRODUCT_NAME} tab is focused. Install the desktop app for system-wide push-to-talk."
 msgstr "Num navegador, «premir para falar» só funciona enquanto o separador do {PRODUCT_NAME} está em foco. Instala a aplicação para computador para teres «premir para falar» em todo o sistema."
@@ -21793,14 +22329,6 @@ msgstr ""
 
 #: src/features/forge/staff/StaffText.ts
 msgid "In game"
-msgstr ""
-
-#: src/features/forge/board/BoardText.ts
-msgid "In progress"
-msgstr ""
-
-#: src/features/forge/board/BoardText.ts
-msgid "In review"
 msgstr ""
 
 #. Green status in the voice panel at the bottom of the channel list while you are connected to a stage channel. Same idea as In voice chat.
@@ -22453,6 +22981,7 @@ msgid "Invite page preview"
 msgstr "Pré-visualização da página de convite"
 
 #. Action label that opens the community invite creation modal or sheet.
+#: src/features/forge/projects/ProjectText.ts
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Invite people"
 msgstr "Convidar pessoas"
@@ -22506,6 +23035,7 @@ msgstr "Quem convidou:"
 
 #. Generic section / tab label for the invites list.
 #: src/features/channel/components/modals/channel_tabs/ChannelInvitesTab.tsx
+#: src/features/forge/projects/settings/SettingsText.ts
 #: src/features/guild/components/modals/guild_tabs/GuildInvitesTab.tsx
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Invites"
@@ -22616,6 +23146,14 @@ msgstr ""
 msgid "It arrives as soon as you accept."
 msgstr "Chega assim que aceitares."
 
+#: src/features/forge/docs/DocsText.ts
+msgid "It goes in last, with every page inside it."
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "It isn’t linked to this server any more, or you don’t have access to it."
+msgstr ""
+
 #. Body of the error modal shown when a custom emoji was already deleted.
 #: src/features/emoji/components/emojis/EmojiListItem.tsx
 msgid "It looks like it was already deleted."
@@ -22630,6 +23168,10 @@ msgstr "Pode ter sido eliminado antes de poder ser clonado."
 #: src/features/emoji/components/emojis/EmojiListItem.tsx
 msgid "It may have been deleted. The name was reverted to what it was before."
 msgstr "Pode ter sido eliminado. O nome voltou ao que era antes."
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "It may have expired or been revoked. Ask for a new link."
+msgstr ""
 
 #. Body of the error modal shown when a community from Explore is no longer joinable (removed from Explore, invites off, or Explore turned off on the instance).
 #: src/features/discovery/commands/DiscoveryJoinCommands.tsx
@@ -22660,6 +23202,10 @@ msgstr "Itálico"
 #: src/features/moderation/components/report/OptionDescriptors.ts
 msgid "Italy"
 msgstr "Itália"
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Its sidebar stops showing this project. Unlink?"
+msgstr ""
 
 #. Short label in the language and locale names. Keep it concise.
 #: src/features/user/utils/LocaleUtils.ts
@@ -22705,6 +23251,10 @@ msgstr "Entrar em {communityName}"
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassLabsGreetingSetting.tsx
 msgid "Join {labsName}"
 msgstr "Entrar no {labsName}"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Join {name}"
+msgstr ""
 
 #. Action button label in the add community modal. Starts the join-by-invite-code flow.
 #: src/features/guild/components/modals/add_guild_modal/shared.ts
@@ -22758,6 +23308,10 @@ msgstr "Entrar neste dispositivo"
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
 msgid "Join P2P calls without asking"
 msgstr "Entrar em chamadas P2P sem perguntar"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Join project"
+msgstr ""
 
 #. Call-to-action button label on an in-progress call system message.
 #: src/features/channel/components/CallMessage.tsx
@@ -22830,6 +23384,10 @@ msgstr "Entrar sem ficar em direto."
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
 msgid "Joined"
 msgstr "Em que participas"
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Joined {date}"
+msgstr ""
 
 #. Community members table column header for the date the account joined Fluxer.
 #: src/features/channel/components/guild_members_page/MembersTableHeaderRow.tsx
@@ -23022,6 +23580,10 @@ msgstr "Manter o período de tolerância"
 msgid "Keep listening"
 msgstr "Continuar a ouvir"
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Keep mine"
+msgstr ""
+
 #. Primary button in the privacy setup modal when nothing is changed. Confirms the current settings.
 #: src/features/user/components/modals/PrivacySetupModal.tsx
 msgid "Keep my current settings"
@@ -23086,7 +23648,7 @@ msgstr "Manter as dimensões e a posição da janela entre recarregamentos"
 msgid "Key"
 msgstr "Tecla"
 
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/ProjectText.ts
 msgctxt "forge-mcp-key"
 msgid "Key"
 msgstr ""
@@ -23255,6 +23817,10 @@ msgstr "Última alteração: nunca"
 msgid "Last copied"
 msgstr "Última cópia"
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Last edited by {name}, {date}"
+msgstr ""
+
 #: src/features/forge/staff/StaffText.ts
 msgid "Last seen"
 msgstr ""
@@ -23399,6 +23965,10 @@ msgstr "Sair do grupo"
 msgid "Leave private thread"
 msgstr "Sair do tópico privado"
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Leave project"
+msgstr ""
+
 #. Switch label in the leave-group confirmation modal. Suppresses the system leave notice so other members are not pinged.
 #: src/features/guild/hooks/useLeaveGroup.tsx
 msgid "Leave silently"
@@ -23423,6 +23993,10 @@ msgstr "Sair desta comunidade? Deixas de ver as mensagens dela."
 #: src/features/guild/hooks/useLeaveGroup.tsx
 msgid "Leave this group? You won't see its messages anymore."
 msgstr "Sair deste grupo? Deixas de ver as mensagens dele."
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Leave this project? You’ll need a new invite to come back."
+msgstr ""
 
 #. Action that removes the current user from a thread.
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
@@ -23716,6 +24290,16 @@ msgstr "ligação"
 msgid "Link"
 msgstr "Ligação"
 
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-card"
+msgid "Link"
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgctxt "forge-server"
+msgid "Link"
+msgstr ""
+
 #. Channel type chip label for a mature-content linked external channel.
 #: src/features/channel/utils/ChannelUtils.tsx
 msgid "Link (mature)"
@@ -23741,9 +24325,9 @@ msgstr "Ligação copiada para a área de transferência"
 msgid "Link copied."
 msgstr "Ligação copiada."
 
-#: src/features/forge/components/ForgePage.tsx
-msgid "Link Discord to use Forge"
-msgstr "Liga o Discord para usar o Forge"
+#: src/features/forge/components/StaffStatus.tsx
+msgid "Link Discord for staff tools"
+msgstr ""
 
 #. Line in the gift list when the gift link has stopped working. The gift itself can still be sent again.
 #: src/features/gift/utils/GiftMessageDescriptors.ts
@@ -23837,6 +24421,18 @@ msgstr ""
 msgid "Link styling"
 msgstr "Estilo das ligações"
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Link this project to a server: its sidebar then shows the project’s Board and Docs above the channels, to the server’s members who are also in this project. Being in the server doesn’t give access to the project, and the project’s roles don’t change the server’s."
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Link to a server"
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Link to another server instead"
+msgstr ""
+
 #. Title of the alert shown when clicking an internal link that is not available to the current account.
 #: src/features/messaging/utils/InAppLinkUtils.tsx
 msgid "Link unavailable"
@@ -23875,10 +24471,18 @@ msgstr "Contas associadas"
 msgid "Linked by the same Discord/Steam id, not verified"
 msgstr ""
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Linked cards"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Linked devices"
 msgstr "Dispositivos associados"
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Linked from"
+msgstr ""
 
 #. Shown for a linked theme while the app is still checking its CSS file, or when this version of the desktop app cannot follow file changes. {path} is the full path of the CSS file on disk.
 #: src/features/theme_settings/utils/LinkedThemeFile.ts
@@ -24002,6 +24606,7 @@ msgid "Load a font from your assets"
 msgstr "Carregar um tipo de letra dos teus recursos"
 
 #. Button that loads the next page of archived threads.
+#: src/features/forge/projects/settings/SettingsText.ts
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
 msgid "Load more"
 msgstr "Carregar mais"
@@ -24011,9 +24616,21 @@ msgstr "Carregar mais"
 msgid "Load older posts"
 msgstr "Carregar publicações mais antigas"
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Load their version"
+msgstr ""
+
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabButtonsTab.tsx
 msgid "Loading"
 msgstr "A carregar"
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Loading activity…"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Loading archived pages…"
+msgstr ""
 
 #: src/features/guild/components/modals/guild_tabs/GuildBansTab.tsx
 msgid "Loading banned users"
@@ -24029,7 +24646,7 @@ msgstr "A carregar comunidades"
 msgid "Loading destinations…"
 msgstr "A carregar destinos…"
 
-#: src/features/forge/components/ForgePage.tsx
+#: src/features/forge/components/StaffStatus.tsx
 msgid "Loading Forge…"
 msgstr "A carregar o Forge…"
 
@@ -24037,6 +24654,14 @@ msgstr "A carregar o Forge…"
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "Loading image"
 msgstr "A carregar a imagem"
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Loading invites…"
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Loading members…"
+msgstr ""
 
 #. Accessible label for the user profile skeleton while profile data is loading.
 #: src/features/user/components/profile/UserProfileLoadingSkeleton.tsx
@@ -24071,8 +24696,28 @@ msgstr ""
 msgid "Loading the card…"
 msgstr ""
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Loading the editor…"
+msgstr ""
+
 #: src/features/forge/staff/StaffText.ts
 msgid "Loading the inbox…"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Loading the invite…"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Loading the page…"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Loading the pages…"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Loading the project…"
 msgstr ""
 
 #: src/features/forge/staff/StaffText.ts
@@ -24092,10 +24737,18 @@ msgstr "A carregar o tema…"
 msgid "Loading votes"
 msgstr "A carregar votos"
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Loading your projects…"
+msgstr ""
+
 #. Accessible status while the setup wizard loads the saved answers.
 #: src/features/app/components/setup/SelfHostedSetupWizardGate.tsx
 msgid "Loading your setup"
 msgstr "A carregar a tua configuração"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Loading your tasks…"
+msgstr ""
 
 #. Generic loading toast or label shown while an operation is in progress.
 #: src/features/ui/action_menu/items/MediaMenuData.tsx
@@ -24229,6 +24882,10 @@ msgstr "Intensidade sonora"
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogSharedMessages.ts
 msgid "Low"
 msgstr "Baixo"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Lower case letters, digits and dashes, like chronix-br. It is part of the project’s links."
+msgstr ""
 
 #. Tooltip of the hand button for a stage listener whose hand is raised. Takes back their request to speak.
 #: src/features/voice/utils/StageMessageDescriptors.ts
@@ -24399,6 +25056,10 @@ msgstr "Gere os webhooks de entrada que podem publicar mensagens neste canal."
 msgid "Manage invite links for this channel."
 msgstr "Gere as ligações de convite deste canal."
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Manage members"
+msgstr ""
+
 #. Permission name: allows deleting other members' messages.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Manage messages"
@@ -24425,6 +25086,7 @@ msgid "Manage posts"
 msgstr "Gerir publicações"
 
 #. Permission name: allows role management and permission overwrite editing.
+#: src/features/forge/projects/ProjectText.ts
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Manage roles"
 msgstr "Gerir cargos"
@@ -24433,6 +25095,10 @@ msgstr "Gerir cargos"
 #: src/features/premium/utils/PremiumMessageDescriptors.ts
 msgid "Manage subscription"
 msgstr "Gerir subscrição"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Manage the project"
+msgstr ""
 
 #. Permission name. Lets members rename, close, lock and delete threads and see private threads.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
@@ -24690,6 +25356,10 @@ msgstr "Número máximo de utilizações"
 msgid "Max size: {BACKGROUND_MEDIA_MAX_SIZE_LABEL}."
 msgstr "Tamanho máximo: {BACKGROUND_MEDIA_MAX_SIZE_LABEL}."
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Max uses"
+msgstr ""
+
 #: src/features/user/components/modals/tabs/component_gallery_tab/IndicatorsTab.tsx
 msgid "Max visible count"
 msgstr "Número máximo visível"
@@ -24944,6 +25614,7 @@ msgstr "membros"
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/app/components/dialogs/shared/AddOverridePopout.tsx
 #: src/features/channel/components/bottomsheets/ChannelDetailsBottomSheet.tsx
+#: src/features/forge/projects/settings/SettingsText.ts
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 #: src/features/user/components/settings_utils/section_registry/AppearanceSections.ts
 msgid "Members"
@@ -24984,6 +25655,10 @@ msgstr "Os membros podem escolher este cargo na página Cargos."
 #: src/features/guild/components/self_assignable_roles/SelfAssignableRolesView.tsx
 msgid "Members can't see this section until it has a role."
 msgstr "Os membros só verão esta secção quando tiver um cargo."
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Members hold one or more roles, and each role is a set of permissions. The arrows set the order roles are listed in. You can’t grant permissions you don’t hold."
+msgstr ""
 
 #. Option in the send dialog. Only members of one chosen community can claim the gift.
 #: src/features/gift/components/GiftSendModal.tsx
@@ -25079,6 +25754,14 @@ msgstr "Mencionar {mention}?"
 #: src/features/channel/components/MentionEveryonePopout.tsx
 msgid "Mention {roleLabel}?"
 msgstr "Mencionar {roleLabel}?"
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Mention a card"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Mention a page"
+msgstr ""
 
 #: src/features/user/components/modals/tabs/component_gallery_tab/IndicatorsTab.tsx
 msgid "Mention badges"
@@ -25901,10 +26584,19 @@ msgstr "Botão avançar do rato"
 msgid "Move"
 msgstr "Mover"
 
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-dialog"
+msgid "Move"
+msgstr ""
+
 #. Accessible label of the drag handle that moves a role up or down in a self-assignable role section. {roleName} is the role name.
 #: src/features/guild/components/self_assignable_roles/SelfAssignableRoleSectionsEditor.tsx
 msgid "Move {roleName}"
 msgstr "Mover {roleName}"
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Move {title}"
+msgstr ""
 
 #. Submenu label that moves every active device into another voice channel.
 #: src/features/ui/action_menu/VoiceParticipantContextMenu.tsx
@@ -25936,6 +26628,10 @@ msgstr ""
 msgid "Move between the editor and the app"
 msgstr "Alternar entre o editor e a aplicação"
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Move cards"
+msgstr ""
+
 #. Submenu label that moves a single device into another voice channel.
 #. Submenu label that moves a single device into another voice channel.
 #: src/features/ui/action_menu/items/MoveToChannelSubmenu.tsx
@@ -25944,9 +26640,15 @@ msgid "Move device to…"
 msgstr "Mover dispositivo para…"
 
 #. Menu item on a turned-on theme in Settings > Themes. Moves the theme down in the list so it applies later and wins over themes above it.
+#: src/features/forge/projects/settings/SettingsText.ts
 #: src/features/theme_settings/components/YourThemesSection.tsx
 msgid "Move down"
 msgstr "Mover para baixo"
+
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-page"
+msgid "Move down"
+msgstr ""
 
 #. Label in the keybinds tab.
 #: src/features/user/components/modals/tabs/keybinds_tab/AssignableActionOptions.ts
@@ -26015,15 +26717,22 @@ msgstr "Mover para ouvintes"
 
 #. Submenu label that moves the selected participant or content into another channel.
 #. Submenu label that moves the selected participant or content into another channel.
+#: src/features/forge/docs/DocsText.ts
 #: src/features/ui/action_menu/items/MoveToChannelSubmenu.tsx
 #: src/features/ui/action_menu/VoiceParticipantContextMenu.tsx
 msgid "Move to…"
 msgstr "Mover para…"
 
 #. Menu item on a turned-on theme in Settings > Themes. Moves the theme up in the list so it applies earlier, and themes below it win when they change the same thing.
+#: src/features/forge/projects/settings/SettingsText.ts
 #: src/features/theme_settings/components/YourThemesSection.tsx
 msgid "Move up"
 msgstr "Mover para cima"
+
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-page"
+msgid "Move up"
+msgstr ""
 
 #. Screen reader announcement after an account is moved in the account switcher, by dragging, by the Move left or Move right menu items, or with Alt and an arrow key. displayName is the account name, position and count are numbers.
 #: src/features/auth/components/accounts/account_switcher/AccountSwitcherMessages.ts
@@ -26430,6 +27139,15 @@ msgstr "A minha pesquisa inversa de imagens"
 msgid "My search engine"
 msgstr "O meu motor de pesquisa"
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "My tasks"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgctxt "forge-page"
+msgid "My tasks"
+msgstr ""
+
 #. Button shown while messaging is paused on the current account, and the title of the help dialog it opens. The email describing the quick step asks the user to send a text message from their phone. This is for users who could not send that text, and also for users who sent it and nothing happened. The translation should cover both. Also used as the subject of the support email.
 #: src/features/user/utils/MessagingPausedHelpEmail.ts
 msgid "My text didn't go through"
@@ -26478,6 +27196,11 @@ msgstr "nome"
 #: src/features/webhook/components/WebhookListItem.tsx
 msgid "Name"
 msgstr "Nome"
+
+#: src/features/forge/projects/ProjectText.ts
+msgctxt "forge-project"
+msgid "Name"
+msgstr ""
 
 #. Form validation error shown when the name field is empty.
 #. Form validation error shown when the name field is empty.
@@ -26665,6 +27388,10 @@ msgstr "Nunca automaticamente"
 msgid "Never ends"
 msgstr ""
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Never expires"
+msgstr ""
+
 #. Badge on a forum post card for a post created since the user last opened the forum.
 #: src/features/channel/components/ChannelDivider.tsx
 #: src/features/channel/components/UnreadDividerSlot.tsx
@@ -26694,7 +27421,7 @@ msgstr "NOVO"
 msgid "New accounts will wait for your approval in the admin panel."
 msgstr "As novas contas vão aguardar a tua aprovação no painel de administração."
 
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/settings/SettingsText.ts
 msgid "New area"
 msgstr ""
 
@@ -26751,6 +27478,10 @@ msgstr "Formulário do novo e-mail"
 msgid "New group"
 msgstr "Novo grupo"
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "New invite"
+msgstr ""
+
 #. Menu action on a sent gift in the gift inventory. Makes a new link and the old link stops working at once.
 #: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
 msgid "New link"
@@ -26782,6 +27513,19 @@ msgstr "Novas mensagens"
 msgid "New microphone"
 msgstr "Novo microfone"
 
+#: src/features/forge/docs/DocsText.ts
+msgid "New page"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-dialog"
+msgid "New page"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "New page inside {title}"
+msgstr ""
+
 #. Generic field label for the password the user is choosing.
 #. Label for the new password field on the account recovery page.
 #: src/features/auth/components/pages/RecoverAccountPage.tsx
@@ -26809,10 +27553,25 @@ msgstr "Novo preço agendado para <0>{pendingChangeDate}</0>."
 msgid "New price scheduled for <0>{pendingChangeDate}</0>. Renewals will be {pendingTargetPriceLabel} from then on."
 msgstr "Novo preço agendado para <0>{pendingChangeDate}</0>. A partir daí, as renovações vão custar {pendingTargetPriceLabel}."
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "New project"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgctxt "forge-dialog"
+msgid "New project"
+msgstr ""
+
 #. Default name for a newly created role in the community roles settings tab. Short label.
+#: src/features/forge/projects/settings/SettingsText.ts
 #: src/features/guild/components/modals/guild_tabs/GuildRolesTab.tsx
 msgid "New role"
 msgstr "Novo cargo"
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgctxt "forge-dialog"
+msgid "New role"
+msgstr ""
 
 #. Section title for recently added settings in the Advanced settings tab.
 #: src/features/user/components/modals/tabs/AdvancedSettingsTab.tsx
@@ -26921,6 +27680,11 @@ msgstr "Sem a permissão {sendMessagesPermission}"
 msgid "No access"
 msgstr "Sem acesso"
 
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-mention"
+msgid "No access"
+msgstr ""
+
 #. Short label in the app layout guild layout.
 #: src/features/app/components/layout/GuildLayout.tsx
 msgid "No accessible channels"
@@ -26976,6 +27740,14 @@ msgstr "Nenhuma janela de aplicação encontrada"
 #: src/features/user/components/modals/tabs/applications_tab/ApplicationsList.tsx
 msgid "No applications yet"
 msgstr "Ainda não há aplicações"
+
+#: src/features/forge/board/BoardText.ts
+msgid "No area"
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "No areas yet."
+msgstr ""
 
 #. Empty state in the "Assets" section in Settings > Themes.
 #: src/features/theme_settings/components/AssetsSection.tsx
@@ -27065,6 +27837,10 @@ msgstr "Nenhum dispositivo de captura encontrado"
 msgid "No cards"
 msgstr ""
 
+#: src/features/forge/docs/DocsText.ts
+msgid "No cards are linked to this page."
+msgstr ""
+
 #. Empty-state text in the invite list item.
 #. Subtext under a channel name in the notification overrides list when the channel has no parent category. Short standalone label.
 #: src/features/guild/components/modals/GuildNotificationSettingsModal.tsx
@@ -27087,6 +27863,10 @@ msgstr "Nenhum canal disponível"
 #: src/features/search/components/search/ChannelFilterSheet.tsx
 msgid "No channels found"
 msgstr "Nenhum canal encontrado"
+
+#: src/features/forge/board/BoardText.ts
+msgid "No comments yet."
+msgstr ""
 
 #. Empty-state hint in Explore shown under the heading when no communities are listed at all.
 #: src/features/discovery/discovery/DiscoveryEmptyState.tsx
@@ -27247,6 +28027,10 @@ msgstr "Nenhuma ligação de convite"
 msgid "No invites created"
 msgstr "Nenhum convite criado"
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "No invites."
+msgstr ""
+
 #. Empty-state text in the keyboard shortcuts keybind recorder.
 #: src/features/input/components/KeybindRecorder.tsx
 msgid "No keybind set"
@@ -27337,6 +28121,14 @@ msgstr "Ninguém te pode adicionar a grupos sem pedir"
 msgid "No other accounts are signed in"
 msgstr "Não há outras contas com sessão iniciada"
 
+#: src/features/forge/docs/DocsText.ts
+msgid "No page is archived."
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "No pages yet"
+msgstr ""
+
 #. Body copy under the nothing-to-search-for heading. Preserve {query}; it is the text the user submitted and is inserted by code.
 #: src/features/channel/components/channel_search_results/ChannelSearchResultsShared.tsx
 msgid "No part of {query} could be applied. Fix the underlined value or add something to search for."
@@ -27397,6 +28189,10 @@ msgctxt "code-editor"
 msgid "No problems."
 msgstr "Sem problemas."
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "No projects yet"
+msgstr ""
+
 #. Empty-state text in the notifications.
 #: src/features/user/components/modals/tabs/notifications_tab/Notifications.tsx
 msgid "No push subscriptions registered yet."
@@ -27451,6 +28247,10 @@ msgstr "Nenhum resultado encontrado"
 #: src/features/user/components/settings_utils/section_registry/PrivacySafetySections.ts
 msgid "No ring"
 msgstr "Sem toque"
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "No roles"
+msgstr ""
 
 #: src/features/guild/components/RoleManagement.tsx
 msgid "No roles available"
@@ -27512,7 +28312,7 @@ msgstr "Nenhuma definição encontrada"
 msgid "No specific scopes requested."
 msgstr "Não foram pedidos âmbitos específicos."
 
-#: src/features/forge/components/ForgePage.tsx
+#: src/features/forge/components/StaffStatus.tsx
 msgid "No staff role found"
 msgstr "Nenhum cargo de equipa encontrado"
 
@@ -27670,7 +28470,13 @@ msgstr ""
 msgid "No, keep everything"
 msgstr "Não, manter tudo"
 
+#: src/features/forge/board/BoardText.ts
 #: src/features/forge/staff/StaffText.ts
+msgid "Nobody"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgctxt "forge-card-assignee"
 msgid "Nobody"
 msgstr ""
 
@@ -27693,6 +28499,14 @@ msgstr "Ninguém se pode registar por conta própria. Crias ligações de convit
 #: src/features/channel/components/MessageReactionsSheet.tsx
 msgid "Nobody has reacted with this yet."
 msgstr "Ainda ninguém reagiu com isto."
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Nobody has written a page here yet."
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Nobody is listed yet: only those who can restrict pages will see it."
+msgstr ""
 
 #. Shown under the Listening heading of a stage when nobody is listening. Same words as the zero count on the stage card.
 #: src/features/voice/utils/StageMessageDescriptors.ts
@@ -27752,6 +28566,11 @@ msgstr "Não converter"
 #: src/features/voice/components/AudioSourcePickerLinux.tsx
 msgid "None"
 msgstr "Nenhum"
+
+#: src/features/forge/board/BoardText.ts
+msgctxt "forge-card-parent"
+msgid "None"
+msgstr ""
 
 #. Noise suppression option that disables suppression.
 #: src/features/voice/utils/noise_suppression/NoiseSuppressionLabels.ts
@@ -27847,6 +28666,10 @@ msgstr "Não é para ti? Desativa quando quiseres."
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Not found"
 msgstr "Não encontrado"
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Not linked to a server."
+msgstr ""
 
 #. Status in the Operators' wall settings when the account chose not to be listed or has not chosen a name.
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassWallSettings.tsx
@@ -27947,6 +28770,18 @@ msgstr "Nota da nossa equipa: {statement}"
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Nothing"
 msgstr "Nada"
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Nothing found for “{query}”."
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Nothing has happened here yet."
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Nothing is assigned to you right now."
+msgstr ""
 
 #: src/features/channel/components/bottomsheets/ChannelSearchBottomSheet.tsx
 msgid "Nothing matches"
@@ -28109,6 +28944,14 @@ msgstr "{keyName} do teclado numérico"
 #: src/features/user/components/settings_utils/search_index/ApplicationsIndex.ts
 msgid "OAuth2 URL builder"
 msgstr "Gerador de URL OAuth2"
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Objective, Scope, Behavior and the rest"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Objective, Scope, Behavior, Acceptance criteria, Open questions and Linked work."
+msgstr ""
 
 #. Unicode emoji category label.
 #: src/features/expressions/utils/UnicodeEmojis.ts
@@ -28544,6 +29387,10 @@ msgstr "Só os membros e cargos que escolheres, e os administradores, podem ver 
 msgid "Only the selected ones"
 msgstr "Só os selecionados"
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Only these roles and people"
+msgstr ""
+
 #. Warning in Settings > Themes and in the modal that applies a shared theme. Trusting a site lets quick CSS and themes load images from it, and CSS can make the browser load different images depending on what the app shows.
 #: src/features/theme_settings/utils/ThemeSettingsMessageDescriptors.ts
 msgid "Only trust sites you know. A site you trust can see your IP address, when you have Fluxer open and some of what's on your screen."
@@ -28587,6 +29434,11 @@ msgstr "Opacidade"
 #: src/features/user/components/modals/tabs/advanced_settings_tab/AdvancedSettingRow.tsx
 msgid "Open"
 msgstr "Abrir"
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgctxt "forge-server"
+msgid "Open"
+msgstr ""
 
 #: src/features/forge/staff/StaffText.ts
 msgctxt "forge-ticket-status"
@@ -28664,12 +29516,20 @@ msgstr "Abrir o {productName}"
 msgid "Open {productName} in your browser"
 msgstr "Abrir o {productName} no navegador"
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Open {ref}"
+msgstr ""
+
 #. Accessible label for a favorite thumbnail in the Favorites library that opens the media viewer. Preserve {title}; it is inserted by code.
 #. Button or menu action label in the channel and chat gif picker grid item. Keep it concise. Preserve {title}; it is inserted by code.
 #: src/features/channel/components/pickers/gif/GifPickerGridItem.tsx
 #: src/features/favorites/components/FavoritesMessages.ts
 msgid "Open {title}"
 msgstr "Abrir {title}"
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Open {title} in Docs"
+msgstr ""
 
 #. Button or menu action label in the user settings voice activity card. Keep it concise. Preserve {displayName}; it is inserted by code.
 #: src/features/user/components/profile/VoiceActivityCard.tsx
@@ -28744,6 +29604,10 @@ msgstr "Abrir banner no navegador"
 msgid "Open banner options"
 msgstr "Abrir opções do banner"
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Open board"
+msgstr ""
+
 #. Button or menu action label in the notifications page. Keep it concise.
 #: src/features/notification/components/pages/NotificationsPage.tsx
 msgid "Open bookmarks"
@@ -28767,6 +29631,10 @@ msgstr "Abrir seletor do navegador"
 #: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
 msgid "Open call view"
 msgstr "Abrir vista da chamada"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Open cards assigned to you, across your projects."
+msgstr ""
 
 #. Accessible label for the channel header title button in a community channel.
 #: src/features/channel/components/channel_header/shared.ts
@@ -28800,7 +29668,7 @@ msgid "Open community menu for {guildName}"
 msgstr "Abrir menu da comunidade {guildName}"
 
 #. Button that opens Settings at Connections.
-#: src/features/forge/components/ForgePage.tsx
+#: src/features/forge/components/StaffStatus.tsx
 msgid "Open Connections"
 msgstr "Abrir Contas ligadas"
 
@@ -29114,10 +29982,6 @@ msgstr "Abrir o seletor de contas"
 msgid "Open the admin panel"
 msgstr "Abrir o painel de administração"
 
-#: src/features/forge/board/BoardText.ts
-msgid "Open the board"
-msgstr ""
-
 #. Keyboard shortcut action label shown in the shortcuts list and keybind editor. Keep short, sentence case.
 #: src/features/input/state/input_keybind/shared.ts
 msgid "Open the context menu"
@@ -29145,6 +30009,10 @@ msgstr "Abre a nova aplicação e escolhe «Iniciar sessão com a tua aplicaçã
 #: src/features/app/domain_migration/DomainMovedStepsModal.tsx
 msgid "Open the new app. You are already signed in."
 msgstr "Abre a nova aplicação. Já tens sessão iniciada."
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Open the project"
+msgstr ""
 
 #: src/features/forge/staff/StaffText.ts
 msgid "Open the staff panel"
@@ -29386,6 +30254,14 @@ msgstr "ou envia um convite a um amigo:"
 msgid "or send the gift link to a friend:"
 msgstr "ou envia a ligação da oferta a um amigo:"
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Or type [[ anywhere"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Or type @ anywhere"
+msgstr ""
+
 #. Color name. Names a suggested theme color in the setup wizard branding step and is read out by screen readers.
 #: src/features/app/components/setup/SetupBrandingFields.tsx
 msgid "Orange"
@@ -29547,6 +30423,10 @@ msgstr "Volume de saída"
 msgid "Outside the refund window"
 msgstr "Fora do prazo de reembolso"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Overdue: {date}"
+msgstr ""
+
 #: src/features/user/components/modals/tabs/component_gallery_tab/IndicatorsTab.tsx
 msgid "Overlapping avatar groups showing multiple users with automatic overflow counts."
 msgstr "Grupos de avatares sobrepostos que mostram vários utilizadores com contagem automática do excedente."
@@ -29574,9 +30454,8 @@ msgstr "Substituir a preferência de menção?"
 msgid "Overrides"
 msgstr "Substituições"
 
-#. Forge section with the staff member’s access status. Also the board tab that shows every area at once.
 #. Short label in the user profile modal. Keep it concise.
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/ProjectText.ts
 #: src/features/user/components/modals/user_profile_modal/ProfileBody.tsx
 msgid "Overview"
 msgstr "Vista geral"
@@ -29592,10 +30471,6 @@ msgstr "Vista geral"
 msgctxt "community-settings-tab"
 msgid "Overview"
 msgstr "Vista geral"
-
-#: src/features/forge/board/BoardText.ts
-msgid "Owner"
-msgstr ""
 
 #: src/features/guild/components/alerts/GroupOwnershipTransferFailedModal.tsx
 msgid "Ownership could not be transferred to <0>{username}</0> at this time."
@@ -29639,6 +30514,22 @@ msgstr "Página {number} ({name})"
 msgid "Page {page}"
 msgstr ""
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Page access"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Page access…"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Page actions"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Page content"
+msgstr ""
+
 #: src/features/input/utils/KeybindUtils.ts
 msgctxt "keyboard-key-name"
 msgid "Page down"
@@ -29649,10 +30540,49 @@ msgstr "Page Down"
 msgid "page link"
 msgstr "ligação de página"
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Page link"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Page title"
+msgstr ""
+
 #: src/features/input/utils/KeybindUtils.ts
 msgctxt "keyboard-key-name"
 msgid "Page up"
 msgstr "Page Up"
+
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-card"
+msgid "Pages"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-docs"
+msgid "Pages"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-editor"
+msgid "Pages"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Pages and cards"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Pages hold the project’s design documents, specs and notes, and link to its cards."
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Pages inside"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Pages to mention"
+msgstr ""
 
 #. Line under a paid Operator Pass purchase that was not delivered yet. {date} is a date without a time, such as Nov 20, 2026.
 #: src/features/premium/components/operator_pass/OperatorPassPurchasesSection.tsx
@@ -29661,6 +30591,10 @@ msgstr "Pago a {date}. Ainda não entregue."
 
 #: src/features/forge/staff/StaffText.ts
 msgid "Panel"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Parent card"
 msgstr ""
 
 #. Hint shown beside filename:. Sentence case, no trailing punctuation.
@@ -30251,6 +31185,7 @@ msgid "Permission override updated"
 msgstr "Substituição de permissões atualizada"
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
+#: src/features/forge/projects/settings/SettingsText.ts
 #: src/features/guild/components/modals/guild_tabs/guild_roles_tab/RoleEditor.tsx
 #: src/features/user/components/settings_utils/search_index/AuthorizedAppsIndex.ts
 msgid "Permissions"
@@ -30269,6 +31204,11 @@ msgstr "Permissões para {0}"
 
 #. Accessible label of the field in the send dialog that picks the one person who can claim the gift.
 #: src/features/gift/components/GiftSendModal.tsx
+msgid "Person"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-access"
 msgid "Person"
 msgstr ""
 
@@ -30603,10 +31543,6 @@ msgstr "Simples"
 #: src/features/user/components/settings_utils/search_index/SubscriptionsIndex.ts
 msgid "Plan"
 msgstr "Plano"
-
-#: src/features/forge/board/BoardText.ts
-msgid "Planned"
-msgstr ""
 
 #. Text on the card in settings that links to the Plutonium page.
 #: src/features/premium/components/plutonium_page/PlutoniumPageLinkCard.tsx
@@ -31454,6 +32390,32 @@ msgstr "Tipo de perfil"
 msgid "Profile updated"
 msgstr "Perfil atualizado"
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Project"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Project settings"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Project views"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Projects"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgctxt "forge-home"
+msgid "Projects"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgctxt "forge-server-sidebar"
+msgid "Projects"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/ChatSettingsIndex.ts
 msgid "Prompt"
@@ -31538,6 +32500,10 @@ msgstr "Publicada"
 #: src/features/voice/components/voice_connection_status/shared.ts
 msgid "Publisher transport:"
 msgstr "Transporte de publicação:"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Pull requests"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/PlutoniumIndex.ts
@@ -31971,6 +32937,10 @@ msgstr "Reativar subscrição"
 msgid "Read aloud"
 msgstr "Ler em voz alta"
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Read docs"
+msgstr ""
+
 #. Keyboard shortcut action label shown in the shortcuts list and keybind editor. Keep short, sentence case.
 #: src/features/input/state/input_keybind/shared.ts
 msgid "Read message aloud"
@@ -32009,6 +32979,10 @@ msgstr "Ler o registo de auditoria da comunidade com as alterações e as açõe
 #: src/features/user/components/modals/tabs/applications_tab/index.tsx
 msgid "Read the documentation ({domain})"
 msgstr "Ler a documentação ({domain})"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Read the project’s pages."
+msgstr ""
 
 #. Link to the push relay privacy notice in the setup wizard.
 #: src/features/app/components/setup/SetupPolicySteps.tsx
@@ -32559,6 +33533,11 @@ msgstr "Lembrar o tamanho e a posição da janela"
 msgid "Remove"
 msgstr "Remover"
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgctxt "forge-member"
+msgid "Remove"
+msgstr ""
+
 #. Button or menu action label in the language tab. Keep it concise. Preserve {word}; it is inserted by code. Keep the tone plain and specific.
 #: src/features/user/components/modals/tabs/LanguageTab.tsx
 msgid "Remove \"{word}\" from dictionary"
@@ -32578,6 +33557,14 @@ msgstr "Remover a reação {emojiNameWithColons} de {reactorName}?"
 #: src/features/user/components/modals/tabs/chat_settings_tab/SearchEnginesTab.tsx
 msgid "Remove {engineName}"
 msgstr "Remover {engineName}"
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Remove {name}"
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Remove {name} from the project?"
+msgstr ""
 
 #. Accessible label of the button that takes a role out of a self-assignable role section. {roleName} is the role name.
 #: src/features/guild/components/self_assignable_roles/SelfAssignableRoleSectionsEditor.tsx
@@ -32728,13 +33715,17 @@ msgstr "Deixar de manter no topo"
 msgid "Remove from URL-only GIF favorites"
 msgstr "Remover dos GIFs favoritos guardados por URL"
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Remove game server"
+msgstr ""
+
 #: src/features/channel/components/modals/EditGroupModal.tsx
 #: src/features/guild/components/modals/add_guild_modal/GuildCreateShared.tsx
 #: src/features/guild/components/modals/guild_tabs/guild_roles_tab/RoleIconField.tsx
 msgid "Remove icon"
 msgstr "Remover ícone"
 
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/ProjectText.ts
 msgid "Remove key"
 msgstr ""
 
@@ -32820,6 +33811,10 @@ msgstr "Remover a idade que recebemos da Apple ou da Google?"
 #: src/features/premium/components/operator_pass/OperatorPassWallQuoteField.tsx
 msgid "Remove the hidden or special characters from the quote."
 msgstr "Remove os caracteres ocultos ou especiais da citação."
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Remove the icon"
+msgstr ""
 
 #. Error message in the linked accounts tab. Keep the tone plain and specific.
 #: src/features/user/components/modals/tabs/LinkedAccountsTab.tsx
@@ -33061,6 +34056,16 @@ msgstr "Remover a suspensão temporária vai permitir que <0>{targetUserTag}</0>
 msgid "Rename"
 msgstr "Mudar o nome"
 
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-dialog"
+msgid "Rename"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-page"
+msgid "Rename"
+msgstr ""
+
 #. Accessible label for the button that opens the custom emoji rename popout.
 #: src/features/emoji/components/emojis/EmojiListItem.tsx
 msgid "Rename :{emojiName}:"
@@ -33085,6 +34090,14 @@ msgstr "Formulário para mudar o nome do canal"
 #: src/features/emoji/components/emojis/EmojiListItem.tsx
 msgid "Rename emoji"
 msgstr "Mudar o nome do emoji"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Rename it, change its card key and game servers, and see its activity."
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Rename page"
+msgstr ""
 
 #. Security settings: accessible name for the rename button on a passkey row. {passkeyName} is the name the user gave the passkey.
 #: src/features/user/components/modals/tabs/account_security_tab/SecurityTab.tsx
@@ -33140,7 +34153,7 @@ msgstr "Substituir fundo"
 msgid "Replace background?"
 msgstr "Substituir fundo?"
 
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/ProjectText.ts
 msgid "Replace key"
 msgstr ""
 
@@ -33154,7 +34167,7 @@ msgstr "Substituir {key}"
 msgid "Replace with a GIF"
 msgstr "Substituir por um GIF"
 
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/ProjectText.ts
 msgid "Replace YOUR_KEY with your key. Create one if you lost it."
 msgstr ""
 
@@ -33897,6 +34910,11 @@ msgstr "A reiniciar para concluir a atualização…"
 msgid "Restore"
 msgstr "Restaurar"
 
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-dialog"
+msgid "Restore"
+msgstr ""
+
 #. Accessible label of a tile in the Favorites tab whose original file is no longer available. Activating it uploads the copy on this computer again. name is the item name.
 #: src/features/favorites/components/FavoritesMessages.ts
 msgid "Restore {name}"
@@ -33925,6 +34943,19 @@ msgstr "{name} restaurado"
 #: src/features/favorites/components/FavoritesSettings.tsx
 msgid "Restoring {done, number} of {total, number}"
 msgstr "A restaurar {done, number} de {total, number}"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Restrict a page to chosen roles or people, and always see restricted pages."
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Restrict docs"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-page"
+msgid "Restricted"
+msgstr ""
 
 #. Billing button for restarting a subscription during the grace period.
 #. Billing button for starting a new subscription after premium ended.
@@ -34104,6 +35135,7 @@ msgstr "Revê quem te pode enviar mensagens"
 
 #. Short label in the group invites modal. Keep it concise.
 #: src/features/channel/components/modals/GroupInvitesModal.tsx
+#: src/features/forge/projects/settings/SettingsText.ts
 msgid "Revoke"
 msgstr "Revogar"
 
@@ -34142,6 +35174,10 @@ msgstr "Revogar dispositivo"
 #: src/features/invite/components/InviteListItem.tsx
 msgid "Revoke invite"
 msgstr "Revogar convite"
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Revoke this invite?"
+msgstr ""
 
 #. Error message in the group invites modal.
 #: src/features/channel/components/modals/GroupInvitesModal.tsx
@@ -34247,6 +35283,11 @@ msgstr "Toque de chamada"
 msgid "Role"
 msgstr "Cargo"
 
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-access"
+msgid "Role"
+msgstr ""
+
 #: src/features/forge/staff/StaffText.ts
 msgid "Role application"
 msgstr ""
@@ -34290,6 +35331,7 @@ msgid "Role icons"
 msgstr "Ícones de cargo"
 
 #. Label of the role name input in the community role editor.
+#: src/features/forge/projects/settings/SettingsText.ts
 #: src/features/guild/components/modals/guild_tabs/guild_roles_tab/RoleEditor.tsx
 msgid "Role name"
 msgstr "Nome do cargo"
@@ -34305,6 +35347,7 @@ msgid "Role updated"
 msgstr "Cargo atualizado"
 
 #. Generic section, column, or submenu label for community roles.
+#: src/features/forge/projects/settings/SettingsText.ts
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Roles"
 msgstr "Cargos"
@@ -34315,10 +35358,19 @@ msgctxt "community-settings-tab"
 msgid "Roles"
 msgstr "Cargos"
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgctxt "forge-invite"
+msgid "Roles"
+msgstr ""
+
 #. Short label in the settings dialog add override popout.
 #: src/features/app/components/dialogs/shared/AddOverridePopout.tsx
 msgid "Roles and members"
 msgstr "Cargos e membros"
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Roles of {name}"
+msgstr ""
 
 #. Screen reader description of a clickable mention in a message that opens the community Roles page, where members pick roles for themselves. Keep it concise and lowercase, like "channel link".
 #: src/features/messaging/components/markdown/renderers/MentionRenderer.tsx
@@ -34500,6 +35552,11 @@ msgstr "Saturação"
 msgid "Save"
 msgstr "Guardar"
 
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-access"
+msgid "Save"
+msgstr ""
+
 #. Short caption next to a yearly price in the gift purchase dialog, saying how much the yearly plan saves over paying monthly. Shown as written, never uppercased, so use normal sentence case. percent is a whole number such as 17.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Save {percent}%"
@@ -34543,6 +35600,7 @@ msgstr "Guardar banner"
 
 #. Primary button in the privacy setup modal after the user picks a different setting.
 #: src/features/app/components/dialogs/shared/UnsavedChangesBannerContent.tsx
+#: src/features/forge/projects/settings/SettingsText.ts
 #: src/features/guild/components/self_assignable_roles/SelfAssignableRoleSectionsEditor.tsx
 #: src/features/user/components/modals/PrivacySetupModal.tsx
 msgid "Save changes"
@@ -34562,12 +35620,24 @@ msgstr "Guardar GIF favoritos como multimédia guardado"
 msgid "Save icon"
 msgstr "Guardar ícone"
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Save role"
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Save roles"
+msgstr ""
+
 #. Button or menu action label in the channel and chat memes picker view. Keep it concise.
 #. Empty state body in the mobile memes picker explaining how to save media. Tone can be friendly.
 #: src/features/channel/components/MobileMemesPicker.tsx
 #: src/features/channel/components/pickers/memes/MemesPickerView.tsx
 msgid "Save some media from messages to get started!"
 msgstr "Guarda multimédia das mensagens para começares!"
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Save stages"
+msgstr ""
 
 #. Row in the quick CSS editor shortcuts dialog.
 #: src/features/theme_settings/components/QuickCssShortcutsModal.tsx
@@ -34610,6 +35680,7 @@ msgstr "Não é possível começar uma publicação com multimédia guardado. Ca
 
 #. Button or menu action label in the buttons tab. Keep it concise.
 #. Toast after saving the Operators' wall settings.
+#: src/features/forge/projects/settings/SettingsText.ts
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabButtonsTab.tsx
 #: src/features/user/components/modals/tabs/operator_pass_tab/OperatorPassWallSettings.tsx
 msgid "Saved."
@@ -34618,6 +35689,11 @@ msgstr "Guardado."
 #: src/features/channel/components/embeds/channel_embed/BlueskyEmbed.tsx
 msgid "Saves: <0>{countLabel}</0>"
 msgstr "Guardados: <0>{countLabel}</0>"
+
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-page"
+msgid "Saving…"
+msgstr ""
 
 #: src/features/channel/components/direct_message/DMWelcomeSection.tsx
 msgid "Say hi to <0>{displayName}</0>. Your DM starts here."
@@ -35118,6 +36194,10 @@ msgstr "Pesquisar ou criar uma publicação…"
 msgid "Search other accounts"
 msgstr "Pesquisar outras contas"
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Search pages and cards"
+msgstr ""
+
 #. Placeholder text in the search input of the Pending tab in the DM friends view.
 #: src/features/channel/components/direct_message/DMFriendsView.tsx
 msgid "Search pending requests"
@@ -35142,10 +36222,15 @@ msgstr ""
 msgid "Search posts"
 msgstr "Pesquisar publicações"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Search ref, title, person or tag"
+msgstr ""
+
 #. Default header title in the channel search results panel before a query has been submitted.
 #. Settings content title shown above results for a settings search query.
 #: src/features/app/components/dialogs/components/DesktopSettingsView.tsx
 #: src/features/channel/components/channel_search_results/ChannelSearchResultsShared.tsx
+#: src/features/forge/docs/DocsText.ts
 msgid "Search results"
 msgstr "Resultados da pesquisa"
 
@@ -35218,6 +36303,10 @@ msgstr "Pesquisar na web"
 msgid "Search themes…"
 msgstr "Pesquisar temas…"
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Search this project’s pages and cards"
+msgstr ""
+
 #. Placeholder and label of the search box at the top of the thread browser.
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
 msgid "Search threads"
@@ -35231,10 +36320,6 @@ msgstr ""
 #: src/features/user/components/modals/tabs/my_profile_tab/TimezoneProfileSettings.tsx
 msgid "Search time zones"
 msgstr "Pesquisar fusos horários"
-
-#: src/features/forge/board/BoardText.ts
-msgid "Search title, person or tag"
-msgstr ""
 
 #. Button or menu action label in the search user filter sheet. Keep it concise.
 #: src/features/search/components/search/UserFilterSheet.tsx
@@ -35291,6 +36376,11 @@ msgstr "A pesquisar canais de voz"
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 msgid "Searching..."
 msgstr "A pesquisar…"
+
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-docs"
+msgid "Searching…"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/AccountSecurityIndex.ts
@@ -35392,6 +36482,14 @@ msgstr "Ver os canais por predefinição. Os canais que o negam continuam oculto
 msgid "See how your invite looks to visitors."
 msgstr "Vê como o teu convite aparece a quem o visita."
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "See the board"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "See the board and its cards."
+msgstr ""
+
 #. Permission description in the role/permission editor for the View Channel Members permission at community scope. Covers all channels in the community.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "See the member list for channels in this community."
@@ -35401,6 +36499,10 @@ msgstr "Ver a lista de membros dos canais desta comunidade."
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "See the member list for this channel."
 msgstr "Ver a lista de membros deste canal."
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "See the project at all."
+msgstr ""
 
 #. Permission description in the channel-scoped permissions editor for the View Channel permission. The placeholder renders the literal @everyone role name and must not be translated.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
@@ -36059,6 +37161,10 @@ msgctxt "forge-inbox"
 msgid "Server"
 msgstr ""
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Server name"
+msgstr ""
+
 #: src/features/forge/staff/StaffText.ts
 msgid "Server to search"
 msgstr ""
@@ -36578,6 +37684,11 @@ msgstr "A configurar a tua conta"
 msgid "Settings"
 msgstr "Definições"
 
+#: src/features/forge/projects/ProjectText.ts
+msgctxt "forge-project"
+msgid "Settings"
+msgstr ""
+
 #. Type chip suffix in tooltips for inline rendered fluxer://settings/user deep links. Lowercase.
 #: src/features/messaging/components/markdown/renderers/LinkRenderer.tsx
 msgid "settings link"
@@ -36589,6 +37700,7 @@ msgid "Settings opened."
 msgstr "Definições abertas."
 
 #. ARIA label for the section navigation inside a settings modal.
+#: src/features/forge/projects/settings/SettingsText.ts
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "Settings sections"
 msgstr "Secções das definições"
@@ -37369,6 +38481,10 @@ msgstr "Mostrar o distintivo Operator no meu perfil"
 msgid "Show the outline"
 msgstr "Mostrar o esquema"
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Show the pages inside {title}"
+msgstr ""
+
 #. Switch label in the role editor (hoist toggle). When on, members with this role appear in their own member-list section.
 #: src/features/guild/components/modals/guild_tabs/guild_roles_tab/RoleEditor.tsx
 msgid "Show this role separately"
@@ -37703,9 +38819,9 @@ msgstr "Sessão iniciada"
 msgid "Signed in as <0>{displayName}</0>"
 msgstr "Sessão iniciada como <0>{displayName}</0>"
 
-#: src/features/forge/components/ForgePage.tsx
-msgid "Signed in to the staff panel as {name}. Staff tools such as the inbox, players, servers, board and docs will appear here."
-msgstr "Sessão iniciada no painel da equipa como {name}. As ferramentas da equipa, como a caixa de entrada, jogadores, servidores, quadro e documentos, vão aparecer aqui."
+#: src/features/forge/components/StaffStatus.tsx
+msgid "Signed in to the staff panel as {name}. The staff tools are in the sidebar."
+msgstr ""
 
 #. Settings section label for account sessions and devices.
 #: src/features/user/components/settings_utils/section_registry/GeneralSettingsSections.ts
@@ -38636,6 +39752,14 @@ msgstr ""
 msgid "Staff controls"
 msgstr "Controlos da equipa"
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Staff tools"
+msgstr ""
+
+#: src/features/forge/components/StaffStatus.tsx
+msgid "Staff tools are ready"
+msgstr ""
+
 #. Channel type chip label for a stage channel. A stage channel is a voice channel where a few speakers talk and everyone else listens.
 #. Channel type option in the create channel modal. A stage channel is a voice channel where a few speakers talk and everyone else listens.
 #. Section heading in the permission editor for permissions that only apply to stage channels. A stage channel is a voice channel where a few speakers talk and everyone else listens.
@@ -38683,6 +39807,10 @@ msgstr ""
 msgid "Stage moderator"
 msgstr ""
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Stage name"
+msgstr ""
+
 #. Activity log action filter option for stages that were started in a stage channel.
 #: src/features/app/config/AuditLogConstants.ts
 msgid "Stage started"
@@ -38696,6 +39824,10 @@ msgstr ""
 #. Aria label for the compact stage view. {statusText} is one of the connection status strings.
 #: src/features/voice/components/compact_voice_call_view/shared.ts
 msgid "Stage. {statusText}."
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Stages"
 msgstr ""
 
 #. Error shown when someone tries to join a stage channel while stages are turned off for the community.
@@ -38926,6 +40058,10 @@ msgstr ""
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "Starting…"
 msgstr "A iniciar…"
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Starts with"
+msgstr ""
 
 #. SMTP encryption option that upgrades only when the mail server offers STARTTLS.
 #: src/features/app/components/setup/SetupEmailSteps.tsx
@@ -39486,6 +40622,10 @@ msgstr "Remover parâmetros de rastreio dos URL"
 #: src/features/user/components/settings_utils/section_registry/ThemesSections.ts
 msgid "Styling"
 msgstr "Estilo"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Sub-cards"
+msgstr ""
 
 #. Accessible label for a context menu submenu container.
 #: src/features/ui/action_menu/ContextMenu.tsx
@@ -40102,6 +41242,10 @@ msgstr "Tira um momento para verificar quem te pode enviar mensagens. Nada muda 
 msgid "Take back offer"
 msgstr "Retirar oferta"
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Take cards off the board."
+msgstr ""
+
 #: src/features/app/components/dialogs/components/plutonium/SubscriptionBillingChangeDescription.tsx
 msgid "Takes effect at your next renewal. We'll apply a {creditLabel} credit from your current monthly payment, so your first yearly charge will be <0>{firstRenewalPriceLabel}</0>. Future yearly renewals will be {renewalPrice}/year."
 msgstr "Tem efeito na próxima renovação. Vamos aplicar um crédito de {creditLabel} do teu pagamento mensal atual, por isso o teu primeiro pagamento anual será de <0>{firstRenewalPriceLabel}</0>. As renovações anuais seguintes serão de {renewalPrice}/ano."
@@ -40135,6 +41279,11 @@ msgid "Tap to add a note"
 msgstr "Toca para adicionar uma nota"
 
 #: src/features/forge/board/BoardText.ts
+msgid "Task"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgctxt "forge-card-type"
 msgid "Task"
 msgstr ""
 
@@ -40384,6 +41533,17 @@ msgid "That date of birth doesn't look right. Check the year."
 msgstr ""
 
 #: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/ProjectText.ts
+msgid "That didn’t work. Try again in a moment."
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-dialog"
+msgid "That didn’t work. Try again in a moment."
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-page"
 msgid "That didn’t work. Try again in a moment."
 msgstr ""
 
@@ -40493,6 +41653,14 @@ msgstr "Na <0>política de privacidade</0> e no <1>aviso de privacidade do {OPER
 msgid "The <0>privacy policy</0> explains how we handle your data."
 msgstr "Na <0>política de privacidade</0> podes ler como tratamos os teus dados."
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "The activity couldn’t load"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "The address name takes lower case letters, digits and dashes (chronix-br)."
+msgstr ""
+
 #. Report flow: body of the final screen after a report was sent, on a self-hosted instance whose own administrators handle reports. The second sentence promises the reported person is not told who reported them.
 #: src/features/moderation/components/report_flow/ReportFlowCopy.ts
 msgid "The administrators of this instance will review your report. We won't reveal that it came from you."
@@ -40547,6 +41715,10 @@ msgstr "O bloqueio termina a {date}."
 msgid "The board couldn’t load"
 msgstr ""
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "The board’s columns, left to right. Cards in a closing stage count as finished and leave My tasks. A stage that still holds cards can’t be deleted."
+msgstr ""
+
 #: src/features/auth/components/pages/oauth_authorize_page/OAuthSuccessState.tsx
 msgid "The bot has been added to <0>{destinationName}</0>."
 msgstr "O bot foi adicionado a <0>{destinationName}</0>."
@@ -40574,6 +41746,10 @@ msgstr ""
 
 #: src/features/forge/board/BoardText.ts
 msgid "The card is too big. Remove some images or link to them instead."
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "The card key is 2 to 8 capital letters or digits, starting with a letter (CRXBRA)."
 msgstr ""
 
 #: src/features/channel/components/ChannelLayout.tsx
@@ -40647,7 +41823,7 @@ msgid "The following people can't be added to this group DM:"
 msgstr "As seguintes pessoas não podem ser adicionadas a este grupo:"
 
 #: src/features/forge/board/BoardText.ts
-#: src/features/forge/components/ForgePage.tsx
+#: src/features/forge/components/StaffStatus.tsx
 msgid "The Forge service didn’t answer. Try again in a moment."
 msgstr "O serviço do Forge não respondeu. Tenta novamente daqui a pouco."
 
@@ -40663,6 +41839,10 @@ msgstr "O código de oferta deixa de funcionar e, se alguém o resgatou, perde o
 #. Shown in the gift send dialog when the gift link was made but posting or copying it failed.
 #: src/features/gift/components/GiftSendModal.tsx
 msgid "The gift link is ready, but it couldn't be sent. Copy it and send it yourself."
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "The icon couldn’t be changed."
 msgstr ""
 
 #. Describes a CSS attribute in the "Reference" tab of the quick CSS editor.
@@ -40729,6 +41909,10 @@ msgstr "O convite foi configurado para conceder adesão temporária"
 msgid "The invite was set to never expire"
 msgstr "O convite foi configurado para nunca expirar"
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "The invites couldn’t load"
+msgstr ""
+
 #: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
 msgid "The language most of your community speaks. It's used to filter results in Explore."
 msgstr "O idioma que a maioria da tua comunidade fala. É usado para filtrar resultados no Explorar."
@@ -40754,6 +41938,14 @@ msgstr "O membro deixou de ser temporário"
 #: src/features/devtools/hooks/useCommands.ts
 msgid "The member to target."
 msgstr "O membro em causa."
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "The members couldn’t load"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "The members couldn’t load, so only roles can be added."
+msgstr ""
 
 #. Description for a required message option in a slash command.
 #: src/features/devtools/hooks/useCommands.ts
@@ -40812,9 +42004,25 @@ msgstr "A substituição permitia {permissions}"
 msgid "The override denied {permissions}"
 msgstr "A substituição negava {permissions}"
 
+#: src/features/forge/docs/DocsText.ts
+msgid "The page couldn’t be moved."
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "The page couldn’t be saved."
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "The page couldn’t load"
+msgstr ""
+
 #: src/features/app/components/pages/NotFoundPage.tsx
 msgid "The page you're looking for doesn't exist or has been moved."
 msgstr "A página que procuras não existe ou foi movida."
+
+#: src/features/forge/docs/DocsText.ts
+msgid "The pages couldn’t load"
+msgstr ""
 
 #. Toast after accepting an Operator Pass offer that moved to your account right away.
 #: src/features/premium/components/operator_pass/OperatorPassOfferModal.tsx
@@ -40853,6 +42061,14 @@ msgstr "O preço é agora {price}."
 
 #: src/features/forge/staff/StaffText.ts
 msgid "The process isn’t running."
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "The project couldn’t load"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "The projects you belong to. To join another one, ask its lead for an invite link."
 msgstr ""
 
 #. OAuth authorize page error shown when the redirect_uri is not registered for this OAuth app.
@@ -40895,10 +42111,22 @@ msgstr "A fonte da partilha de ecrã deixou de enviar vídeo, por isso a tua par
 msgid "The search didn’t finish"
 msgstr ""
 
+#: src/features/forge/docs/DocsText.ts
+msgid "The search didn’t work. Try again in a moment."
+msgstr ""
+
 #. Sentences after the privacy sentence in the Operator Pass checkout dialog that name the company selling the pass and how to reach it. Fluxer Platform AB is the company name and 559537-3993 its Swedish registration number, keep both as is. Haninge is the Swedish municipality where the company has its registered seat and stays as is. Translate registered seat with the legal term your language uses for the registered seat of a company. The address, phone number and email address are filled in and stay as is. Use the same word for seller as on a receipt.
 #: src/features/app/components/dialogs/components/PurchaseDisclaimer.tsx
 msgid "The seller is Fluxer Platform AB (reg. no. 559537-3993), a Swedish company with its registered seat in Haninge. Write to us at {OPERATOR_PASS_SELLER_ADDRESS}, call {sellerPhone} or email {SUPPORT_EMAIL}."
 msgstr "O vendedor é a Fluxer Platform AB (n.º de registo 559537-3993), uma sociedade sueca com sede em Haninge. Escreve-nos para {OPERATOR_PASS_SELLER_ADDRESS}, liga para o {sellerPhone} ou envia um e-mail para {SUPPORT_EMAIL}."
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "The server “{name}” was created, but the project couldn’t be linked to it: {reason} Choose it above to try again."
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "The server couldn’t be created."
+msgstr ""
 
 #: src/features/forge/staff/StaffText.ts
 msgid "The servers couldn’t load"
@@ -40943,13 +42171,17 @@ msgstr "A imagem pequena no separador do navegador. Usa um PNG quadrado com, pel
 msgid "The staff panel didn’t answer. Try again in a moment."
 msgstr ""
 
-#: src/features/forge/components/ForgePage.tsx
+#: src/features/forge/components/StaffStatus.tsx
 msgid "The staff panel has no role for your linked Discord account. Ask an admin if this is wrong."
 msgstr "O painel da equipa não tem nenhum cargo para a tua conta do Discord ligada. Fala com um administrador se isto estiver errado."
 
-#: src/features/forge/components/ForgePage.tsx
+#: src/features/forge/components/StaffStatus.tsx
 msgid "The staff panel isn’t responding"
 msgstr "O painel da equipa não está a responder"
+
+#: src/features/forge/components/StaffStatus.tsx
+msgid "The staff tools use your Discord account to find your staff role. Link it in Settings under Connections. Projects work without it."
+msgstr ""
 
 #. Plain text of the system message posted when a stage ends on its own. {topic} is the stage topic.
 #: src/features/messaging/utils/SystemMessageUtils.tsx
@@ -41198,7 +42430,7 @@ msgstr "Não há tópicos"
 msgid "There are no webhooks configured for this channel. Create a webhook to allow external applications to post messages."
 msgstr "Não há webhooks configurados para este canal. Cria um webhook para permitir que aplicações externas publiquem mensagens."
 
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/settings/SettingsText.ts
 msgid "There is already an area with this name."
 msgstr ""
 
@@ -41391,6 +42623,10 @@ msgstr "Este anexo expirou"
 #: src/features/theme_settings/editor/CssLint.ts
 msgid "This block is never closed. Add a closing brace after its last rule."
 msgstr "Este bloco nunca é fechado. Adiciona uma chaveta de fecho depois da última regra."
+
+#: src/features/forge/board/BoardText.ts
+msgid "This board has no stages yet. Add them in the project settings."
+msgstr ""
 
 #. OAuth authorize page error shown when a private bot cannot be added by non-owners.
 #: src/features/auth/components/pages/oauth_authorize_page/state/useAuthorizeFlow.ts
@@ -41687,6 +42923,10 @@ msgstr "Tem conteúdo sensível."
 msgid "This conversation is no longer available."
 msgstr "Esta conversa já não está disponível."
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "This creates a new server named “{name}”, with you as its owner, and links this project to it. You can rename it and set up its channels and roles afterwards."
+msgstr ""
+
 #. Problem shown in the quick CSS editor on a line with a CSS syntax error.
 #: src/features/theme_settings/editor/CssLint.ts
 msgid "This CSS can't be parsed."
@@ -41935,6 +43175,10 @@ msgstr "Esta instância exige que utilizes o início de sessão único."
 msgid "This instance was upgraded from a version of Fluxer that used email sign-in, so it stays on email."
 msgstr "Esta instância foi atualizada a partir de uma versão do Fluxer que usava início de sessão por e-mail, por isso continua a usar e-mail."
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "This invite doesn’t work"
+msgstr ""
+
 #. Helper text shown on an invite embed while streaming privacy is active.
 #: src/features/channel/components/InviteEmbed.tsx
 msgid "This invite is hidden while sharing is protected."
@@ -42052,7 +43296,7 @@ msgstr "Esta é a tua última chave de acesso e as chaves de acesso são o teu s
 msgid "This is your last passkey. Once it's gone you won't be able to use a passkey as your second factor."
 msgstr "Esta é a tua última chave de acesso. Depois de a eliminares, não poderás usar uma chave de acesso como segundo fator."
 
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/ProjectText.ts
 msgid "This is your new key. Copy it now: it won’t be shown again."
 msgstr ""
 
@@ -42190,6 +43434,22 @@ msgstr "Esta oferta já não está disponível."
 msgid "This option is required. Please provide a value."
 msgstr "Esta opção é obrigatória. Indica um valor."
 
+#: src/features/forge/docs/DocsText.ts
+msgid "This page has no text."
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "This page is also inside {title}, which is restricted: only people who may open that page see this one."
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "This page no longer exists."
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "This page’s content can’t be opened in the editor, so it is shown as text, read only."
+msgstr ""
+
 #. Voice participant status tooltip shown when channel permissions or voice suppression prevent another participant from speaking.
 #: src/features/voice/utils/VoiceMessageDescriptors.ts
 msgid "This participant can't speak in this channel"
@@ -42259,6 +43519,10 @@ msgstr "Esta sondagem terminou."
 #: src/features/messaging/commands/PollCommands.tsx
 msgid "This poll only allows one answer."
 msgstr "Esta sondagem só permite uma resposta."
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "This project isn’t available here"
+msgstr ""
 
 #: src/features/app/components/dialogs/components/plutonium/RefundsSection.tsx
 msgid "This purchase is not eligible for a refund."
@@ -42345,7 +43609,7 @@ msgstr "Este cargo está na página Cargos, mas os membros só o podem escolher 
 msgid "This role is on the Roles page, but members can't pick it while it has moderation permissions."
 msgstr "Este cargo está na página Cargos, mas os membros não o podem escolher enquanto tiver permissões de moderação."
 
-#: src/features/forge/components/ForgePage.tsx
+#: src/features/forge/components/StaffStatus.tsx
 msgid "This server isn’t running the Forge service yet. Ask an admin to set it up."
 msgstr "Este servidor ainda não executa o serviço do Forge. Pede a um administrador para o configurar."
 
@@ -42797,6 +44061,11 @@ msgstr "Dica"
 msgid "Title"
 msgstr ""
 
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-page"
+msgid "Title"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Title bar"
@@ -43059,6 +44328,10 @@ msgstr "Demasiadas tentativas. Aguarda um minuto e tenta novamente."
 msgid "Toolbar"
 msgstr "Barra de ferramentas"
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Tools"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/AppearanceIndex.ts
 msgid "Tooltip keybinds"
@@ -43073,6 +44346,15 @@ msgstr "Dicas"
 #: src/features/user/components/modals/tabs/component_gallery_tab/OverlaysTab.tsx
 msgid "Top"
 msgstr "Topo"
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Top level"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-dialog"
+msgid "Top level"
+msgstr ""
 
 #. Tooltip text in the overlays tab. Keep it concise.
 #: src/features/user/components/modals/tabs/component_gallery_tab/OverlaysTab.tsx
@@ -43334,7 +44616,7 @@ msgstr "Experimenta outra pesquisa."
 #: src/features/auth/flow/AuthRouteLoadError.tsx
 #: src/features/auth/flow/AuthRuntimeTargetBoundary.tsx
 #: src/features/forge/board/BoardText.ts
-#: src/features/forge/components/ForgePage.tsx
+#: src/features/forge/components/StaffStatus.tsx
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 #: src/features/premium/components/modals/OperatorPassCheckoutModal.tsx
 msgid "Try again"
@@ -43703,6 +44985,10 @@ msgstr "Dois cliques"
 msgid "Two columns"
 msgstr "Duas colunas"
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Two game servers have the same code."
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Two-factor"
@@ -43743,6 +45029,11 @@ msgstr "Códigos de segurança de dois fatores"
 msgid "Type"
 msgstr "Tipo"
 
+#: src/features/forge/board/BoardText.ts
+msgctxt "forge-card"
+msgid "Type"
+msgstr ""
+
 #: src/features/forge/staff/StaffText.ts
 msgid "Type 1 to 64 characters, without control characters."
 msgstr ""
@@ -43755,6 +45046,10 @@ msgstr "Escreve uma cor (hex, rgb(), hsl() ou nome) ou usa o seletor."
 
 #: src/features/forge/staff/StaffText.ts
 msgid "Type a name or an id above. Results are grouped by person, with each server’s account under them."
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Type the number of a card of this project, like {example}."
 msgstr ""
 
 #. Label in the inputs tab.
@@ -43902,6 +45197,11 @@ msgstr "Não foi possível obter a pré-visualização do URL"
 #: src/features/user/components/modals/tabs/keybinds_tab/DefaultShortcutChipList.tsx
 msgid "Unassigned"
 msgstr "Não atribuído"
+
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-page"
+msgid "Unassigned"
+msgstr ""
 
 #. Relationship action label for removing a block from this user.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
@@ -44107,6 +45407,12 @@ msgstr "Emojis Unicode"
 msgid "Unknown"
 msgstr "Desconhecido"
 
+#. Name shown for a person Forge knows nothing about. Forge is a product name.
+#: src/features/forge/board/BoardText.ts
+msgctxt "forge-person"
+msgid "Unknown"
+msgstr ""
+
 #. OAuth authorize page error shown when the application, session, or request is invalid.
 #: src/features/auth/components/pages/oauth_authorize_page/state/useAuthorizeFlow.ts
 msgid "Unknown application, expired session, or invalid authorization request."
@@ -44238,11 +45544,21 @@ msgstr "cargo-desconhecido"
 #. Button that stops a theme following its CSS file on disk and turns it back into an editable copy.
 #. Button that stops a theme following its CSS file on disk and turns it back into an editable copy.
 #. Menu item in Settings > Themes that stops a theme following its CSS file on disk and turns it back into an editable copy.
+#: src/features/forge/docs/DocsText.ts
 #: src/features/theme_settings/components/QuickCssFiles.tsx
 #: src/features/theme_settings/components/ThemeDetailsModal.tsx
 #: src/features/theme_settings/components/YourThemesSection.tsx
 msgid "Unlink"
 msgstr "Desassociar"
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgctxt "forge-server"
+msgid "Unlink"
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "Unlink {ref}"
+msgstr ""
 
 #: src/features/channel/components/EmojiPicker.tsx
 #: src/features/channel/components/MobileEmojiPicker.tsx
@@ -44568,6 +45884,7 @@ msgid "Unreads"
 msgstr "Não lidas"
 
 #. Shown in the status bar of the quick CSS editor while a saved theme has changes that are not saved yet.
+#: src/features/forge/docs/DocsText.ts
 #: src/features/theme_settings/components/QuickCssFiles.tsx
 msgid "Unsaved changes"
 msgstr "Alterações não guardadas"
@@ -44616,6 +45933,11 @@ msgstr "Até eu alterar"
 #: src/features/channel/components/MuteOptions.ts
 msgid "Until I turn it back on"
 msgstr "Até eu voltar a ativar"
+
+#: src/features/forge/docs/DocsText.ts
+msgctxt "forge-page"
+msgid "Untitled"
+msgstr ""
 
 #. Developer tools debug menu label. Internal-only surface for developers; translators may keep this terse.
 #: src/features/channel/components/channel_header_components/developer_tools/OptionPresets.ts
@@ -45156,11 +46478,11 @@ msgid "Use at most {max} characters for the description."
 msgstr ""
 
 #: src/features/forge/board/BoardText.ts
-msgid "Use at most {max} characters for the owner."
+msgid "Use at most {max} characters for the title."
 msgstr ""
 
 #: src/features/forge/board/BoardText.ts
-msgid "Use at most {max} characters for the title."
+msgid "Use at most {max} characters for why it is blocked."
 msgstr ""
 
 #: src/features/forge/board/BoardText.ts
@@ -45192,6 +46514,10 @@ msgid "Use at most {max} links."
 msgstr ""
 
 #: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} pull requests."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
 msgid "Use at most {max} tags."
 msgstr ""
 
@@ -45214,6 +46540,10 @@ msgstr "Usar a predefinição da categoria"
 #: src/features/threads/utils/ThreadMessageDescriptors.ts
 msgid "Use channel default"
 msgstr "Usar a predefinição do canal"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Use Claude or Codex"
+msgstr ""
 
 #. Label in the theme tab content.
 #: src/features/theme_settings/components/ThemeSelector.tsx
@@ -46216,6 +47546,10 @@ msgstr "Ver página de estado"
 #: src/features/app/constants/AppConstants.ts
 msgid "View the communities you are a member of"
 msgstr "Ver as comunidades de que és membro"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "View the project"
+msgstr ""
 
 #. Button or menu action label in the channel and chat textual attachment preview footer. Keep it concise.
 #: src/features/channel/components/embeds/attachments/TextualAttachmentPreviewFooter.tsx
@@ -47261,6 +48595,10 @@ msgstr "Bem-vindo, {username}. É um prazer ter-te por cá."
 msgid "Welcome! Let's set up your profile"
 msgstr "Bem-vindo! Vamos configurar o teu perfil"
 
+#: src/features/forge/docs/DocsText.ts
+msgid "What {name} may do"
+msgstr ""
+
 #. Heading of the Plutonium page list of everything the paid tier changes on your account. premiumProductName is the paid tier name.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "What {premiumProductName} adds"
@@ -47428,6 +48766,10 @@ msgstr "Quando removes um favorito, a respetiva cópia vai para a pasta Removed 
 msgid "When you type a colon and a word in the message box, matching favorites show up next to emojis."
 msgstr "Quando escreves dois pontos e uma palavra na caixa de mensagem, os favoritos correspondentes aparecem ao lado dos emojis."
 
+#: src/features/forge/docs/DocsText.ts
+msgid "Where this page is"
+msgstr ""
+
 #. Empty state body in the friends list when the user has no friends. Tone can be friendly and playful.
 #: src/features/channel/components/friends/views/FriendsList.tsx
 msgid "Where we're going, we need more friends."
@@ -47541,10 +48883,6 @@ msgstr "De quem devem vir os e-mails?"
 msgid "Whoa, this is heavy"
 msgstr "Uau, isto está pesado"
 
-#: src/features/forge/board/BoardText.ts
-msgid "Whole board"
-msgstr ""
-
 #. Text in the code editor of the quick CSS editor. Search option.
 #: src/features/theme_settings/editor/EditorPhrases.ts
 msgctxt "code-editor"
@@ -47560,6 +48898,10 @@ msgstr "Porquê"
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Why Fluxer has Plutonium"
 msgstr "Porque é que o Fluxer tem o Plutonium"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Why is it blocked?"
+msgstr ""
 
 #. Link after the date of birth text that opens the help article about why the app asks for a date of birth.
 #: src/features/auth/components/date_of_birth/DateOfBirthGate.tsx
@@ -47774,6 +49116,10 @@ msgstr "Quebrar linhas longas"
 msgid "Wrap text"
 msgstr "Quebrar texto"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Write a comment"
+msgstr ""
+
 #. Label in the inputs tab.
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabInputsTab.tsx
 msgid "Write a short bio (max 280 characters)"
@@ -47837,6 +49183,10 @@ msgstr "Sim"
 #: src/features/app/components/setup/SetupAttachmentsStep.tsx
 msgid "Yes, delete old attachments"
 msgstr "Sim, eliminar anexos antigos"
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Yes, go ahead"
+msgstr ""
 
 #. Setup wizard option for someone who has SMTP details for an email service. SMTP must not be translated.
 #: src/features/app/components/setup/SetupIdentitySteps.tsx
@@ -47947,6 +49297,10 @@ msgstr "Estás a usar uma versão {releaseChannel} do {productName}."
 msgid "You aren't in any communities right now."
 msgstr "Neste momento não estás em nenhuma comunidade."
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "You aren’t in any project yet. Ask a project lead for an invite link."
+msgstr ""
+
 #. Warning shown before opening or composing a DM with a user the current user has blocked. {userName} is the blocked user.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 msgid "You blocked {userName}. You won't be able to send messages unless you unblock them."
@@ -48033,6 +49387,10 @@ msgstr "Podes receber de volta os {amount} na totalidade até {date}. Isto tamb�
 msgid "You can join now and wait."
 msgstr ""
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "You can link a server you own, or one where you have {manage} or {admin}."
+msgstr ""
+
 #: src/features/premium/components/pages/PremiumCallbackPage.tsx
 msgid "You can now close this tab and return to the app."
 msgstr "Já podes fechar este separador e voltar à aplicação."
@@ -48075,6 +49433,14 @@ msgstr "Podes escolher até {count} etiquetas."
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "You can raise your hand once the stage is live."
 msgstr "Podes levantar a mão quando o palco estiver em direto."
+
+#: src/features/forge/board/BoardText.ts
+msgid "You can read this card but not change it."
+msgstr ""
+
+#: src/features/forge/docs/DocsText.ts
+msgid "You can read this page, but not change it."
+msgstr ""
 
 #: src/features/app/components/dialogs/components/plutonium/RefundsSection.tsx
 msgid "You can refund again after {cooldownEndsOn}. Contact support for billing issues."
@@ -48389,7 +49755,7 @@ msgstr "Alteraste a tua etiqueta enquanto tinhas o {PREMIUM_PRODUCT_NAME}. Vai s
 msgid "You do not have access to the channel where this message was sent."
 msgstr "Não tens acesso ao canal onde esta mensagem foi enviada."
 
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/ProjectText.ts
 msgid "You don’t have a key yet."
 msgstr ""
 
@@ -48442,6 +49808,14 @@ msgstr "Não tens permissão para entrar neste canal de voz"
 msgid "You don't have permission to rename this emoji. The name was reverted to what it was before."
 msgstr "Não tens permissão para mudar o nome deste emoji. O nome voltou ao que era antes."
 
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "You don’t hold this permission, so you can’t grant or take it away."
+msgstr ""
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "You don’t manage any other server. You can link a server you own, or one where you have {manage} or {admin}."
+msgstr ""
+
 #. Sentence in the dialog that withdraws from one Operator Pass. The certificate page is the page for this pass in the Operator certificate PDF. "Withdraw" means using the consumer right of withdrawal on an Operator Pass purchase for a full refund, before the certificate is delivered or, where the law keeps the right after delivery such as in Brazil, within the days it gives. Never a word for taking money out.
 #: src/features/premium/components/operator_pass/OperatorPassWithdrawModal.tsx
 msgid "You get a full refund to your original payment method. The pass ends now, and our records show its certificate page as canceled."
@@ -48467,7 +49841,7 @@ msgstr "Tens {count, plural, one {# item de multimédia guardado} many {# itens 
 msgid "You have {count, plural, one {# saved media item} other {# saved media items}}, the most your instance admin allows."
 msgstr "Tens {count, plural, one {# item de multimédia guardado} many {# itens de multimédia guardados} other {# itens de multimédia guardados}}, o máximo que o administrador da tua instância permite."
 
-#: src/features/forge/board/BoardText.ts
+#: src/features/forge/projects/ProjectText.ts
 msgid "You have a key, created {date}."
 msgstr ""
 
@@ -48772,6 +50146,10 @@ msgstr "Estás prestes a deixar de partilhar a tua atividade de voz com todos os
 msgid "You're all caught up."
 msgstr "Estás a par de tudo."
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "You’re already a member of this project."
+msgstr ""
+
 #. Body of the friend-request error modal when the users are already friends.
 #. Error toast when sending a friend request fails because the users are already friends.
 #: src/features/relationship/components/alerts/RelationshipErrorModalUtils.tsx
@@ -48903,6 +50281,14 @@ msgstr "Estás no número máximo de comunidades. Sai de uma e tenta novamente."
 #: src/features/voice/components/bottomsheets/VoiceLobbyBottomSheet.tsx
 msgid "You're in the voice channel"
 msgstr "Estás no canal de voz"
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "You’re invited to this project with these roles:"
+msgstr ""
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "You’re invited to this project."
+msgstr ""
 
 #. Quiet toast when the preview of a community ends without the person ending it. community is its name. Previewing means reading before joining.
 #: src/features/guild/commands/GuildVisitCommands.ts
@@ -49291,7 +50677,7 @@ msgstr "O teu dispositivo vai pedir-te para guardares uma chave de acesso atuali
 msgid "Your device's clock is set too far ahead. Check its date and time, then raise your hand again."
 msgstr ""
 
-#: src/features/forge/components/ForgePage.tsx
+#: src/features/forge/components/StaffStatus.tsx
 msgid "Your Discord account is linked. Staff tools will appear once the panel is connected."
 msgstr "A tua conta do Discord está ligada. As ferramentas da equipa vão aparecer quando o painel estiver ligado."
 
@@ -49593,6 +50979,10 @@ msgstr "O teu espaço privado para ideias e lembretes"
 msgid "Your profile privacy is limited, so some people still won't see this connection even when Everyone is enabled."
 msgstr "A privacidade do teu perfil está limitada, por isso algumas pessoas continuam a não ver esta conta ligada, mesmo com «Todos» ativado."
 
+#: src/features/forge/projects/ProjectText.ts
+msgid "Your projects couldn’t load"
+msgstr ""
+
 #. SSO callback page error shown when the sign-in provider asks the person to sign in or give consent again.
 #: src/features/auth/components/pages/SsoCallbackPage.tsx
 msgid "Your provider needs you to sign in again."
@@ -49644,6 +51034,10 @@ msgstr "O pagamento da renovação falhou, mas <0/> continuam disponíveis até 
 #: src/features/moderation/components/report_flow/ReportFlowCopy.ts
 msgid "Your report didn't go through. Try again."
 msgstr "A tua denúncia não foi enviada. Tenta novamente."
+
+#: src/features/forge/projects/settings/SettingsText.ts
+msgid "Your roles let you see this but not change it."
+msgstr ""
 
 #. Video settings note shown when the saved screen share quality is above what this account can send. Resolutions are short labels such as 1440p or Source and rates are whole numbers. FPS is a technical token.
 #: src/features/user/components/modals/tabs/UserVideoTab.tsx
@@ -49743,6 +51137,10 @@ msgstr "A tua subscrição vai passar para faturação anual na próxima renova�
 #: src/features/voice/components/modals/screen_share_picker_modal/SoftwareEncodeNotice.tsx
 msgid "Your system has no hardware video encoder that {productName} can use, so screen sharing uses software encoding."
 msgstr "O teu sistema não tem nenhum codificador de vídeo por hardware que o {productName} possa usar, por isso a partilha de ecrã usa codificação por software."
+
+#: src/features/forge/projects/ProjectText.ts
+msgid "Your tasks couldn’t load"
+msgstr ""
 
 #. Body of the error modal shown when a theme CSS exceeds the maximum shareable size.
 #: src/features/theme/components/modals/ShareThemeModal.tsx
