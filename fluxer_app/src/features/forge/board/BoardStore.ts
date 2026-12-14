@@ -1,8 +1,18 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import {type BoardFailure, boardFailureOf, fetchBoard, moveCard} from '@app/features/forge/board/BoardCommands';
-import {type CardFilter, cardsByStage} from '@app/features/forge/board/BoardHelpers';
-import {type Board, type CardSummary, type Priority, STAGES, type StageId} from '@app/features/forge/board/BoardTypes';
+import {fetchBoard, moveCard} from '@app/features/forge/board/BoardCommands';
+import {
+	applyMove,
+	type CardFilter,
+	cardsByStage,
+	EMPTY_FILTER,
+	moveRequest,
+} from '@app/features/forge/board/BoardHelpers';
+import {type ForgeFailure, forgeFailureOf} from '@app/features/forge/projects/ProjectCommands';
+import ProjectsStore from '@app/features/forge/projects/ProjectsStore';
+import type {BoardResponse, CardSummary} from '@app/features/forge/projects/ProjectTypes';
+import type {LoadState} from '@app/features/forge/staff/StaffHelpers';
+import {VisiblePoller} from '@app/features/forge/staff/StaffPolling';
 import {Logger} from '@app/features/platform/utils/AppLogger';
 import {makeAutoObservable, runInAction} from 'mobx';
 
@@ -10,141 +20,130 @@ const logger = new Logger('ForgeBoard');
 
 const POLL_MS = 20_000;
 
-/**
- * - loading: the first load
- * - ready: `board` holds the last answer (later refreshes keep it while they run)
- * - error: the first load failed; `failure` says why
- */
-export type BoardState = 'idle' | 'loading' | 'ready' | 'error';
-
+/** The open project's board: its stages, areas, game servers, people and cards, with the filters on top. */
 class BoardStore {
-	state: BoardState = 'idle';
-	board: Board | null = null;
-	failure: BoardFailure | null = null;
+	slug: string | null = null;
+	/** ready: `board` holds the last answer (later refreshes keep it while they run). */
+	state: LoadState = 'idle';
+	board: BoardResponse | null = null;
+	failure: ForgeFailure | null = null;
 	/** Why the last drag-and-drop move failed, shown above the lanes until the next one. */
-	moveFailure: BoardFailure | null = null;
-	/** '' is Overview, every area. */
-	area = '';
-	query = '';
-	priority: Priority | '' = '';
+	moveFailure: ForgeFailure | null = null;
+	filter: CardFilter = EMPTY_FILTER;
 	listView = false;
 
-	private pollTimer: ReturnType<typeof setInterval> | null = null;
-	private watchers = 0;
-	private loadSequence = 0;
+	private readonly poller = new VisiblePoller(() => void this.refresh(), POLL_MS);
+	private sequence = 0;
 
 	constructor() {
-		makeAutoObservable<BoardStore, 'pollTimer' | 'watchers' | 'loadSequence'>(
-			this,
-			{pollTimer: false, watchers: false, loadSequence: false},
-			{autoBind: true},
-		);
+		makeAutoObservable<BoardStore, 'poller' | 'sequence'>(this, {poller: false, sequence: false}, {autoBind: true});
 	}
 
-	get stages(): ReadonlyArray<StageId> {
-		const known = this.board?.stages.filter((stage) => STAGES.includes(stage)) ?? [];
-		return known.length ? known : STAGES;
+	get stageIds(): Array<string> {
+		return this.board?.stages.map((stage) => stage.id) ?? [];
 	}
 
-	get areas(): ReadonlyArray<string> {
-		return this.board?.areas ?? [];
+	get lanes(): Map<string, Array<CardSummary>> {
+		return cardsByStage(this.board?.cards ?? [], this.stageIds, this.filter, ProjectsStore.meId);
 	}
 
-	get filter(): CardFilter {
-		return {area: this.area, query: this.query, priority: this.priority};
+	get filtering(): boolean {
+		const {query, area, type, assignee, server} = this.filter;
+		return Boolean(query.trim() || area || type || assignee || server);
 	}
 
-	get lanes(): Map<StageId, Array<CardSummary>> {
-		return cardsByStage(this.board?.cards ?? [], this.stages, this.filter);
+	setFilter(change: Partial<CardFilter>): void {
+		this.filter = {...this.filter, ...change};
 	}
 
-	setArea(area: string): void {
-		this.area = area;
-	}
-
-	setQuery(query: string): void {
-		this.query = query;
-	}
-
-	setPriority(priority: Priority | ''): void {
-		this.priority = priority;
+	clearFilter(): void {
+		this.filter = {...EMPTY_FILTER};
 	}
 
 	toggleListView(): void {
 		this.listView = !this.listView;
 	}
 
+	private open(slug: string): void {
+		if (this.slug === slug) return;
+		this.slug = slug;
+		this.board = null;
+		this.failure = null;
+		this.moveFailure = null;
+		this.filter = {...EMPTY_FILTER};
+		this.state = 'idle';
+		this.sequence++;
+	}
+
 	async refresh(): Promise<void> {
-		const sequence = ++this.loadSequence;
+		const slug = this.slug;
+		if (!slug) return;
+		const sequence = ++this.sequence;
 		if (!this.board) this.state = 'loading';
 		try {
-			const board = await fetchBoard();
-			if (sequence !== this.loadSequence) return;
+			const board = await fetchBoard(slug);
+			if (sequence !== this.sequence) return;
 			runInAction(() => {
 				this.board = board;
 				this.failure = null;
 				this.state = 'ready';
-				if (this.area && !board.areas.includes(this.area)) this.area = '';
+				const {area, server, assignee} = this.filter;
+				if (area && !board.areas.includes(area)) this.filter = {...this.filter, area: ''};
+				if (server && !board.servers.some((candidate) => candidate.code === server)) {
+					this.filter = {...this.filter, server: ''};
+				}
+				if (assignee && !assignee.startsWith(':') && !board.people.some((person) => person.id === assignee)) {
+					this.filter = {...this.filter, assignee: ''};
+				}
 			});
 		} catch (error) {
-			if (sequence !== this.loadSequence) return;
+			if (sequence !== this.sequence) return;
 			logger.warn('Board refresh failed', error);
 			runInAction(() => {
-				this.failure = boardFailureOf(error);
+				this.failure = forgeFailureOf(error);
 				if (!this.board) this.state = 'error';
 			});
 		}
 	}
 
-	/** Moves a card to another lane; the lane changes at once and the board reloads afterwards. */
-	async move(id: string, stage: StageId): Promise<void> {
-		const card = this.board?.cards.find((candidate) => candidate.id === id);
-		if (!card || card.stage === stage) return;
-		const previous = card.stage;
-		card.stage = stage;
+	/** Reloads the board when it shows this project (after a card changed elsewhere). */
+	refreshIfOpen(slug: string): void {
+		if (this.slug === slug && this.state !== 'idle') void this.refresh();
+	}
+
+	/** Moves a card above `before` (or to the end of `stage`); it moves at once and the board reloads afterwards. */
+	async move(number: number, stage: string, before: number | null): Promise<void> {
+		const board = this.board;
+		const slug = this.slug;
+		if (!board || !slug) return;
+		const request = moveRequest(board.cards, number, stage, before);
+		if (!request) return;
+		const previous = board.cards;
+		board.cards = applyMove(previous, number, request.stage, request.before);
 		this.moveFailure = null;
+		this.sequence++;
 		try {
-			await moveCard(id, stage);
+			await moveCard(slug, number, request.stage, request.before);
 		} catch (error) {
 			logger.warn('Card move failed', error);
 			runInAction(() => {
-				card.stage = previous;
-				this.moveFailure = boardFailureOf(error);
+				if (this.board === board) board.cards = previous;
+				this.moveFailure = forgeFailureOf(error);
 			});
 		}
-		await this.refresh();
+		if (this.slug === slug) await this.refresh();
 	}
 
 	dismissMoveFailure(): void {
 		this.moveFailure = null;
 	}
 
-	/** Starts polling while the page is visible; returns the matching stop. Several watchers share one timer. */
-	watch(): () => void {
-		this.watchers++;
-		if (this.watchers === 1) {
-			void this.refresh();
-			this.pollTimer = setInterval(this.pollIfVisible, POLL_MS);
-			document.addEventListener('visibilitychange', this.handleVisibilityChange);
-		}
-		let stopped = false;
-		return () => {
-			if (stopped) return;
-			stopped = true;
-			this.watchers--;
-			if (this.watchers > 0) return;
-			if (this.pollTimer != null) clearInterval(this.pollTimer);
-			this.pollTimer = null;
-			document.removeEventListener('visibilitychange', this.handleVisibilityChange);
-		};
-	}
-
-	private pollIfVisible(): void {
-		if (document.visibilityState === 'visible') void this.refresh();
-	}
-
-	private handleVisibilityChange(): void {
-		if (document.visibilityState === 'visible') void this.refresh();
+	/** Opens a project's board and refreshes it while the page is visible; returns the matching stop. */
+	watch(slug: string): () => void {
+		this.open(slug);
+		const stop = this.poller.watch();
+		if (this.state === 'idle') void this.refresh();
+		return stop;
 	}
 }
 

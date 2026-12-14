@@ -296,12 +296,43 @@ const legacyDiscoverRoute = createRoute({
 	path: Routes.LEGACY_DISCOVER,
 	onEnter: () => new Redirect(Routes.DISCOVER),
 });
+// Every Forge address renders this same component, so moving between them keeps the sidebar mounted; the Forge page
+// reads the address itself (forgeViewOf).
+const ForgeRouteComponent = () => <ForgeLayout data-flx="app.router.app-routes.forge-layout" />;
 const forgeRoute = createRoute({
 	getParentRoute: () => guildsLayoutRoute,
 	id: 'forge',
-	path: `${Routes.FORGE}/:section?`,
+	path: Routes.FORGE_SECTION,
 	onEnter: whenAuthenticated(() => undefined),
-	component: () => <ForgeLayout data-flx="app.router.app-routes.forge-layout" />,
+	component: ForgeRouteComponent,
+});
+const forgeTasksRoute = createRoute({
+	getParentRoute: () => guildsLayoutRoute,
+	id: 'forgeTasks',
+	path: Routes.FORGE_TASKS,
+	onEnter: whenAuthenticated(() => undefined),
+	component: ForgeRouteComponent,
+});
+const forgeProjectRoute = createRoute({
+	getParentRoute: () => guildsLayoutRoute,
+	id: 'forgeProject',
+	path: Routes.FORGE_PROJECT,
+	onEnter: whenAuthenticated(() => undefined),
+	component: ForgeRouteComponent,
+});
+const forgeProjectSettingsRoute = createRoute({
+	getParentRoute: () => guildsLayoutRoute,
+	id: 'forgeProjectSettings',
+	path: Routes.FORGE_PROJECT_SETTINGS,
+	onEnter: whenAuthenticated(() => undefined),
+	component: ForgeRouteComponent,
+});
+const forgeJoinRoute = createRoute({
+	getParentRoute: () => guildsLayoutRoute,
+	id: 'forgeJoin',
+	path: Routes.FORGE_JOIN,
+	onEnter: whenAuthenticated(() => undefined),
+	component: ForgeRouteComponent,
 });
 const plutoniumRoute = createRoute({
 	getParentRoute: () => guildsLayoutRoute,
@@ -479,6 +510,10 @@ export const appRouteTree = appLayoutRoute.addChildren([
 		discoverRoute,
 		legacyDiscoverRoute,
 		forgeRoute,
+		forgeTasksRoute,
+		forgeProjectRoute,
+		forgeProjectSettingsRoute,
+		forgeJoinRoute,
 		plutoniumRoute,
 		legacyPlutoniumRoute,
 		operatorPassRoute,

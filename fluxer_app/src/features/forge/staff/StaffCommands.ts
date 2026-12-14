@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import {readErrorBody} from '@app/features/forge/board/BoardHelpers';
+import {readErrorBody} from '@app/features/forge/projects/ProjectHelpers';
 import {type InboxFilter, inboxParams, playersParams} from '@app/features/forge/staff/StaffHelpers';
 import type {
 	PlayerDetailResponse,

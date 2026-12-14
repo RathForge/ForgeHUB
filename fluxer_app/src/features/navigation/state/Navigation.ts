@@ -87,7 +87,7 @@ class Navigation {
 		this.applyNavigation(Routes.DISCOVER, mode);
 	}
 
-	/** Opens Forge at its overview, or at a section such as 'board' (/channels/@forge/board). */
+	/** Opens Forge at its home page, or under it, such as 'tasks' or 'p/chronix-br' (/channels/@forge/p/chronix-br). */
 	navigateToForge(mode: NavigationMode = 'push', section?: string): void {
 		const path = section ? Routes.forgeSection(section) : Routes.FORGE;
 		logger.debug(`navigateToForge: ${path} (${mode})`);
