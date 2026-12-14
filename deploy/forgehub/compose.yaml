@@ -39,6 +39,10 @@ services:
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
+    # The board's channel webhook and Discord command (bridge.env.example); the board works without them.
+    env_file:
+      - path: bridge.env
+        required: false
     environment:
       FORGE_BRIDGE_NATS_URL: nats://127.0.0.1:14222
       FORGE_BRIDGE_NATS_TOKEN_FILE: /run/forgehub/nats-token
@@ -47,11 +51,17 @@ services:
       # The panel through forgehub-panel-proxy.socket on the host (systemd/), with the panel's hub service token.
       FORGE_PANEL_SOCKET: /run/forgehub-panel/panel.sock
       FORGE_PANEL_TOKEN_FILE: /run/forgehub/panel-token
+      # The staff board on the Forge page, in its own volume.
+      FORGE_BOARD_DB: /var/lib/forge-bridge/board.sqlite
+      FORGE_PUBLIC_ORIGIN: https://forgehub.rathforge.com
     volumes:
       - ./secrets/nats-token:/run/forgehub/nats-token:ro
       - ./secrets/panel-token:/run/forgehub/panel-token:ro
       - /run/forgehub-panel:/run/forgehub-panel:ro
+      - forge-bridge-data:/var/lib/forge-bridge
 
 volumes:
   forgehub-data:
     name: forgehub-data
+  forge-bridge-data:
+    name: forge-bridge-data

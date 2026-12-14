@@ -11,6 +11,7 @@ describe('loadConfig', () => {
 			subject: 'forge.bridge',
 			discordProvider: 'discord',
 			panel: null,
+			board: null,
 		});
 	});
 

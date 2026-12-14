@@ -1,6 +1,6 @@
 # forge-bridge
 
-forge-bridge is the service behind Forge HUB's Forge tabs. Fluxer's API checks the user's login, then forwards each Forge route over its internal message bus (NATS) to forge-bridge, which answers it. forge-bridge will talk to the Rath Forge staff panel and the Rathforge Hub on the staff member's behalf.
+forge-bridge is the service behind Forge HUB's Forge tabs. Fluxer's API checks the user's login, then forwards each Forge route over its internal message bus (NATS) to forge-bridge, which answers it. forge-bridge asks the Rath Forge staff panel who is staff, and keeps the staff board.
 
 ## Routes
 
@@ -19,6 +19,25 @@ forge-bridge is the service behind Forge HUB's Forge tabs. Fluxer's API checks t
 | `ok` | `panel.access` holds the role and grants |
 
 It asks the staff panel (forge-platform) what each linked staff member may do: `GET /api/hub/me` with the panel's `hub` service token and the member's Discord id (`src/PanelHttp.ts`). Without a panel address and token, every linked user gets `not_configured`.
+
+### Board
+
+The staff board (`src/board/`) is kept by the bridge itself, in a SQLite file (`FORGE_BOARD_DB`); the panel only says who is staff. Its routes answer staff with a panel role (asked by Discord id, and kept for 30 seconds), and refuse others with `needs_discord`, `no_role` or `board_unavailable`.
+
+| Route | Answers |
+| --- | --- |
+| `GET /forge/board` | The stages, the areas and a summary of every card that isn't archived |
+| `GET /forge/board/cards/:id` | One card in full |
+| `POST /forge/board/areas` | Adds an area |
+| `POST /forge/board/cards` | Adds a card |
+| `PATCH /forge/board/cards/:id` | Changes a card; `revision` must be its current one, or it answers 409 `conflict` |
+| `POST /forge/board/cards/:id/move` | Moves a card to the end of another stage |
+| `DELETE /forge/board/cards/:id` | Archives a card |
+| `GET`, `POST`, `DELETE /forge/board/mcp-key` | The person's MCP key: whether there is one, a new one (a sudo route, shown once), or none |
+| `POST /forge/mcp` | The board as an MCP server, for the key in `X-Forge-Key` (no Fluxer login) |
+| `POST /forge/discord/interactions` | Discord's `/card` (`/cartao`) command, signed by Discord (no Fluxer login) |
+
+New and moved cards are posted to a channel webhook when `FORGE_BOARD_WEBHOOK_URL` is set. The notices wait in the board's file and are tried again until the channel takes them.
 
 ## Set up on an instance
 
@@ -41,6 +60,12 @@ It asks the staff panel (forge-platform) what each linked staff member may do: `
 | `FORGE_PANEL_URL` | none | The panel's loopback URL, such as `http://127.0.0.1:27100`, in place of `FORGE_PANEL_SOCKET` |
 | `FORGE_PANEL_TOKEN` | none | The panel's `hub` service token (`forge-panel-cli service-token issue --service hub`) |
 | `FORGE_PANEL_TOKEN_FILE` | none | A file with that token, in place of `FORGE_PANEL_TOKEN` |
+| `FORGE_BOARD_DB` | none | The board's SQLite file; without it the board routes answer `board_unavailable` |
+| `FORGE_PUBLIC_ORIGIN` | none | Forge HUB's public origin, such as `https://forgehub.example.com` (needed with `FORGE_BOARD_DB`) |
+| `FORGE_BOARD_WEBHOOK_URL` | none | A channel webhook for board notices (or `FORGE_BOARD_WEBHOOK_URL_FILE`) |
+| `FORGE_DISCORD_APPLICATION_ID`, `FORGE_DISCORD_GUILD_ID`, `FORGE_DISCORD_PUBLIC_KEY` | none | Discord's `/card` command: the application, the team server and the application's public key (all three or none) |
+
+Two one-off commands run in the same image: `node main.mjs board-import <fluxer.sqlite>` copies the Chronix team board's areas and cards once, and `FORGE_DISCORD_BOT_TOKEN=… node main.mjs discord-register` registers the Discord command on the team server.
 
 ## Image
 

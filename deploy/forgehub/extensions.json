@@ -10,6 +10,88 @@
 				"path": "/forge/me",
 				"auth": "user",
 				"rate_limit": {"bucket": "ext:forge:me", "limit": 30, "window_s": 60}
+			},
+			{
+				"method": "GET",
+				"path": "/forge/board",
+				"auth": "user",
+				"rate_limit": {"bucket": "ext:forge:board-read", "limit": 120, "window_s": 60}
+			},
+			{
+				"method": "GET",
+				"path": "/forge/board/cards/:id",
+				"auth": "user",
+				"rate_limit": {"bucket": "ext:forge:board-read", "limit": 120, "window_s": 60}
+			},
+			{
+				"method": "POST",
+				"path": "/forge/board/areas",
+				"auth": "user",
+				"rate_limit": {"bucket": "ext:forge:board-write", "limit": 60, "window_s": 60}
+			},
+			{
+				"method": "POST",
+				"path": "/forge/board/cards",
+				"auth": "user",
+				"rate_limit": {"bucket": "ext:forge:board-write", "limit": 60, "window_s": 60}
+			},
+			{
+				"method": "PATCH",
+				"path": "/forge/board/cards/:id",
+				"auth": "user",
+				"rate_limit": {"bucket": "ext:forge:board-write", "limit": 60, "window_s": 60}
+			},
+			{
+				"method": "POST",
+				"path": "/forge/board/cards/:id/move",
+				"auth": "user",
+				"rate_limit": {"bucket": "ext:forge:board-write", "limit": 60, "window_s": 60}
+			},
+			{
+				"method": "DELETE",
+				"path": "/forge/board/cards/:id",
+				"auth": "user",
+				"rate_limit": {"bucket": "ext:forge:board-write", "limit": 60, "window_s": 60}
+			},
+			{
+				"method": "GET",
+				"path": "/forge/board/mcp-key",
+				"auth": "user",
+				"rate_limit": {"bucket": "ext:forge:board-read", "limit": 120, "window_s": 60}
+			},
+			{
+				"method": "POST",
+				"path": "/forge/board/mcp-key",
+				"auth": "user",
+				"sudo": true,
+				"rate_limit": {"bucket": "ext:forge:mcp-key", "limit": 5, "window_s": 300}
+			},
+			{
+				"method": "DELETE",
+				"path": "/forge/board/mcp-key",
+				"auth": "user",
+				"rate_limit": {"bucket": "ext:forge:mcp-key", "limit": 5, "window_s": 300}
+			},
+			{
+				"method": "POST",
+				"path": "/forge/mcp",
+				"auth": "none",
+				"forward_headers": ["x-forge-key"],
+				"rate_limit": {"bucket": "ext:forge:mcp", "limit": 240, "window_s": 60}
+			},
+			{
+				"method": "GET",
+				"path": "/forge/mcp",
+				"auth": "none",
+				"rate_limit": {"bucket": "ext:forge:mcp", "limit": 240, "window_s": 60}
+			},
+			{
+				"method": "POST",
+				"path": "/forge/discord/interactions",
+				"auth": "none",
+				"raw_body": true,
+				"forward_headers": ["x-signature-ed25519", "x-signature-timestamp"],
+				"rate_limit": {"bucket": "ext:forge:discord", "limit": 120, "window_s": 60}
 			}
 		]
 	}
