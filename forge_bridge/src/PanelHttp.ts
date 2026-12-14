@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 import {request} from 'node:http';
-import type {PanelClient, StaffAccess, StaffPermission} from './Panel';
+import type {PanelAnswer, PanelClient, StaffAccess, StaffPermission} from './Panel';
 
 /** Where the panel answers: a Unix socket that forwards to it (in a container), or its loopback URL (on the host). */
 export type PanelAddress = {socketPath: string} | {url: string};
@@ -25,29 +25,41 @@ export class PanelError extends Error {
 
 const ME_PATH = '/api/hub/me';
 const MAX_BODY_BYTES = 256 * 1024;
+/**
+ * A read view's answer (a ticket with its messages, a search over every server) may be larger than /me's, but it must
+ * still fit in one NATS message back to Fluxer (1 MiB by default) with the reply around it.
+ */
+export const MAX_VIEW_BYTES = 900 * 1024;
+/** The panel gives a player search up to 12 s per server, in parallel. */
+export const VIEW_TIMEOUT_MS = 15_000;
 
-interface PanelResponse {
-	status: number;
-	body: unknown;
+interface GetOptions {
+	maxBytes: number;
+	timeoutMs: number;
 }
 
-function get(options: PanelClientOptions, path: string, headers: Record<string, string>): Promise<PanelResponse> {
+function get(
+	options: PanelClientOptions,
+	path: string,
+	headers: Record<string, string>,
+	limits: GetOptions = {maxBytes: MAX_BODY_BYTES, timeoutMs: options.timeoutMs ?? 5000},
+): Promise<PanelAnswer> {
 	const target =
 		'socketPath' in options.address
 			? {socketPath: options.address.socketPath, path}
 			: (() => {
 					const url = new URL(path, options.address.url);
-					return {host: url.hostname, port: url.port || 80, path: url.pathname};
+					return {host: url.hostname, port: url.port || 80, path: `${url.pathname}${url.search}`};
 				})();
 	return new Promise((resolve, reject) => {
 		const req = request(
-			{...target, method: 'GET', headers: {accept: 'application/json', ...headers}, timeout: options.timeoutMs ?? 5000},
+			{...target, method: 'GET', headers: {accept: 'application/json', ...headers}, timeout: limits.timeoutMs},
 			(res) => {
 				const chunks: Array<Buffer> = [];
 				let size = 0;
 				res.on('data', (chunk: Buffer) => {
 					size += chunk.length;
-					if (size > MAX_BODY_BYTES) {
+					if (size > limits.maxBytes) {
 						req.destroy(new PanelError('panel answer too large', res.statusCode ?? null));
 						return;
 					}
@@ -116,6 +128,15 @@ export function createPanelClient(options: PanelClientOptions): PanelClient {
 			const key = isObject(res.body) && typeof res.body.key === 'string' ? res.body.key : null;
 			if (res.status === 403 && key === 'hub.not_staff') return null;
 			throw new PanelError(`panel answered ${res.status}${key ? ` ${key}` : ''}`, res.status);
+		},
+		async read(discordId, pathAndQuery) {
+			if (!pathAndQuery.startsWith('/api/hub/')) throw new PanelError('forge-bridge reads only /api/hub/', null);
+			return get(
+				options,
+				pathAndQuery,
+				{authorization: `Bearer ${options.token}`, 'x-forge-acting-discord': discordId},
+				{maxBytes: MAX_VIEW_BYTES, timeoutMs: VIEW_TIMEOUT_MS},
+			);
 		},
 	};
 }
