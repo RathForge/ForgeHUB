@@ -87,9 +87,11 @@ class Navigation {
 		this.applyNavigation(Routes.DISCOVER, mode);
 	}
 
-	navigateToForge(mode: NavigationMode = 'push'): void {
-		logger.debug(`navigateToForge: ${Routes.FORGE} (${mode})`);
-		this.applyNavigation(Routes.FORGE, mode);
+	/** Opens Forge at its overview, or at a section such as 'board' (/channels/@forge/board). */
+	navigateToForge(mode: NavigationMode = 'push', section?: string): void {
+		const path = section ? Routes.forgeSection(section) : Routes.FORGE;
+		logger.debug(`navigateToForge: ${path} (${mode})`);
+		this.applyNavigation(path, mode);
 	}
 
 	navigateToFavorites(channelId?: string, messageId?: string, mode: NavigationMode = 'push'): void {

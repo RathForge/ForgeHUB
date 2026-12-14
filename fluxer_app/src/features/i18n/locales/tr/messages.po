@@ -1427,6 +1427,7 @@ msgid "{count, plural, one {# hour} other {# hours}}"
 msgstr "{count, plural, one {# saat} other {# saat}}"
 
 #. Attachment summary in the forward modal message preview when the message has images and no videos. count is the number of images.
+#: src/features/forge/board/BoardText.ts
 #: src/features/messaging/components/modals/ForwardMessagePreview.tsx
 msgid "{count, plural, one {# image} other {# images}}"
 msgstr "{count, plural, one {# görsel} other {# görsel}}"
@@ -1445,6 +1446,10 @@ msgstr "{count, plural, one {# bağlantı önizlemesi} other {# bağlantı öniz
 #: src/features/gift/components/GiftSendModal.tsx
 msgid "{count, plural, one {# link ready} other {# links ready}}"
 msgstr "{count, plural, one {# bağlantı hazır} other {# bağlantı hazır}}"
+
+#: src/features/forge/board/BoardText.ts
+msgid "{count, plural, one {# link} other {# links}}"
+msgstr ""
 
 #. Status under the forum search box once results are in.
 #: src/features/forum/utils/ForumMessageDescriptors.ts
@@ -1896,6 +1901,10 @@ msgstr "{domain} isteği yönlendirdi. Fluxer, /.well-known/fluxer adresinin do�
 #: src/features/auth/flow/instance_selector/InstanceDiscoveryFailure.ts
 msgid "{domain} runs a newer version of Fluxer than this app. Update Fluxer, then try again."
 msgstr "{domain} daha yeni bir Fluxer sürümü çalıştırıyor. Fluxer'ı güncelleyin, sonra tekrar deneyin."
+
+#: src/features/forge/board/BoardText.ts
+msgid "{done}/{total} tasks"
+msgstr ""
 
 #. Profile timezone difference text. duration is a localized hours/minutes phrase for how far ahead the target user's local time is.
 #: src/features/user/components/popouts/UserProfileShared.tsx
@@ -3146,6 +3155,30 @@ msgstr "#operators"
 msgid "#operators in Fluxer Labs"
 msgstr "Fluxer Labs'taki #operators"
 
+#: src/features/forge/board/BoardText.ts
+msgid "+ Add link"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "+ Add task"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "+ Area"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "+ Card"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "+ Image address"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "+ New card"
+msgstr ""
+
 #. Badge on the forward modal preview thumbnail. count is the number of other attachments that the thumbnail does not show.
 #. Short count of badges that are not shown next to a name or on a profile, such as +3. Pressing it opens the full list. Keep it as short as possible.
 #: src/features/messaging/components/modals/ForwardMessagePreview.tsx
@@ -3620,6 +3653,10 @@ msgstr "Bir moderatör birazdan başlatacak."
 msgid "A new desktop version is available. Download the installer, then run it to update {productName}."
 msgstr "Yeni bir masaüstü sürümü mevcut. Kurulum dosyasını indir, ardından {productName}'ı güncellemek için çalıştır."
 
+#: src/features/forge/board/BoardText.ts
+msgid "A new key replaces the old one; anything still using the old key stops working."
+msgstr ""
+
 #. Status line in the desktop update window when this version of the desktop app is too old to continue. A Download update button is shown below. {appName} is the desktop app name (typically Fluxer).
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 msgid "A new version of {appName} is required"
@@ -4084,6 +4121,10 @@ msgstr "{providerName} bağlantısı ekle"
 msgid "Add a bot to a community with requested permissions"
 msgstr "İstenen izinlerle bir topluluğa bot ekleme"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Add a card to {stage}"
+msgstr ""
+
 #. Placeholder text in the optional comment field of the forward modal.
 #: src/features/messaging/components/modals/ForwardModal.tsx
 msgid "Add a comment (optional)"
@@ -4476,6 +4517,10 @@ msgstr "Başka bir tepki ekle"
 #: src/features/messaging/components/modals/poll/PollForm.tsx
 msgid "Add answer"
 msgstr "Cevap ekle"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Add area"
+msgstr ""
 
 #. Error shown when someone tries to post a poll without any answers.
 #: src/features/messaging/components/modals/poll/PollForm.tsx
@@ -5135,6 +5180,10 @@ msgstr "Tüm diller"
 msgid "All messages"
 msgstr "Tüm mesajlar"
 
+#: src/features/forge/board/BoardText.ts
+msgid "All priorities"
+msgstr ""
+
 #: src/features/user/components/modals/tabs/component_gallery_tab/IndicatorsTab.tsx
 msgid "All status types"
 msgstr "Tüm durum türleri"
@@ -5607,6 +5656,10 @@ msgstr "Bir dışa veya içe aktarma hâlâ sürüyor. Bittiğinde tekrar deneyi
 #: src/features/premium/components/pages/PremiumCallbackPage.tsx
 msgid "An invalid status was provided. You can now close this tab and return to the app."
 msgstr "Geçersiz bir durum sağlandı. Bu sekmeyi kapatıp uygulamaya geri dönebilirsiniz."
+
+#: src/features/forge/board/BoardText.ts
+msgid "An MCP key lets Claude Code, Codex or another MCP client read and change the board as you. Anyone with the key can do what you can on the board, so keep it private."
+msgstr ""
 
 #. Short label in the authentication auth form. Keep the tone plain and specific.
 #: src/features/auth/hooks/useAuthForm.ts
@@ -6189,6 +6242,14 @@ msgstr "Arapça"
 msgid "Archive"
 msgstr "Arşivle"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Archive card"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Archive this card? It leaves the board."
+msgstr ""
+
 #. Confirm dialog body before deleting a channel.
 #: src/features/ui/action_menu/items/ChannelMenuItems.tsx
 msgid "Are you sure you want to delete {channelLabel}? This cannot be undone."
@@ -6279,6 +6340,18 @@ msgstr "<0>{0}</0> kullanıcısının yasağını kaldırmak istediğinizden emi
 msgid "Are you sure you want to suppress all link embeds on this message? This action will hide all embeds from this message."
 msgstr "Bu mesajdaki tüm bağlantıların gömülü içeriklerini gizlemek istediğinizden emin misiniz? Bu işlem, bu mesajdaki tüm gömülü içerikleri gizleyecektir."
 
+#: src/features/forge/board/BoardText.ts
+msgid "Area"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Area name"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Areas"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/AccessibilitySections.ts
 msgid "ARIA"
@@ -6364,9 +6437,14 @@ msgid "Attach an image or a video to post in a media channel."
 msgstr "Bir medya kanalında gönderi paylaşmak için görsel veya video ekleyin."
 
 #. Permission name: allows uploading files to messages.
+#: src/features/forge/board/BoardText.ts
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Attach files"
 msgstr "Dosya ekle"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Attached image"
+msgstr ""
 
 #. Accessible label for a thumbnail in the media viewer. index1 is the 1-based attachment index.
 #. Accessible label for the active attachment in the media viewer. index1 is the 1-based index.
@@ -7481,6 +7559,14 @@ msgstr "Bulanıklaştır"
 msgid "Blur strength"
 msgstr "Bulanıklık şiddeti"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Board"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Board view"
+msgstr ""
+
 #. Selection formatting toolbar button.
 #: src/features/lexical/composer/SelectionFormattingToolbar.tsx
 msgid "Bold"
@@ -8301,6 +8387,10 @@ msgstr "Düzenlenemez"
 #: src/features/guild/components/modals/GuildOwnershipWarningModal.tsx
 msgid "Cannot delete account"
 msgstr "Hesap silinemiyor"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Caption"
+msgstr ""
 
 #. Section header in the Linux audio source picker. Lists capture-target options (entire system / specific apps).
 #: src/features/voice/components/AudioSourcePickerLinux.tsx
@@ -9274,6 +9364,18 @@ msgstr "Ekran kaydı izni kontrol ediliyor..."
 msgid "Checking the sign-in request…"
 msgstr "Giriş isteği kontrol ediliyor…"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Checking your key…"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Checklist"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Checklist progress"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/PlutoniumIndex.ts
 msgid "Checkout"
@@ -9381,6 +9483,14 @@ msgstr "Yeni bir şifre seç. Yeni bir kurtarma kiti alırsın ve bu kit artık 
 msgid "Choose a person"
 msgstr "Kişi seç"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Choose a PNG, JPEG or WebP image of up to 12 MB."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Choose a smaller image."
+msgstr ""
+
 #. Description text in the accessibility tab.
 #: src/features/user/components/modals/tabs/AccessibilityTab.tsx
 msgid "Choose a speed for spoken text."
@@ -9425,6 +9535,10 @@ msgstr "Hesap seç…"
 #: src/features/user/components/modals/tabs/keybinds_tab/CustomKeybindRow.tsx
 msgid "Choose an action."
 msgstr "Bir eylem seçin."
+
+#: src/features/forge/board/BoardText.ts
+msgid "Choose an area. Add one with + Area first if there are none."
+msgstr ""
 
 #. Button or menu action label in the custom status bottom sheet. Keep it concise.
 #: src/features/user/utils/UserMessageDescriptors.ts
@@ -9741,6 +9855,10 @@ msgstr "Alınan hediyeler"
 #: src/features/user/components/modals/tabs/GiftInventoryTab.tsx
 msgid "Claimed on {date}"
 msgstr "{date} tarihinde alındı"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Claude Code: run this in a terminal"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/ChatSettingsIndex.ts
@@ -10198,6 +10316,10 @@ msgstr "Kodlar"
 #: src/features/user/components/modals/tabs/account_security_tab/SecurityTab.tsx
 msgid "Codes from your authenticator app are your second step when you sign in."
 msgstr "Kimlik doğrulama uygulamanızdaki kodlar, giriş yaparken ikinci adımınızdır."
+
+#: src/features/forge/board/BoardText.ts
+msgid "Codex: add this to ~/.codex/config.toml"
+msgstr ""
 
 #. Short label in the unread channels content.
 #: src/features/app/components/floating/UnreadChannelsContent.tsx
@@ -11070,6 +11192,10 @@ msgstr "Bir ekran bağlayın, sonra tekrar deneyin."
 msgid "Connect a microphone and try again."
 msgstr "Mikrofon bağlayıp tekrar deneyin."
 
+#: src/features/forge/board/BoardText.ts
+msgid "Connect Claude or Codex"
+msgstr ""
+
 #. Permission name: allows joining voice channels.
 #. Primary CTA in the mobile voice-channel lobby bottom sheet. Joins the voice channel.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
@@ -11512,6 +11638,7 @@ msgstr "Kopyalama duraklatıldı"
 #: src/features/auth/components/modals/BackupCodesModal.tsx
 #: src/features/auth/components/modals/RecoveryKitModal.tsx
 #: src/features/channel/components/textarea/TextareaContextMenu.tsx
+#: src/features/forge/board/BoardText.ts
 #: src/features/gift/components/GiftSendModal.tsx
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 #: src/features/theme_settings/components/QuickCssFiles.tsx
@@ -12908,6 +13035,10 @@ msgstr "Davet oluştur"
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Create invite links"
 msgstr "Davet bağlantıları oluştur"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Create key"
+msgstr ""
 
 #: src/features/auth/components/pages/VerifyEmailPage.tsx
 msgid "Create new account"
@@ -14370,6 +14501,7 @@ msgstr "Topluluğunuzun neyle ilgili olduğunu açıklayın"
 
 #. Generic form-field label for a free-form description.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
+#: src/features/forge/board/BoardText.ts
 #: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 #: src/features/user/components/settings_utils/search_index/MyProfileIndex.ts
@@ -15037,7 +15169,9 @@ msgid "Discriminator"
 msgstr "Etiket"
 
 #. Button in the requests to speak panel for stage moderators that turns down a request to speak.
+#. Button that hides an error message on the Forge board.
 #. Generic button label that dismisses a banner, modal, sheet, or prompt without taking the primary action.
+#: src/features/forge/board/BoardText.ts
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 #: src/features/voice/utils/StageMessageDescriptors.ts
 msgid "Dismiss"
@@ -15353,6 +15487,7 @@ msgstr "Bağış yap"
 #: src/features/auth/components/modals/RecoveryKitModal.tsx
 #: src/features/auth/components/pages/oauth_authorize_page/OAuthSuccessState.tsx
 #: src/features/favorites/components/FavoritesLibrary.tsx
+#: src/features/forge/board/BoardText.ts
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 #: src/features/input/components/KeybindRecorder.tsx
 #: src/features/moderation/components/report/ReportBreadcrumbs.tsx
@@ -15634,6 +15769,10 @@ msgstr "Öğeyi bırak"
 msgid "Drop to upload background"
 msgstr "Arka planı yüklemek için bırakın"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Due date"
+msgstr ""
+
 #. Menu item in Settings > Themes that makes a copy of a theme.
 #: src/features/theme_settings/components/YourThemesSection.tsx
 #: src/features/user/components/modals/tabs/component_gallery_tab/index.tsx
@@ -15798,6 +15937,10 @@ msgstr "Eki düzenle"
 #: src/features/user/components/popouts/UserProfileBadges.tsx
 msgid "Edit badges"
 msgstr "Rozetleri düzenle"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Edit card"
+msgstr ""
 
 #. Action that opens the edit-category modal.
 #. Tooltip and accessible label for the category settings button in the channel list.
@@ -16669,6 +16812,7 @@ msgid "End-to-end encryption is unavailable because an unsupported participant i
 msgstr "Bu sesli kanalda desteklenmeyen bir katılımcı olduğu için uçtan uca şifreleme kullanılamıyor."
 
 #. Voice stats field label (mobile voice lobby). Shows the voice server endpoint hostname.
+#: src/features/forge/board/BoardText.ts
 #: src/features/voice/utils/VoiceSharedMessageDescriptors.ts
 msgid "Endpoint"
 msgstr "Uç nokta"
@@ -16687,6 +16831,10 @@ msgstr "İngilizce"
 #: src/features/user/utils/LocaleUtils.ts
 msgid "English (US)"
 msgstr "İngilizce (ABD)"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Enlarge"
+msgstr ""
 
 #. Settings search entry description. One-line summary of what the settings search entry controls.
 #: src/features/user/components/settings_utils/search_index/ChatSettingsIndex.ts
@@ -16736,6 +16884,10 @@ msgstr "1 ile 80 karakter arasında bir ad girin."
 msgid "Enter a name, or turn off \"Show me on the Operators' wall\"."
 msgstr "Bir ad girin veya \"Beni Operator'ler duvarında göster\" seçeneğini kapatın."
 
+#: src/features/forge/board/BoardText.ts
+msgid "Enter a name."
+msgstr ""
+
 #. Error under the SMTP port field.
 #: src/features/app/components/setup/SetupEmailSteps.tsx
 msgid "Enter a port between 1 and 65535."
@@ -16761,6 +16913,10 @@ msgstr "Güvenli bir şifre gir"
 msgid "Enter a site address like https://example.com."
 msgstr "https://example.com gibi bir site adresi girin."
 
+#: src/features/forge/board/BoardText.ts
+msgid "Enter a title."
+msgstr ""
+
 #. Validation error in the import-template form when the entered URL or code is malformed. {theOtherPlatform} is a third-party product name placeholder.
 #: src/features/guild/components/modals/add_guild_modal/shared.ts
 msgid "Enter a valid {theOtherPlatform} template URL or code."
@@ -16770,6 +16926,10 @@ msgstr "Geçerli bir {theOtherPlatform} şablon URL'si veya kodu girin."
 #: src/features/premium/components/BusinessPurchaseField.tsx
 msgid "Enter a valid CNPJ, or leave the field empty."
 msgstr "Geçerli bir CNPJ girin veya alanı boş bırakın."
+
+#: src/features/forge/board/BoardText.ts
+msgid "Enter a valid due date."
+msgstr ""
 
 #. Inline validation error on the email step of the DSA report flow when the email is malformed.
 #: src/features/moderation/components/pages/ReportPage.tsx
@@ -17139,6 +17299,14 @@ msgstr "Her topluluk"
 #: src/features/messaging/components/modals/MessageCrosspostConfirmModal.tsx
 msgid "Every community that follows this channel gets a copy. If you edit or delete it later, the copies change too."
 msgstr "Bu kanalı takip eden her topluluk bir kopya alır. Daha sonra düzenler veya silerseniz, kopyalar da değişir."
+
+#: src/features/forge/board/BoardText.ts
+msgid "Every image needs a valid http or https address."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Every link needs a valid http or https address."
+msgstr ""
 
 #. Sentence in the dialog that withdraws from a whole paid Operator Pass purchase whose certificate was already delivered, which the law allows in some countries such as Brazil. The certificate pages are the pages for these passes in the Operator certificate PDF. Never translate certificate as diploma, card, license or token.
 #: src/features/premium/components/operator_pass/OperatorPassWithdrawModal.tsx
@@ -18069,6 +18237,10 @@ msgstr "Dosyalar önizlemesiz hemen gönderilecektir."
 msgid "Filipino"
 msgstr "Filipince"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Fill in or remove the empty tasks."
+msgstr ""
+
 #. Short label in the authentication submit tooltip. Preserve {fieldList}; it is inserted by code. Keep the tone plain and specific.
 #: src/features/auth/flow/SubmitTooltip.tsx
 msgid "Fill out the following fields: {fieldList}"
@@ -18125,6 +18297,10 @@ msgstr "Dile göre filtrele"
 #: src/features/channel/components/guild_members_page/MembersTableHeaderRow.tsx
 msgid "Filter by member since"
 msgstr "Üyelik tarihine göre filtrele"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Filter by priority"
+msgstr ""
 
 #. Accessible label for the role filter chip on the community members page.
 #: src/features/channel/components/guild_members_page/MembersTableHeaderRow.tsx
@@ -18744,6 +18920,11 @@ msgstr ""
 
 #: src/features/forge/components/ForgePage.tsx
 msgid "Forge isn’t set up here"
+msgstr ""
+
+#. Accessible label of the list of Forge sections. Forge is a product name.
+#: src/features/forge/board/BoardText.ts
+msgid "Forge sections"
 msgstr ""
 
 #: src/features/forge/components/ForgePage.tsx
@@ -20448,6 +20629,7 @@ msgstr "Mesajlarını gizler ve size mesaj göndermesini engeller"
 
 #. Activity log value naming the high member verification level of a community.
 #. Member verification level option in the community moderation settings tab. Short standalone severity label.
+#: src/features/forge/board/BoardText.ts
 #: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogSharedMessages.ts
 msgid "High"
@@ -20656,6 +20838,10 @@ msgstr "Nasıl karar verdik"
 msgid "How will people sign in?"
 msgstr "Kullanıcılar nasıl giriş yapacak?"
 
+#: src/features/forge/board/BoardText.ts
+msgid "https://…"
+msgstr ""
+
 #. Accessible label in the language and locale names. Keep it concise.
 #: src/features/user/utils/LocaleUtils.ts
 msgid "Hungarian"
@@ -20776,6 +20962,10 @@ msgstr "Simge dosyası çok büyük"
 #: src/features/guild/components/modals/add_guild_modal/shared.ts
 msgid "Icon file is too large. Choose a file smaller than {imageMaxSizeLabel}."
 msgstr "Simge dosyası çok büyük. {imageMaxSizeLabel} değerinden küçük bir dosya seçin."
+
+#: src/features/forge/board/BoardText.ts
+msgid "Ideas"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/search_index/MyProfileIndex.ts
@@ -21028,6 +21218,10 @@ msgstr "Sanal cihazları yok say"
 msgid "Image"
 msgstr "Görsel"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Image address (https://…)"
+msgstr ""
+
 #. Success toast confirming that an image was copied as a bitmap to the clipboard.
 #: src/features/ui/action_menu/items/MediaMenuData.tsx
 msgid "Image copied to clipboard"
@@ -21097,6 +21291,7 @@ msgstr "Görsel yükleme"
 #. Short label in the channel and chat memes picker header. Keep it concise.
 #: src/features/channel/components/pickers/memes/MemesPickerHeader.tsx
 #: src/features/favorites/components/FavoritesMessages.ts
+#: src/features/forge/board/BoardText.ts
 #: src/features/user/components/settings_utils/section_registry/ChatSettingsSections.ts
 msgid "Images"
 msgstr "Görseller"
@@ -21292,6 +21487,14 @@ msgstr "Kanalda"
 #: src/features/user/components/modals/tabs/chat_settings_tab/DisplayTab.tsx
 msgid "In channels I moderate"
 msgstr "Yönettiğim kanallarda"
+
+#: src/features/forge/board/BoardText.ts
+msgid "In progress"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "In review"
+msgstr ""
 
 #. Green status in the voice panel at the bottom of the channel list while you are connected to a stage channel. Same idea as In voice chat.
 #: src/features/voice/utils/StageMessageDescriptors.ts
@@ -22563,6 +22766,11 @@ msgstr "Yeniden yüklemeler arasında pencere boyutlarını ve yerleşimini koru
 msgid "Key"
 msgstr "Tuş"
 
+#: src/features/forge/board/BoardText.ts
+msgctxt "forge-mcp-key"
+msgid "Key"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/modals/tabs/keybinds_tab/CustomKeybindRow.tsx
 #: src/features/user/components/modals/tabs/UserVoiceTab.tsx
@@ -23237,6 +23445,10 @@ msgstr "{name} tarafından bağlantı"
 msgid "Link hidden while sharing"
 msgstr "Paylaşım sırasında bağlantı gizlendi"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Link name"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/ChatSettingsSections.ts
 msgid "Link preview"
@@ -23341,6 +23553,7 @@ msgstr "Dosyaya bağlı"
 #. Filter that shows only link favorites.
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/favorites/components/FavoritesMessages.ts
+#: src/features/forge/board/BoardText.ts
 #: src/features/user/utils/UserMessageDescriptors.ts
 msgid "Links"
 msgstr "Bağlantılar"
@@ -23368,6 +23581,10 @@ msgstr "Linux görev çubukları yalnızca sayı gösterebilir, bu yüzden bahse
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogForumPresentation.ts
 msgid "List"
 msgstr "Liste"
+
+#: src/features/forge/board/BoardText.ts
+msgid "List view"
+msgstr ""
 
 #: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
 msgid "List your community in Explore so others can find and join it."
@@ -23491,6 +23708,14 @@ msgstr "Tepkiler yükleniyor"
 #: src/features/user/components/modals/tabs/component_gallery_tab/ComponentGalleryTabButtonsTab.tsx
 msgid "Loading states"
 msgstr "Yükleme durumları"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Loading the board…"
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Loading the card…"
+msgstr ""
 
 #: src/features/theme/components/modals/ThemeAcceptModal.tsx
 msgid "Loading theme..."
@@ -23633,6 +23858,7 @@ msgstr "Ses yüksekliği"
 
 #. Activity log value naming the low member verification level of a community.
 #. Member verification level option in the community moderation settings tab. Short standalone severity label.
+#: src/features/forge/board/BoardText.ts
 #: src/features/guild/components/modals/guild_tabs/GuildModerationTab.tsx
 #: src/features/guild/utils/guild_tabs/audit_log/AuditLogSharedMessages.ts
 msgid "Low"
@@ -26086,10 +26312,18 @@ msgstr "YENİ"
 msgid "New accounts will wait for your approval in the admin panel."
 msgstr "Yeni hesaplar yönetici panelinde onayınızı bekleyecek."
 
+#: src/features/forge/board/BoardText.ts
+msgid "New area"
+msgstr ""
+
 #. Body text in the authentication new device monitoring. Keep the tone plain and specific.
 #: src/features/auth/state/NewDeviceMonitoring.tsx
 msgid "New audio device detected!"
 msgstr "Yeni ses cihazı algılandı!"
+
+#: src/features/forge/board/BoardText.ts
+msgid "New card"
+msgstr ""
 
 #. Placeholder or default name for a newly created favorites category.
 #. Short label in the category create modal. Keep it concise.
@@ -26422,6 +26656,10 @@ msgstr "Kamera veya sanal cihaz bulunamadı"
 #: src/features/voice/components/modals/screen_share_picker_modal/useDeviceEmptyStateCopy.ts
 msgid "No capture devices found"
 msgstr "Yakalama cihazı bulunamadı"
+
+#: src/features/forge/board/BoardText.ts
+msgid "No cards"
+msgstr ""
 
 #. Empty-state text in the invite list item.
 #. Subtext under a channel name in the notification overrides list when the channel has no parent category. Short standalone label.
@@ -27090,6 +27328,10 @@ msgstr "Yok"
 msgid "None (normal behavior)"
 msgstr "Yok (normal davranış)"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Normal"
+msgstr ""
+
 #. Short label in the language and locale names. Keep it concise.
 #: src/features/user/utils/LocaleUtils.ts
 msgid "Norwegian"
@@ -27610,6 +27852,10 @@ msgstr "Bir hediye az"
 msgid "One gift more"
 msgstr "Bir hediye daha"
 
+#: src/features/forge/board/BoardText.ts
+msgid "One of the images is too big. Attach it again."
+msgstr ""
+
 #. Error message in the message send failed modal.
 #: src/features/messaging/components/alerts/MessageSendFailedModal.tsx
 msgid "One or more attachments couldn't be read or uploaded. The file may have been moved or deleted. Add it again and retry."
@@ -27887,6 +28133,7 @@ msgstr "Opaklık"
 #. Action in the Added to Favorites toast that opens the Favorites tab of the picker.
 #. Button label that opens the source settings section for an advanced setting.
 #: src/features/favorites/commands/FavoriteItemCommands.tsx
+#: src/features/forge/board/BoardText.ts
 #: src/features/platform/utils/DesktopLocaleBridge.ts
 #: src/features/user/components/modals/tabs/advanced_settings_tab/AdvancedSettingRow.tsx
 msgid "Open"
@@ -28409,6 +28656,10 @@ msgstr "Hesap değiştiriciyi aç"
 msgid "Open the admin panel"
 msgstr "Yönetici panelini aç"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Open the board"
+msgstr ""
+
 #. Keyboard shortcut action label shown in the shortcuts list and keybind editor. Keep short, sentence case.
 #: src/features/input/state/input_keybind/shared.ts
 msgid "Open the context menu"
@@ -28846,7 +29097,9 @@ msgstr "Bahsetme tercihi geçersiz kılınsın mı?"
 msgid "Overrides"
 msgstr "Geçersiz kılmalar"
 
+#. Forge section with the staff member’s access status. Also the board tab that shows every area at once.
 #. Short label in the user profile modal. Keep it concise.
+#: src/features/forge/board/BoardText.ts
 #: src/features/user/components/modals/user_profile_modal/ProfileBody.tsx
 msgid "Overview"
 msgstr "Genel bakış"
@@ -28862,6 +29115,10 @@ msgstr "Genel bakış"
 msgctxt "community-settings-tab"
 msgid "Overview"
 msgstr "Genel bakış"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Owner"
+msgstr ""
 
 #: src/features/guild/components/alerts/GroupOwnershipTransferFailedModal.tsx
 msgid "Ownership could not be transferred to <0>{username}</0> at this time."
@@ -29854,6 +30111,10 @@ msgstr "Düz"
 msgid "Plan"
 msgstr "Plan"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Planned"
+msgstr ""
+
 #. Text on the card in settings that links to the Plutonium page.
 #: src/features/premium/components/plutonium_page/PlutoniumPageLinkCard.tsx
 msgid "Plans, perks, gifts and your subscription are all on one page."
@@ -30222,6 +30483,10 @@ msgstr "Premium bitiş tarihi"
 msgid "Preparing"
 msgstr "Hazırlanıyor"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Preparing images…"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/AppearanceSections.ts
 msgid "Presence"
@@ -30475,6 +30740,10 @@ msgstr "Print Screen"
 #: src/features/ui/action_menu/items/voice_participant_menu_data/shared.ts
 msgid "Prioritize speakers"
 msgstr "Konuşmacılara öncelik ver"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Priority"
+msgstr ""
 
 #. Permission name: allows a voice participant to be heard over others.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
@@ -31664,6 +31933,10 @@ msgstr "{version} web güncellemesini kullanmak için {productName} uygulamasın
 msgid "Reload app"
 msgstr "Uygulamayı yeniden yükle"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Reload card"
+msgstr ""
+
 #: src/features/user/components/modals/tabs/LanguageTab.tsx
 msgid "Reload now"
 msgstr "Şimdi yeniden yükle"
@@ -31711,6 +31984,7 @@ msgstr "Pencere boyutunu ve konumunu hatırla"
 #: src/features/app/components/shared/SavedMessageMissingCard.tsx
 #: src/features/channel/components/MessageReactionsSheet.tsx
 #: src/features/expressions/components/modals/AddFavoriteChannelModal.tsx
+#: src/features/forge/board/BoardText.ts
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/fields/GuildBannerUploadField.tsx
 #: src/features/guild/components/modals/guild_tabs/guild_overview_tab/fields/GuildEmbedSplashUploadField.tsx
@@ -31899,6 +32173,10 @@ msgstr "Yalnızca URL'den kaydedilen GIF favorilerinden kaldır"
 #: src/features/guild/components/modals/guild_tabs/guild_roles_tab/RoleIconField.tsx
 msgid "Remove icon"
 msgstr "Simgeyi kaldır"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Remove key"
+msgstr ""
 
 #. Permission description in the role/permission editor for the Kick Members permission. Note that a kick is not permanent, unlike a ban.
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
@@ -32298,6 +32576,10 @@ msgstr "Arka planı değiştir"
 msgid "Replace background?"
 msgstr "Arka plan değiştirilsin mi?"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Replace key"
+msgstr ""
+
 #. Accessible label of the button that replaces a stored API key. key is the field name, such as Klipy API key.
 #: src/features/app/components/setup/SetupServicesStep.tsx
 msgid "Replace the {key}"
@@ -32307,6 +32589,10 @@ msgstr "Değiştir: {key}"
 #: src/features/theme/components/modals/BackgroundImageGalleryModal.tsx
 msgid "Replace with a GIF"
 msgstr "GIF ile değiştir"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Replace YOUR_KEY with your key. Create one if you lost it."
+msgstr ""
 
 #. Announced by screen readers in the code editor of the quick CSS editor. Keep the $ sign, it is replaced with a number.
 #: src/features/theme_settings/editor/EditorPhrases.ts
@@ -33606,6 +33892,7 @@ msgstr "Doygunluk"
 #: src/features/expressions/components/modals/AddFavoriteMemeModal.tsx
 #: src/features/expressions/components/modals/EditFavoriteMemeModal.tsx
 #: src/features/expressions/components/modals/EditGuildStickerModal.tsx
+#: src/features/forge/board/BoardText.ts
 #: src/features/guild/components/modals/guild_tabs/GuildDiscoveryTab.tsx
 #: src/features/guild/components/modals/guild_tabs/GuildVanityURLTab.tsx
 #: src/features/guild/components/modals/GuildFolderSettingsModal.tsx
@@ -34072,6 +34359,10 @@ msgstr "Görselle ara"
 msgid "Search by username or ID"
 msgstr "Kullanıcı adına veya kimliğe göre ara"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Search cards"
+msgstr ""
+
 #. Placeholder text in the mobile channel filter sheet search input. Sentence case.
 #. Search input placeholder for filtering the channel list.
 #: src/features/expressions/components/modals/AddFavoriteChannelModal.tsx
@@ -34338,6 +34629,10 @@ msgstr "Alt başlıkları ara"
 #: src/features/user/components/modals/tabs/my_profile_tab/TimezoneProfileSettings.tsx
 msgid "Search time zones"
 msgstr "Saat dilimlerini ara"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Search title, person or tag"
+msgstr ""
 
 #. Button or menu action label in the search user filter sheet. Keep it concise.
 #: src/features/search/components/search/UserFilterSheet.tsx
@@ -37205,6 +37500,10 @@ msgstr "Bu bölümdeki bazı roller senin en yüksek rolünün üstünde. Bu bö
 msgid "Some users can't be added"
 msgstr "Bazı kullanıcılar eklenemiyor"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Someone changed this card while you were editing it. Reload it to see their version; your edits here will be lost."
+msgstr ""
+
 #. Plutonium page hero subtitle for gifted members. date is a formatted calendar date.
 #: src/features/premium/components/plutonium_page/PlutoniumPageMessages.ts
 msgid "Someone gifted you {premiumProductName}. Your perks stay active until {date}."
@@ -37701,6 +38000,11 @@ msgstr "Personel kontrolleri"
 #: src/features/permissions/utils/PermissionLabelDescriptors.ts
 msgid "Stage"
 msgstr "Sahne"
+
+#: src/features/forge/board/BoardText.ts
+msgctxt "forge-card-stage"
+msgid "Stage"
+msgstr ""
 
 #. Channel type chip label for a mature-content stage channel. A stage channel is a voice channel where a few speakers talk and everyone else listens.
 #: src/features/channel/utils/ChannelUtils.tsx
@@ -39087,6 +39391,10 @@ msgstr "Etiketler"
 msgid "Tags ({tagCount}/{tagLimit})"
 msgstr "Etiketler ({tagCount}/{tagLimit})"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Tags (comma separated)"
+msgstr ""
+
 #. Help text of the tags section in forum settings. count is the maximum number of tags.
 #: src/features/forum/utils/ForumMessageDescriptors.ts
 msgid "Tags help people find posts. You can add up to {count} tags."
@@ -39138,6 +39446,10 @@ msgstr "Paylaş'a dokunun, ardından Ana Ekrana Ekle'yi seçin."
 #: src/features/user/components/modals/NoteEditSheet.tsx
 msgid "Tap to add a note"
 msgstr "Not eklemek için dokunun"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Task"
+msgstr ""
 
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
@@ -39384,6 +39696,10 @@ msgstr "Bu kod {instanceHost} üzerinde geçerli değil. Kodu {productName} uygu
 msgid "That date of birth doesn't look right. Check the year."
 msgstr "Bu doğum tarihi pek doğru görünmüyor. Yılı kontrol et."
 
+#: src/features/forge/board/BoardText.ts
+msgid "That didn’t work. Try again in a moment."
+msgstr ""
+
 #. Body of the passkey page after the passkey prompt failed or was dismissed. Keep plain.
 #: src/features/auth/passkey_migration/PasskeyBridgePage.tsx
 msgid "That didn't work. Try again or cancel."
@@ -39416,6 +39732,10 @@ msgstr "Bu arkadaşlık isteği artık mevcut değil. Sayfayı yenileyip tekrar 
 #: src/features/app/components/setup/SetupBrandingAssetField.tsx
 msgid "That image could not be used. Try a different file."
 msgstr "Bu görsel kullanılamadı. Farklı bir dosya deneyin."
+
+#: src/features/forge/board/BoardText.ts
+msgid "That image couldn’t be read."
+msgstr ""
 
 #. Generic image upload error shown when the selected file cannot be decoded or accepted.
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
@@ -39524,6 +39844,10 @@ msgstr "Yasak {date} tarihinde sona erecekti"
 msgid "The block ends on {date}."
 msgstr "Engelleme {date} tarihinde sona eriyor."
 
+#: src/features/forge/board/BoardText.ts
+msgid "The board couldn’t load"
+msgstr ""
+
 #: src/features/auth/components/pages/oauth_authorize_page/OAuthSuccessState.tsx
 msgid "The bot has been added to <0>{destinationName}</0>."
 msgstr "Bot şuraya eklendi: <0>{destinationName}</0>."
@@ -39536,6 +39860,22 @@ msgstr "Bot eklendi."
 #: src/features/voice/components/modals/ScreenSharePickerModal.tsx
 msgid "The camera preview is still stopping. Try streaming again in a moment."
 msgstr "Kamera önizlemesi hâlâ durduruluyor. Birazdan tekrar yayın yapmayı deneyin."
+
+#: src/features/forge/board/BoardText.ts
+msgid "The card couldn’t be moved."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "The card couldn’t be opened."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "The card couldn’t be saved. Try again in a moment."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "The card is too big. Remove some images or link to them instead."
+msgstr ""
 
 #: src/features/channel/components/ChannelLayout.tsx
 msgid "The channel you're looking for may have been deleted or you may not have access to it."
@@ -39603,6 +39943,7 @@ msgstr "iOS ve Android için Fluxer uygulamaları bildirimleri Fluxer'ın işlet
 msgid "The following people can't be added to this group DM:"
 msgstr "Aşağıdaki kişiler bu grup DM'ine eklenemiyor:"
 
+#: src/features/forge/board/BoardText.ts
 #: src/features/forge/components/ForgePage.tsx
 msgid "The Forge service didn’t answer. Try again in a moment."
 msgstr ""
@@ -40125,6 +40466,10 @@ msgstr "Hiç alt başlık yok"
 #: src/features/channel/components/modals/channel_tabs/ChannelWebhooksTab.tsx
 msgid "There are no webhooks configured for this channel. Create a webhook to allow external applications to post messages."
 msgstr "Bu kanal için yapılandırılmış webhook yok. Harici uygulamaların mesaj göndermesine izin vermek için bir webhook oluşturun."
+
+#: src/features/forge/board/BoardText.ts
+msgid "There is already an area with this name."
+msgstr ""
 
 #. Destructive notice on the confirm step of the data-deletion carousel modal, on an instance with direct messages turned off, when no email can reach the account.
 #: src/features/user/components/modals/tabs/privacy_safety_tab/data_request_modal/DataRequestModal.tsx
@@ -40968,6 +41313,10 @@ msgstr "Bu son geçiş anahtarınız ve geçiş anahtarları ikinci aşamanız. 
 msgid "This is your last passkey. Once it's gone you won't be able to use a passkey as your second factor."
 msgstr "Bu son geçiş anahtarınız. Bunu sildikten sonra ikinci aşama olarak geçiş anahtarı kullanamazsınız."
 
+#: src/features/forge/board/BoardText.ts
+msgid "This is your new key. Copy it now: it won’t be shown again."
+msgstr ""
+
 #. Setup wizard body for creating the administrator account.
 #: src/features/app/components/setup/SetupAccountStep.tsx
 msgid "This is your own account, and it can change every setting on this instance."
@@ -41697,6 +42046,10 @@ msgstr "Zaman damgaları"
 msgid "Tip"
 msgstr "İpucu"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Title"
+msgstr ""
+
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #: src/features/user/components/settings_utils/section_registry/SharedDescriptors.ts
 msgid "Title bar"
@@ -42228,10 +42581,12 @@ msgstr "Farklı bir arama deneyin."
 #. Button in the Operator Pass checkout dialog to reload the price after a failed load.
 #. Button on the connection banner that retries a foreground gateway connection after bounded recovery fails.
 #. Button that retries loading the Forge page.
+#. Button that retries loading the Forge page.
 #. Generic action label for retrying a failed or interrupted operation.
 #: src/features/app/components/layout/app_layout/nagbars/ConnectionNagbar.tsx
 #: src/features/auth/flow/AuthRouteLoadError.tsx
 #: src/features/auth/flow/AuthRuntimeTargetBoundary.tsx
+#: src/features/forge/board/BoardText.ts
 #: src/features/forge/components/ForgePage.tsx
 #: src/features/i18n/utils/CommonMessageDescriptors.ts
 #: src/features/premium/components/modals/OperatorPassCheckoutModal.tsx
@@ -43857,6 +44212,10 @@ msgstr "{count, plural, one {# dosya yükleniyor} other {# dosya yükleniyor}}"
 msgid "Uploading emojis"
 msgstr "Emojiler yükleniyor"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Urgent"
+msgstr ""
+
 #. Channel overview settings tab label, control, or validation message (name, topic, slowmode, voice region, mature content gate).
 #. Settings search synonym. Used to match this term when the user types it in the settings search bar.
 #. Short label in the channel create modal. Keep it concise.
@@ -44010,6 +44369,54 @@ msgstr "Mesajlarda hareketli emojiler kullan"
 #: src/features/auth/components/accounts/account_switcher_modal/AccountPickerShared.ts
 msgid "Use another account"
 msgstr "Başka bir hesap kullan"
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} characters for the area."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} characters for the description."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} characters for the owner."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} characters for the title."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} characters per caption."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} characters per link name."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} characters per tag."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} characters per task."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} checklist tasks."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} images per card."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} links."
+msgstr ""
+
+#: src/features/forge/board/BoardText.ts
+msgid "Use at most {max} tags."
+msgstr ""
 
 #. Settings search entry label. Names the settings search entry in the settings UI.
 #: src/features/user/utils/UserMessageDescriptors.ts
@@ -45403,6 +45810,10 @@ msgstr "Daha fazla mesaj silmeden önce biraz bekleyin."
 msgid "Wait between messages. Members with \"{bypassSlowmodePermissionLabel}\" can bypass this."
 msgstr "Mesajlar arasında bekleme süresi. \"{bypassSlowmodePermissionLabel}\" iznine sahip üyeler bunu atlayabilir."
 
+#: src/features/forge/board/BoardText.ts
+msgid "Wait for the images to finish."
+msgstr ""
+
 #. Status when favorites cannot be copied because the computer is offline.
 #: src/features/favorites/components/FavoritesCopiesStatus.ts
 msgid "Waiting for a connection"
@@ -46340,6 +46751,10 @@ msgstr "E-postalar kimden gelsin?"
 msgid "Whoa, this is heavy"
 msgstr "Vay canına, bu biraz fazla oldu"
 
+#: src/features/forge/board/BoardText.ts
+msgid "Whole board"
+msgstr ""
+
 #. Text in the code editor of the quick CSS editor. Search option.
 #: src/features/theme_settings/editor/EditorPhrases.ts
 msgctxt "code-editor"
@@ -47184,6 +47599,10 @@ msgstr "{PREMIUM_PRODUCT_NAME} aboneliğiniz varken etiketinizi değiştirdiniz.
 msgid "You do not have access to the channel where this message was sent."
 msgstr "Bu mesajın gönderildiği kanala erişiminiz yok."
 
+#: src/features/forge/board/BoardText.ts
+msgid "You don’t have a key yet."
+msgstr ""
+
 #: src/features/user/components/modals/tabs/account_security_tab/RecoveryKitSettings.tsx
 msgid "You don't have a recovery kit yet"
 msgstr "Henüz bir kurtarma kitiniz yok"
@@ -47257,6 +47676,10 @@ msgstr "Ücretsiz kayıtlı medya sınırına ulaştınız ({count, plural, one 
 #: src/features/app/components/alerts/MaxFavoriteMemesModal.tsx
 msgid "You have {count, plural, one {# saved media item} other {# saved media items}}, the most your instance admin allows."
 msgstr "Kayıtlı medya sınırına ulaştınız ({count, plural, one {# öğe} other {# öğe}}). Bu sınırı sunucu yöneticiniz belirler."
+
+#: src/features/forge/board/BoardText.ts
+msgid "You have a key, created {date}."
+msgstr ""
 
 #. Body of the error modal shown when the user is banned from a community in Explore.
 #: src/features/discovery/commands/DiscoveryJoinCommands.tsx
