@@ -56,6 +56,8 @@ export class Refusal extends Error {
 		readonly status: RefusalStatus,
 		readonly code: string,
 		message: string,
+		/** More fields for the reply body, beside code and message. */
+		readonly extra?: Record<string, unknown>,
 	) {
 		super(message);
 	}

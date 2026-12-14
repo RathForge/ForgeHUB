@@ -192,6 +192,8 @@ export interface Card extends Omit<CardSummary, 'links' | 'images' | 'comments' 
 	images: Array<CardImage>;
 	pull_requests: Array<string>;
 	children: Array<CardRef & {stage: string}>;
+	/** Pages linked to the card that this person may read. */
+	pages: Array<{id: string; title: string; icon: string | null}>;
 	comments: Array<Comment>;
 	created_at: string;
 	created_by: Person;
@@ -245,9 +247,7 @@ export interface CardInput {
 
 /** GET /forge/my-tasks: open cards assigned to the person, in projects where they hold cards.read. */
 export interface MyTasksResponse {
-	cards: Array<
-		CardSummary & {project: {slug: string; name: string; key: string; color: string}; stage_name: string}
-	>;
+	cards: Array<CardSummary & {project: {slug: string; name: string; key: string; color: string}; stage_name: string}>;
 }
 
 export interface ActivityEntry {

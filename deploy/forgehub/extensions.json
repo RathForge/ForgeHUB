@@ -347,6 +347,156 @@
 			},
 			{
 				"method": "GET",
+				"path": "/forge/projects/:project/pages",
+				"auth": "user",
+				"rate_limit": {
+					"bucket": "ext:forge:projects-read",
+					"limit": 240,
+					"window_s": 60
+				}
+			},
+			{
+				"method": "POST",
+				"path": "/forge/projects/:project/pages",
+				"auth": "user",
+				"rate_limit": {
+					"bucket": "ext:forge:projects-write",
+					"limit": 120,
+					"window_s": 60
+				}
+			},
+			{
+				"method": "GET",
+				"path": "/forge/projects/:project/pages/:page",
+				"auth": "user",
+				"rate_limit": {
+					"bucket": "ext:forge:projects-read",
+					"limit": 240,
+					"window_s": 60
+				}
+			},
+			{
+				"method": "PUT",
+				"path": "/forge/projects/:project/pages/:page",
+				"auth": "user",
+				"rate_limit": {
+					"bucket": "ext:forge:page-save",
+					"limit": 120,
+					"window_s": 60
+				}
+			},
+			{
+				"method": "PATCH",
+				"path": "/forge/projects/:project/pages/:page",
+				"auth": "user",
+				"rate_limit": {
+					"bucket": "ext:forge:projects-write",
+					"limit": 120,
+					"window_s": 60
+				}
+			},
+			{
+				"method": "DELETE",
+				"path": "/forge/projects/:project/pages/:page",
+				"auth": "user",
+				"rate_limit": {
+					"bucket": "ext:forge:projects-write",
+					"limit": 120,
+					"window_s": 60
+				}
+			},
+			{
+				"method": "POST",
+				"path": "/forge/projects/:project/pages/:page/move",
+				"auth": "user",
+				"rate_limit": {
+					"bucket": "ext:forge:projects-write",
+					"limit": 120,
+					"window_s": 60
+				}
+			},
+			{
+				"method": "POST",
+				"path": "/forge/projects/:project/pages/:page/restore",
+				"auth": "user",
+				"rate_limit": {
+					"bucket": "ext:forge:projects-write",
+					"limit": 120,
+					"window_s": 60
+				}
+			},
+			{
+				"method": "GET",
+				"path": "/forge/projects/:project/archived-pages",
+				"auth": "user",
+				"rate_limit": {
+					"bucket": "ext:forge:projects-read",
+					"limit": 240,
+					"window_s": 60
+				}
+			},
+			{
+				"method": "PUT",
+				"path": "/forge/projects/:project/pages/:page/access",
+				"auth": "user",
+				"rate_limit": {
+					"bucket": "ext:forge:projects-admin",
+					"limit": 30,
+					"window_s": 60
+				}
+			},
+			{
+				"method": "POST",
+				"path": "/forge/projects/:project/pages/:page/files",
+				"auth": "user",
+				"rate_limit": {
+					"bucket": "ext:forge:page-uploads",
+					"limit": 30,
+					"window_s": 60
+				}
+			},
+			{
+				"method": "GET",
+				"path": "/forge/projects/:project/files/:file",
+				"auth": "user",
+				"rate_limit": {
+					"bucket": "ext:forge:page-files",
+					"limit": 600,
+					"window_s": 60
+				}
+			},
+			{
+				"method": "PUT",
+				"path": "/forge/projects/:project/pages/:page/cards/:number",
+				"auth": "user",
+				"rate_limit": {
+					"bucket": "ext:forge:projects-write",
+					"limit": 120,
+					"window_s": 60
+				}
+			},
+			{
+				"method": "DELETE",
+				"path": "/forge/projects/:project/pages/:page/cards/:number",
+				"auth": "user",
+				"rate_limit": {
+					"bucket": "ext:forge:projects-write",
+					"limit": 120,
+					"window_s": 60
+				}
+			},
+			{
+				"method": "GET",
+				"path": "/forge/search",
+				"auth": "user",
+				"rate_limit": {
+					"bucket": "ext:forge:search",
+					"limit": 60,
+					"window_s": 60
+				}
+			},
+			{
+				"method": "GET",
 				"path": "/forge/mcp-key",
 				"auth": "user",
 				"rate_limit": {

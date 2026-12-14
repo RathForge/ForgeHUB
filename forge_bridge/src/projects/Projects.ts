@@ -186,7 +186,7 @@ export class Projects {
 		}
 	}
 
-	private memberRoleIds(projectId: string, userId: string): Array<string> {
+	memberRoleIds(projectId: string, userId: string): Array<string> {
 		return (
 			this.db
 				.prepare(
@@ -197,7 +197,7 @@ export class Projects {
 		).map((row) => row.role_id);
 	}
 
-	private isMember(projectId: string, userId: string): boolean {
+	isMember(projectId: string, userId: string): boolean {
 		return (
 			this.db.prepare('SELECT 1 FROM members WHERE project_id = ? AND user_id = ?').get(projectId, userId) !== undefined
 		);
@@ -263,6 +263,11 @@ export class Projects {
 	}
 
 	list(actor: Actor): Array<ProjectSummary> {
+		return this.accessAll(actor).map((access) => this.summary(access));
+	}
+
+	/** Every project this person can see, as they see it. */
+	accessAll(actor: Actor): Array<Access> {
 		const rows = (actor.admin
 			? this.db.prepare('SELECT * FROM projects WHERE archived = 0 ORDER BY name COLLATE NOCASE').all()
 			: this.db
@@ -271,10 +276,7 @@ export class Projects {
 								WHERE m.user_id = ? AND p.archived = 0 ORDER BY p.name COLLATE NOCASE`,
 					)
 					.all(actor.userId)) as unknown as Array<ProjectRow>;
-		return rows
-			.map((row) => this.accessTo(row, actor))
-			.filter((access) => access.permissions.includes('project.view'))
-			.map((access) => this.summary(access));
+		return rows.map((row) => this.accessTo(row, actor)).filter((access) => access.permissions.includes('project.view'));
 	}
 
 	stages(projectId: string): Array<Stage> {

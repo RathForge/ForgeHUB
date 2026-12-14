@@ -1,11 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// Everything forge-bridge keeps in its SQLite file, in one place: projects and cards, MCP keys and the Discord
+// Everything forge-bridge keeps in its SQLite file, in one place: projects, cards and docs, MCP keys and the Discord
 // commands already answered.
 
 import {Cards} from './Cards';
 import {Database} from './Database';
+import {Docs} from './Docs';
 import {Projects} from './Projects';
+import {SearchIndex} from './SearchIndex';
 
 export interface ForgeDataOptions {
 	/** Queue a notice for each new or moved card (only when a channel webhook is set up). */
@@ -17,11 +19,15 @@ export class ForgeData {
 	readonly store: Database;
 	readonly projects: Projects;
 	readonly cards: Cards;
+	readonly docs: Docs;
 
 	constructor(file: string, options: ForgeDataOptions) {
 		this.store = new Database(file, options.now);
 		this.projects = new Projects(this.store);
-		this.cards = new Cards(this.store, this.projects, options.notices);
+		const index = new SearchIndex(this.store);
+		this.cards = new Cards(this.store, this.projects, options.notices, index);
+		this.docs = new Docs(this.store, this.projects, index);
+		this.cards.linkedPages = (access, cardId) => this.docs.pagesOfCard(access, cardId);
 	}
 
 	close(): void {

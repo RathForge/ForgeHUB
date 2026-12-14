@@ -41,6 +41,8 @@ export interface HttpRequest {
 export interface Reply {
 	status: number;
 	body?: unknown;
+	/** A binary body instead of JSON (Fluxer sends it as it is, with the content-type header). */
+	body_base64?: string;
 	headers?: Record<string, string>;
 }
 

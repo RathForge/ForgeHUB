@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// The project routes (deploy/forgehub/extensions.json lists them). Every app route needs a signed-in Forge HUB user;
+// The project and docs routes (deploy/forgehub/extensions.json lists them). Every app route needs a signed-in Forge HUB user;
 // what they may do is decided per project by their roles (Projects.access). /forge/mcp and
 // /forge/discord/interactions carry their own proof instead.
 
@@ -113,6 +113,37 @@ const USER_ROUTES: Record<string, Handler> = {
 		return none;
 	},
 	'GET /forge/my-tasks': (_request, deps, actor) => ok(deps.data.cards.myTasks(actor)),
+	'GET /forge/projects/:project/pages': (request, deps, actor) => ok(deps.data.docs.list(access(request, deps, actor))),
+	'POST /forge/projects/:project/pages': (request, deps, actor) =>
+		ok(deps.data.docs.create(access(request, deps, actor), body(request)), 201),
+	'GET /forge/projects/:project/pages/:page': (request, deps, actor) =>
+		ok(deps.data.docs.page(access(request, deps, actor), param(request, 'page'))),
+	'PUT /forge/projects/:project/pages/:page': (request, deps, actor) =>
+		ok(deps.data.docs.save(access(request, deps, actor), param(request, 'page'), body(request))),
+	'PATCH /forge/projects/:project/pages/:page': (request, deps, actor) =>
+		ok(deps.data.docs.rename(access(request, deps, actor), param(request, 'page'), body(request))),
+	'DELETE /forge/projects/:project/pages/:page': (request, deps, actor) => {
+		deps.data.docs.archive(access(request, deps, actor), param(request, 'page'));
+		return none;
+	},
+	'POST /forge/projects/:project/pages/:page/move': (request, deps, actor) =>
+		ok(deps.data.docs.move(access(request, deps, actor), param(request, 'page'), body(request))),
+	'POST /forge/projects/:project/pages/:page/restore': (request, deps, actor) =>
+		ok(deps.data.docs.restore(access(request, deps, actor), param(request, 'page'))),
+	'GET /forge/projects/:project/archived-pages': (request, deps, actor) =>
+		ok(deps.data.docs.archived(access(request, deps, actor))),
+	'PUT /forge/projects/:project/pages/:page/access': (request, deps, actor) =>
+		ok(deps.data.docs.setAccess(access(request, deps, actor), param(request, 'page'), body(request))),
+	'POST /forge/projects/:project/pages/:page/files': (request, deps, actor) =>
+		ok(deps.data.docs.upload(access(request, deps, actor), param(request, 'page'), body(request)), 201),
+	'GET /forge/projects/:project/files/:file': (request, deps, actor) =>
+		deps.data.docs.file(access(request, deps, actor), param(request, 'file')),
+	'PUT /forge/projects/:project/pages/:page/cards/:number': (request, deps, actor) =>
+		ok(deps.data.docs.linkCard(access(request, deps, actor), param(request, 'page'), number(request))),
+	'DELETE /forge/projects/:project/pages/:page/cards/:number': (request, deps, actor) =>
+		ok(deps.data.docs.unlinkCard(access(request, deps, actor), param(request, 'page'), number(request))),
+	'GET /forge/search': (request, deps, actor) =>
+		ok(deps.data.docs.search(actor, request.query.q, request.query.project)),
 	'GET /forge/mcp-key': (_request, deps, actor) => {
 		const createdAt = deps.data.mcpKeyCreatedAt(actor.userId);
 		return ok({exists: createdAt !== null, created_at: createdAt, endpoint: deps.mcpEndpoint});
@@ -137,7 +168,7 @@ export const PROJECT_ROUTES = [
 ];
 
 export function refusalReply(error: unknown): Reply {
-	if (error instanceof Refusal) return errorReply(error.status, error.code, error.message);
+	if (error instanceof Refusal) return errorReply(error.status, error.code, error.message, error.extra);
 	throw error;
 }
 

@@ -1,8 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 // forge-bridge's SQLite file (FORGE_BOARD_DB, in the forge-bridge-data volume): projects, their roles, members and
-// cards, the notices waiting for the channel, MCP keys and the Discord commands already answered. 0001 is the first
-// staff board; 0002 turns it into the project "Chronix" (when it had cards) and keeps its tables as legacy_*.
+// cards, their docs pages, the notices waiting for the channel, MCP keys and the Discord commands already answered.
+// 0001 is the first staff board; 0002 turns it into the project "Chronix" (when it had cards) and keeps its tables as
+// legacy_*; 0003 adds pages and the search index.
 
 import {randomUUID} from 'node:crypto';
 import {mkdirSync} from 'node:fs';
@@ -214,6 +215,72 @@ const MIGRATIONS: Array<{name: string; sql: string; after?: (db: DatabaseSync, n
 			);
 		`,
 		after: moveBoardIntoProject,
+	},
+	{
+		name: '0003_docs',
+		sql: `
+			CREATE TABLE pages (
+				id TEXT PRIMARY KEY,
+				project_id TEXT NOT NULL REFERENCES projects(id),
+				parent_id TEXT REFERENCES pages(id),
+				position INTEGER NOT NULL,
+				title TEXT NOT NULL,
+				icon TEXT,
+				content TEXT NOT NULL DEFAULT '[]',
+				content_text TEXT NOT NULL DEFAULT '',
+				restricted INTEGER NOT NULL DEFAULT 0,
+				revision INTEGER NOT NULL DEFAULT 0,
+				created_at TEXT NOT NULL,
+				created_by TEXT NOT NULL,
+				updated_at TEXT NOT NULL,
+				updated_by TEXT NOT NULL,
+				archived_at TEXT,
+				archived_by TEXT
+			);
+			CREATE INDEX pages_project ON pages (project_id, parent_id, position);
+			CREATE TABLE page_links (
+				source_id TEXT NOT NULL REFERENCES pages(id),
+				target_id TEXT NOT NULL,
+				PRIMARY KEY (source_id, target_id)
+			);
+			CREATE INDEX page_links_target ON page_links (target_id);
+			CREATE TABLE page_cards (
+				page_id TEXT NOT NULL REFERENCES pages(id),
+				card_id TEXT NOT NULL REFERENCES project_cards(id),
+				added_by TEXT NOT NULL,
+				added_at TEXT NOT NULL,
+				PRIMARY KEY (page_id, card_id)
+			);
+			CREATE INDEX page_cards_card ON page_cards (card_id);
+			CREATE TABLE page_access (
+				page_id TEXT NOT NULL REFERENCES pages(id),
+				kind TEXT NOT NULL,
+				subject_id TEXT NOT NULL,
+				level TEXT NOT NULL,
+				PRIMARY KEY (page_id, kind, subject_id)
+			);
+			CREATE TABLE page_files (
+				id TEXT PRIMARY KEY,
+				project_id TEXT NOT NULL REFERENCES projects(id),
+				page_id TEXT NOT NULL REFERENCES pages(id),
+				content_type TEXT NOT NULL,
+				data BLOB NOT NULL,
+				size INTEGER NOT NULL,
+				created_by TEXT NOT NULL,
+				created_at TEXT NOT NULL
+			);
+			CREATE INDEX page_files_page ON page_files (page_id);
+			CREATE VIRTUAL TABLE search_index USING fts5(
+				kind UNINDEXED,
+				ref UNINDEXED,
+				project_id UNINDEXED,
+				title,
+				body,
+				tokenize = 'unicode61 remove_diacritics 2'
+			);
+			INSERT INTO search_index (kind, ref, project_id, title, body)
+				SELECT 'card', id, project_id, title, notes FROM project_cards WHERE archived = 0;
+		`,
 	},
 ];
 

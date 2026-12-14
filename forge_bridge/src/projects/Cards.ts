@@ -19,6 +19,7 @@ import type {
 	MyTasksResponse,
 	Priority,
 } from './ProjectTypes';
+import type {SearchIndex} from './SearchIndex';
 import {
 	cardType,
 	checklist,
@@ -98,7 +99,15 @@ export class Cards {
 		private readonly projects: Projects,
 		/** Queue a notice for each new or moved card (only when a channel webhook is set up). */
 		private readonly notices: boolean,
+		private readonly index: SearchIndex | null = null,
 	) {}
+
+	/** The pages linked to a card that this person may read (set by ForgeData once Docs exists). */
+	linkedPages: ((access: Access, cardId: string) => Card['pages']) | null = null;
+
+	private indexCard(row: CardRow): void {
+		this.index?.put('card', row.id, row.project_id, row.title, row.notes);
+	}
 
 	private get db() {
 		return this.store.db;
@@ -228,6 +237,7 @@ export class Cards {
 				title: child.title,
 				stage: child.stage,
 			})),
+			pages: this.linkedPages?.(access, row.id) ?? [],
 			comments,
 			created_at: row.created_at,
 			created_by: this.projects.person(row.created_by),
@@ -405,6 +415,7 @@ export class Cards {
 					actor,
 				);
 			const row = this.row(access, number);
+			this.indexCard(row);
 			this.queue('created', access, row);
 			this.projects.log(access.project.id, actor, 'card.create', `${this.ref(access, number)} ${title}`);
 			return this.full(access, row);
@@ -483,6 +494,7 @@ export class Cards {
 					old.id,
 				);
 			const row = this.row(access, number);
+			this.indexCard(row);
 			if (moved) this.queue('moved', access, row);
 			this.projects.log(
 				access.project.id,
@@ -533,6 +545,7 @@ export class Cards {
 				)
 				.run(this.store.stamp(), access.actor.userId, row.id);
 			this.db.prepare('UPDATE project_cards SET parent_id = NULL WHERE parent_id = ?').run(row.id);
+			this.index?.drop(row.id);
 			this.projects.log(
 				access.project.id,
 				access.actor.userId,

@@ -64,6 +64,26 @@ Refusals are `{code, message}`: `unauthorized`, `not_found` (also for a project 
 
 The first staff board's file is moved into projects on start: if it had cards, they become the project **Chronix** (`chronix`, key `CRX`) with its areas, and the old tables stay as `legacy_cards` and `legacy_areas`. Its members are whoever a Forge admin invites.
 
+### Docs
+
+Each project has nested pages (`src/projects/Docs.ts`, shapes in [`DocTypes.ts`](./src/projects/DocTypes.ts)), written in the same editor as the Rath Forge Hub website (BlockNote 0.57) so its pages move over unchanged. Every document is checked against an allow-list before it is stored ([`Blocks.ts`](./src/projects/Blocks.ts), ported from the website): only the editor's own block types, props and styles, links to the web, mail or the app, images uploaded here, at most 800,000 bytes. Page mentions, card mentions and page rows store an id only; what they show is looked up for each reader.
+
+A page can be **restricted** to some roles and people, each for reading or editing. The restriction covers its sub-pages, only ever narrows what the roles allow, and never keeps out `docs.restrict` holders. A page someone can't read answers 404, like one that doesn't exist. Search is SQLite FTS5 over page and card text, accents ignored.
+
+| Route | Answers | Needs |
+| --- | --- | --- |
+| `GET`, `POST /forge/projects/:project/pages` | The pages the person may read, in tree order, with what they may do; creates a page (blank or the feature template), at the top level or under a page they may edit | `docs.read`; `docs.create` |
+| `GET /forge/projects/:project/pages/:page` | The page: content, path, sub-pages, pages linking to it, linked cards, what its mentions show, and its restriction for `docs.restrict` | `docs.read` |
+| `PUT /forge/projects/:project/pages/:page` | Saves the title and content (`revision` must be current, or 409 `conflict` with who saved; `force` saves anyway) | `docs.edit`, not restricted to reading |
+| `PATCH /forge/projects/:project/pages/:page` | Renames it (an edit) or changes its icon (not an edit) | `docs.edit` |
+| `DELETE /forge/projects/:project/pages/:page`, `POST …/pages/:page/move`, `POST …/pages/:page/restore`, `GET …/archived-pages` | Archives a page with its sub-pages; moves it under another page or reorders it; brings an archived page back with what was archived with it; lists archived pages | `docs.archive` |
+| `PUT /forge/projects/:project/pages/:page/access` | Restricts a page to roles and people, or lifts its restriction | `docs.restrict` |
+| `POST /forge/projects/:project/pages/:page/files`, `GET …/files/:file` | Uploads an image (PNG, JPEG, GIF or WebP as a data: URL, checked by its first bytes); serves it to whoever may read its page | `docs.edit`; `docs.read` |
+| `PUT`, `DELETE /forge/projects/:project/pages/:page/cards/:number` | Links a card to the page, or unlinks it (cards show their linked pages) | `docs.edit` and `cards.read` |
+| `GET /forge/search?q=…[&project=slug]` | Pages and cards matching the words, across the projects the person can see | `docs.read` / `cards.read` in each |
+
+Images live in the same SQLite file as the pages, so backing up the `forge-bridge-data` volume backs up everything.
+
 ## Set up on an instance
 
 1. In the admin panel, add a connection provider for Discord with the id `discord` (OAuth2, authorization `https://discord.com/oauth2/authorize`, token `https://discord.com/api/oauth2/token`, user info `https://discord.com/api/users/@me`, scope `identify`, id path `id`, name path `username`).
