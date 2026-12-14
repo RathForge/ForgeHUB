@@ -589,6 +589,7 @@ export class Cards {
 		for (const summary of this.projects.list(actor)) {
 			if (!summary.my_permissions.includes('cards.read')) continue;
 			const access = this.projects.access(summary.slug, actor);
+			const stages = this.projects.stages(access.project.id);
 			const closing = new Set(
 				this.projects
 					.stages(access.project.id)
@@ -606,6 +607,7 @@ export class Cards {
 				cards.push({
 					...this.summary(access, row, counts.get(row.id) ?? 0),
 					project: {slug: summary.slug, name: summary.name, key: summary.key, color: summary.color},
+					stage_name: stages.find((stage) => stage.id === row.stage)?.name ?? row.stage,
 				});
 			}
 		}

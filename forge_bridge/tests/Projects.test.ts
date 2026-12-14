@@ -593,7 +593,7 @@ describe('cards', () => {
 		});
 		await ok('POST /forge/projects/:project/cards', {as: DEV, params: P, body: {title: 'Not mine', assignee: QA}});
 		const tasks = await ok<{cards: Array<{title: string; project: {slug: string}}>}>('GET /forge/my-tasks', {as: DEV});
-		expect(tasks.cards).toMatchObject([{title: 'Open', project: {slug: 'chronix-br'}}]);
+		expect(tasks.cards).toMatchObject([{title: 'Open', stage_name: 'Backlog', project: {slug: 'chronix-br'}}]);
 	});
 
 	it('keeps an activity list for leads', async () => {
