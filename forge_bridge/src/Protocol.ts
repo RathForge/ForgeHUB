@@ -22,6 +22,16 @@ export interface ForwardedUser {
 	connections?: Array<ForwardedConnection>;
 }
 
+/** Forge HUB: the guild a route names (its guild_param), with the caller's permissions there. */
+export interface ForwardedGuild {
+	id: string;
+	name: string;
+	icon: string | null;
+	owner_id: string;
+	/** The caller's permission bits in the guild, as a decimal string. */
+	permissions: string;
+}
+
 export interface HttpRequest {
 	v: 1;
 	op: 'http';
@@ -35,6 +45,8 @@ export interface HttpRequest {
 	headers: Record<string, string>;
 	user: ForwardedUser | null;
 	admin: unknown;
+	/** Present on routes with a guild_param: Fluxer has checked the caller is a member. */
+	guild?: ForwardedGuild;
 	ctx: {request_id: string | null; locale: string | null};
 }
 

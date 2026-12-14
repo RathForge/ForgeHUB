@@ -4,6 +4,7 @@
 // acting person's Access and checks it here, so the app, MCP and Discord all go through the same rules.
 
 import {randomBytes, randomUUID} from 'node:crypto';
+import type {ForwardedGuild} from '../Protocol';
 import type {Database} from './Database';
 import {seedProject} from './Database';
 import {KEEPER, stageIdFrom, unionOf, within} from './Permissions';
@@ -93,6 +94,10 @@ interface RoleRow {
 }
 
 const INVITE_CODE_BYTES = 9;
+
+/** Fluxer's permission bits (packages/constants ChannelConstants Permissions). */
+const ADMINISTRATOR = 1n << 3n;
+const MANAGE_GUILD = 1n << 5n;
 
 export class Projects {
 	constructor(readonly store: Database) {}
@@ -796,6 +801,37 @@ export class Projects {
 				invite: code.slice(0, 4),
 			});
 			return this.summary(this.accessTo(project, actor));
+		});
+	}
+
+	// Linked server -----------------------------------------------------------------------------------------------
+
+	/**
+	 * Links the project to a Forge HUB server, whose sidebar then shows its board and docs to its members. Needs
+	 * project.settings here and Manage Server (or Administrator, or ownership) in that server, as Fluxer reported it.
+	 * A server can show several projects; a project is linked to one server at most.
+	 */
+	linkGuild(access: Access, guild: ForwardedGuild | undefined): ProjectDetail {
+		this.require(access, 'project.settings');
+		if (!guild) throw notFound('That server doesn’t exist, or you aren’t in it.');
+		const bits = BigInt(guild.permissions);
+		const manages = guild.owner_id === access.actor.userId || (bits & (ADMINISTRATOR | MANAGE_GUILD)) !== 0n;
+		if (!manages) throw notAllowed('You need Manage Server in that server to link a project to it.');
+		return this.store.transaction(() => {
+			this.db.prepare('UPDATE projects SET guild_id = ? WHERE id = ?').run(guild.id, access.project.id);
+			this.log(access.project.id, access.actor.userId, 'project.link_server', guild.name, {guild: guild.id});
+			return this.detail(access);
+		});
+	}
+
+	unlinkGuild(access: Access): ProjectDetail {
+		this.require(access, 'project.settings');
+		return this.store.transaction(() => {
+			if (access.project.guild_id !== null) {
+				this.db.prepare('UPDATE projects SET guild_id = NULL WHERE id = ?').run(access.project.id);
+				this.log(access.project.id, access.actor.userId, 'project.unlink_server', access.project.guild_id);
+			}
+			return this.detail(access);
 		});
 	}
 

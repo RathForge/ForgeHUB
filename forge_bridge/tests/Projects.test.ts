@@ -8,7 +8,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {loadConfig} from '../src/Config';
 import type {PanelClient} from '../src/Panel';
-import type {ForwardedUser, HttpRequest, Reply} from '../src/Protocol';
+import type {ForwardedGuild, ForwardedUser, HttpRequest, Reply} from '../src/Protocol';
 import {DISCORD_COMMAND} from '../src/projects/Discord';
 import {ForgeData} from '../src/projects/ForgeData';
 import {hashMcpKey, newMcpKey} from '../src/projects/McpKeys';
@@ -59,6 +59,7 @@ interface Options {
 	user?: Partial<ForwardedUser>;
 	headers?: Record<string, string>;
 	raw_body?: string | null;
+	guild?: ForwardedGuild;
 }
 
 function request(route: string, options: Options = {}): HttpRequest {
@@ -88,6 +89,7 @@ function request(route: string, options: Options = {}): HttpRequest {
 						...options.user,
 					},
 		admin: null,
+		...(options.guild ? {guild: options.guild} : {}),
 		ctx: {request_id: 'req-1', locale: 'pt-BR'},
 	};
 }
@@ -854,5 +856,49 @@ describe('settings', () => {
 				FORGE_DISCORD_GUILD_ID: '1',
 			}),
 		).toThrow(/all of/);
+	});
+});
+
+describe('linking a project to a server', () => {
+	const guild = (permissions: bigint, owner = '1500000000000000000'): ForwardedGuild => ({
+		id: '1600000000000000001',
+		name: 'Chronix BR',
+		icon: null,
+		owner_id: owner,
+		permissions: permissions.toString(),
+	});
+	const link = (as: string, forwarded: ForwardedGuild | undefined) =>
+		call('PUT /forge/projects/:project/server/:guild', {
+			as,
+			params: {...P, guild: '1600000000000000001'},
+			guild: forwarded,
+		});
+
+	it('needs project.settings here and Manage Server, Administrator or ownership there', async () => {
+		await team();
+		expect((await link(LEAD, guild(0n))).status).toBe(403);
+		expect((await link(DEV, guild(1n << 5n))).status).toBe(403);
+		expect((await link(LEAD, undefined)).status).toBe(404);
+		const linked = await link(LEAD, guild(1n << 5n));
+		expect((linked.body as ProjectDetail).project.guild_id).toBe('1600000000000000001');
+		expect((await link(LEAD, guild(1n << 3n))).status).toBe(200);
+		expect((await link(LEAD, guild(0n, LEAD))).status).toBe(200);
+		const seen = await ok<ProjectsResponse>('GET /forge/projects', {as: VIEWER});
+		expect(seen.projects[0]?.guild_id).toBe('1600000000000000001');
+	});
+
+	it('unlinks, and logs both', async () => {
+		await team();
+		await link(LEAD, guild(1n << 5n));
+		expect((await call('DELETE /forge/projects/:project/server', {as: DEV, params: P})).status).toBe(403);
+		const unlinked = await ok<ProjectDetail>('DELETE /forge/projects/:project/server', {as: LEAD, params: P});
+		expect(unlinked.project.guild_id).toBeNull();
+		const activity = await ok<{entries: Array<{action: string}>}>('GET /forge/projects/:project/activity', {
+			params: P,
+		});
+		expect(activity.entries.slice(0, 2).map((entry) => entry.action)).toEqual([
+			'project.unlink_server',
+			'project.link_server',
+		]);
 	});
 });

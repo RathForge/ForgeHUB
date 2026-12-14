@@ -95,6 +95,12 @@ const RouteSchema = z
 		sudo: z.boolean().default(false),
 		forward_headers: z.array(HEADER_NAME).default([]),
 		raw_body: z.boolean().default(false),
+		// Forge HUB: the path parameter holding a guild id. The caller must be a member of that guild, and the
+		// extension gets the guild with the caller's permissions in it (forwardedGuild in ExtensionRoutes.ts).
+		guild_param: z
+			.string()
+			.regex(/^[a-z][a-z0-9_]*$/)
+			.optional(),
 		rate_limit: RateLimitSchema.optional(),
 		extra_rate_limit: RateLimitSchema.optional(),
 	})
@@ -102,6 +108,10 @@ const RouteSchema = z
 		message: 'admin routes need an acl and other routes take none',
 	})
 	.refine((route) => !route.sudo || route.auth === 'user', {message: 'only user routes can ask for sudo mode'})
+	.refine((route) => !route.guild_param || route.auth === 'user', {message: 'only user routes can name a guild'})
+	.refine((route) => !route.guild_param || route.path.split('/').includes(`:${route.guild_param}`), {
+		message: 'guild_param must be a parameter of the path',
+	})
 	.refine((route) => !route.extra_rate_limit || route.rate_limit !== undefined, {
 		message: 'an extra rate limit needs a rate limit',
 	})
@@ -132,6 +142,8 @@ export interface ExtensionRoute {
 	sudo: boolean;
 	forwardHeaders: ReadonlyArray<string>;
 	rawBody: boolean;
+	/** Forge HUB: the path parameter holding a guild id the caller must be a member of, or null. */
+	guildParam: string | null;
 	rateLimit: RouteRateLimitConfig | null;
 	extraRateLimit: RouteRateLimitConfig | null;
 }
@@ -185,6 +197,7 @@ function parseExtensions(raw: string | undefined): Array<Extension> {
 				sudo: route.sudo,
 				forwardHeaders: route.forward_headers,
 				rawBody: route.raw_body,
+				guildParam: route.guild_param ?? null,
 				rateLimit: toRouteRateLimit(route.rate_limit),
 				extraRateLimit: toRouteRateLimit(route.extra_rate_limit),
 			})),

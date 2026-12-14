@@ -44,6 +44,8 @@ Projects (`src/projects/`) are kept by the bridge itself, in a SQLite file (`FOR
 | `PUT /forge/projects/:project/stages` | The board's stages, in order (a stage with cards can't be removed) | `board.configure` |
 | `POST`, `DELETE /forge/projects/:project/areas[/:area]` | Adds or removes an area (not one in use) | `board.configure` |
 | `POST`, `PATCH`, `DELETE /forge/projects/:project/roles[/:role]` | Creates, changes, reorders or deletes a role | `roles.manage` |
+| `PUT /forge/projects/:project/server/:guild` | Links the project to a Forge HUB server, whose sidebar then shows its board and docs to members who can see them. Fluxer checks the caller is in the server (the route's `guild_param`) and forwards their permissions there | `project.settings`, and Manage Server, Administrator or ownership in that server |
+| `DELETE /forge/projects/:project/server` | Unlinks it | `project.settings` |
 | `GET /forge/projects/:project/members` | The members and their roles | `project.view` |
 | `PATCH`, `DELETE /forge/projects/:project/members/:user` | Changes a member's roles, or removes them (anyone can leave) | `members.manage` |
 | `GET`, `POST`, `DELETE /forge/projects/:project/invites[/:code]` | Invite links with roles, a number of uses and an expiry | `members.invite` |

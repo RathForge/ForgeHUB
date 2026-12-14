@@ -113,6 +113,11 @@ const USER_ROUTES: Record<string, Handler> = {
 		return none;
 	},
 	'GET /forge/my-tasks': (_request, deps, actor) => ok(deps.data.cards.myTasks(actor)),
+	// Fluxer checks the caller is in the server and forwards their permissions there (the route's guild_param).
+	'PUT /forge/projects/:project/server/:guild': (request, deps, actor) =>
+		ok(deps.data.projects.linkGuild(access(request, deps, actor), request.guild)),
+	'DELETE /forge/projects/:project/server': (request, deps, actor) =>
+		ok(deps.data.projects.unlinkGuild(access(request, deps, actor))),
 	'GET /forge/projects/:project/pages': (request, deps, actor) => ok(deps.data.docs.list(access(request, deps, actor))),
 	'POST /forge/projects/:project/pages': (request, deps, actor) =>
 		ok(deps.data.docs.create(access(request, deps, actor), body(request)), 201),

@@ -346,6 +346,27 @@
 				}
 			},
 			{
+				"method": "PUT",
+				"path": "/forge/projects/:project/server/:guild",
+				"auth": "user",
+				"guild_param": "guild",
+				"rate_limit": {
+					"bucket": "ext:forge:projects-admin",
+					"limit": 30,
+					"window_s": 60
+				}
+			},
+			{
+				"method": "DELETE",
+				"path": "/forge/projects/:project/server",
+				"auth": "user",
+				"rate_limit": {
+					"bucket": "ext:forge:projects-admin",
+					"limit": 30,
+					"window_s": 60
+				}
+			},
+			{
 				"method": "GET",
 				"path": "/forge/projects/:project/pages",
 				"auth": "user",
